@@ -20,7 +20,7 @@ const PageCTA = ({
   secondaryTo = "/projects",
 }) => (
   <section className="relative w-full px-6 py-24 md:py-32">
-    <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(#bf4417_0%,transparent_70%)] opacity-[0.12] blur-[120px]" />
+    <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(#06b6d4_0%,transparent_70%)] opacity-[0.12] blur-[120px]" />
 
     <motion.div
       initial={{ opacity: 0, y: 28 }}
@@ -37,7 +37,7 @@ const PageCTA = ({
         <ShinyText
           text={eyebrow}
           color="#8b8b8b"
-          shineColor="#ff9a4d"
+          shineColor="#38bdf8"
           speed={4}
           className="text-[10px] font-semibold uppercase tracking-[0.26em]"
         />
@@ -56,7 +56,7 @@ const PageCTA = ({
             <StarBorder
               as="a"
               href={`mailto:${identity.email}`}
-              color="#ff9a4d"
+              color="#38bdf8"
               backgroundColor="#1a0d08"
               textColor="#ffffff"
               speed={4}
@@ -71,7 +71,7 @@ const PageCTA = ({
               to={secondaryTo}
               className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-6 py-3.5 text-sm font-medium text-white/55 transition-all duration-300 hover:border-white/25 hover:text-white"
             >
-              <Code2 size={15} className="text-[#bf4417]" />
+              <Code2 size={15} className="text-[#06b6d4]" />
               {secondaryLabel}
               <ArrowUpRight size={14} />
             </Link>
@@ -80,7 +80,7 @@ const PageCTA = ({
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4 border-t border-white/[0.06] pt-8 text-[10px] uppercase tracking-[0.16em] text-white/35">
           <span className="inline-flex items-center gap-1.5">
-            <MapPin size={11} className="text-[#bf4417]" />
+            <MapPin size={11} className="text-[#06b6d4]" />
             {identity.location}
           </span>
           <span className="h-3 w-px bg-white/10" />

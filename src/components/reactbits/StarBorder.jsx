@@ -5,7 +5,7 @@ const StarBorder = ({
   as: Tag = "button",
   children,
   className = "",
-  color = "#ea580c",
+  color = "#22d3ee",
   backgroundColor = "#0a0a0a",
   textColor = "#ffffff",
   speed = 4,

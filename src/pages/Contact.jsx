@@ -127,7 +127,7 @@ export const Contact = () => {
   const toggleFaq = (idx) => setOpenFaq(openFaq === idx ? null : idx);
 
   return (
-    <ClickSpark color="#ff9a4d" count={10} size={14} radius={34} className="relative w-full overflow-hidden bg-[#020202]">
+    <ClickSpark color="#38bdf8" count={10} size={14} radius={34} className="relative w-full overflow-hidden bg-[#06080f]">
       <SEO
         title="Contact Shah Dhairya – Full-Stack Developer"
         description="Get in touch with Shah Dhairya for project collaborations, freelance work, or full-stack web development inquiries. Based in Gujarat, India."
@@ -139,7 +139,7 @@ export const Contact = () => {
 
       {/* ─── Status Cards ─── */}
       <section className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 -mt-6 md:-mt-10 mb-16">
-        <DotGrid className="opacity-20" dotSize={1.5} gap={32} radius={150} activeColor="#ff9a4d" />
+        <DotGrid className="opacity-20" dotSize={1.5} gap={32} radius={150} activeColor="#38bdf8" />
         <div className="relative grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {/* Live Status */}
           <motion.div
@@ -147,10 +147,10 @@ export const Contact = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, ease: EASE }}
-            className="group p-6 bg-white/[0.03] rounded-2xl border border-white/10 hover:border-[#bf4417]/40 hover:shadow-[0_0_30px_rgba(191,68,23,0.1)] transition-all duration-300"
+            className="group p-6 bg-white/[0.03] rounded-2xl border border-white/10 hover:border-[#06b6d4]/40 hover:shadow-[0_0_30px_rgba(6,182,212,0.1)] transition-all duration-300"
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-emerald-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 Available for Work
               </span>
@@ -162,7 +162,7 @@ export const Contact = () => {
             </p>
             <div className="mt-4 pt-4 border-t border-white/10 flex items-center text-xs text-white/70">
               <span className="flex items-center gap-1.5">
-                <MapPin size={14} className="text-[#bf4417]" />
+                <MapPin size={14} className="text-[#06b6d4]" />
                 {identity.location}
               </span>
             </div>
@@ -174,14 +174,14 @@ export const Contact = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
-            className="group p-6 bg-white/[0.03] rounded-2xl border border-white/10 hover:border-[#bf4417]/40 hover:shadow-[0_0_30px_rgba(191,68,23,0.1)] transition-all duration-300"
+            className="group p-6 bg-white/[0.03] rounded-2xl border border-white/10 hover:border-[#06b6d4]/40 hover:shadow-[0_0_30px_rgba(6,182,212,0.1)] transition-all duration-300"
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#bf4417]/10 border border-[#bf4417]/30 text-[#bf4417] text-xs font-semibold uppercase tracking-wider">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#06b6d4]/10 border border-[#06b6d4]/30 text-[#06b6d4] text-xs font-semibold uppercase tracking-wider">
                 <Clock size={12} />
                 Local Time (IST)
               </span>
-              <Zap size={18} className="text-[#bf4417]" />
+              <Zap size={18} className="text-[#06b6d4]" />
             </div>
             <div className="text-2xl sm:text-3xl font-mono font-extrabold text-white mt-2 tracking-wider">
               {currentTime || "00:00:00 AM"}
@@ -203,7 +203,7 @@ export const Contact = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.16, ease: EASE }}
-            className="group p-6 bg-white/[0.03] rounded-2xl border border-white/10 hover:border-[#bf4417]/40 hover:shadow-[0_0_30px_rgba(191,68,23,0.1)] transition-all duration-300"
+            className="group p-6 bg-white/[0.03] rounded-2xl border border-white/10 hover:border-[#06b6d4]/40 hover:shadow-[0_0_30px_rgba(6,182,212,0.1)] transition-all duration-300"
           >
             <div className="flex items-center justify-between mb-3">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold uppercase tracking-wider">
@@ -221,11 +221,11 @@ export const Contact = () => {
                 className="w-full flex items-center justify-between px-3 py-2 bg-white/5 hover:bg-white/10 rounded-xl border border-white/10 text-xs text-white/90 transition-all cursor-pointer"
               >
                 <span className="flex items-center gap-2 truncate">
-                  <Mail size={13} className="text-[#bf4417] shrink-0" />
+                  <Mail size={13} className="text-[#06b6d4] shrink-0" />
                   <span className="truncate">{identity.email}</span>
                 </span>
                 {copiedField === "Email" ? (
-                  <Check size={14} className="text-emerald-400 shrink-0" />
+                  <Check size={14} className="text-cyan-400 shrink-0" />
                 ) : (
                   <Copy size={14} className="text-white/50 shrink-0 hover:text-white" />
                 )}
@@ -235,11 +235,11 @@ export const Contact = () => {
                 className="w-full flex items-center justify-between px-3 py-2 bg-white/5 hover:bg-white/10 rounded-xl border border-white/10 text-xs text-white/90 transition-all cursor-pointer"
               >
                 <span className="flex items-center gap-2 truncate">
-                  <Phone size={13} className="text-emerald-400 shrink-0" />
+                  <Phone size={13} className="text-cyan-400 shrink-0" />
                   <span className="truncate">{identity.phone}</span>
                 </span>
                 {copiedField === "Phone" ? (
-                  <Check size={14} className="text-emerald-400 shrink-0" />
+                  <Check size={14} className="text-cyan-400 shrink-0" />
                 ) : (
                   <Copy size={14} className="text-white/50 shrink-0 hover:text-white" />
                 )}
@@ -255,8 +255,8 @@ export const Contact = () => {
       {/* ─── Workflow ─── */}
       <section className="relative w-full max-w-6xl mx-auto px-6 py-16 md:py-24">
         <div className="absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:54px_54px] pointer-events-none" />
-        <DotGrid className="opacity-20" dotSize={1.5} gap={32} radius={150} activeColor="#ff9a4d" />
-        <div className="pointer-events-none absolute right-0 top-1/2 h-[400px] w-[500px] bg-[radial-gradient(#bf4417_0%,transparent_70%)] opacity-10 blur-[120px]" />
+        <DotGrid className="opacity-20" dotSize={1.5} gap={32} radius={150} activeColor="#38bdf8" />
+        <div className="pointer-events-none absolute right-0 top-1/2 h-[400px] w-[500px] bg-[radial-gradient(#06b6d4_0%,transparent_70%)] opacity-10 blur-[120px]" />
 
         <div className="relative z-10 text-center mb-14">
           <motion.div
@@ -300,23 +300,23 @@ export const Contact = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08, ease: EASE }}
-              className="group relative p-6 bg-white/[0.03] rounded-2xl border border-white/10 hover:border-[#bf4417]/50 hover:shadow-[0_0_30px_rgba(191,68,23,0.1)] transition-all duration-300"
+              className="group relative p-6 bg-white/[0.03] rounded-2xl border border-white/10 hover:border-[#06b6d4]/50 hover:shadow-[0_0_30px_rgba(6,182,212,0.1)] transition-all duration-300"
             >
-              <div className="absolute top-4 right-4 text-3xl font-extrabold font-mono text-white/[0.06] group-hover:text-[#bf4417]/20 transition-colors">
+              <div className="absolute top-4 right-4 text-3xl font-extrabold font-mono text-white/[0.06] group-hover:text-[#06b6d4]/20 transition-colors">
                 {step.num}
               </div>
-              <div className="absolute top-0 left-0 h-full w-[2px] bg-gradient-to-b from-[#bf4417] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute top-0 left-0 h-full w-[2px] bg-gradient-to-b from-[#06b6d4] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
-              <div className="w-10 h-10 rounded-xl bg-[#bf4417]/10 border border-[#bf4417]/30 flex items-center justify-center text-[#bf4417] mb-4 group-hover:scale-110 transition-transform">
+              <div className="w-10 h-10 rounded-xl bg-[#06b6d4]/10 border border-[#06b6d4]/30 flex items-center justify-center text-[#06b6d4] mb-4 group-hover:scale-110 transition-transform">
                 <span className="font-display font-bold text-sm">{step.num}</span>
               </div>
-              <h3 className="text-base font-bold text-white group-hover:text-[#ff9a4d] transition-colors">
+              <h3 className="text-base font-bold text-white group-hover:text-[#38bdf8] transition-colors">
                 {step.title}
               </h3>
               <p className="mt-2 text-xs sm:text-sm text-white/50 font-light leading-relaxed">
                 {step.desc}
               </p>
-              <div className="mt-5 pt-4 border-t border-white/5 flex items-center text-xs font-medium text-[#bf4417]">
+              <div className="mt-5 pt-4 border-t border-white/5 flex items-center text-xs font-medium text-[#06b6d4]">
                 Step {step.num} <ArrowRight size={12} className="ml-1 group-hover:translate-x-1 transition-transform" />
               </div>
             </motion.div>
@@ -326,7 +326,7 @@ export const Contact = () => {
 
       {/* ─── FAQ ─── */}
       <section className="relative w-full max-w-4xl mx-auto px-6 py-12 md:py-20">
-        <div className="pointer-events-none absolute left-0 top-1/2 h-[400px] w-[500px] bg-[radial-gradient(#bf4417_0%,transparent_70%)] opacity-10 blur-[120px]" />
+        <div className="pointer-events-none absolute left-0 top-1/2 h-[400px] w-[500px] bg-[radial-gradient(#06b6d4_0%,transparent_70%)] opacity-10 blur-[120px]" />
 
         <div className="relative z-10 text-center mb-12">
           <motion.div
@@ -373,7 +373,7 @@ export const Contact = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.06, ease: EASE }}
                 className={`bg-white/[0.03] rounded-2xl border overflow-hidden transition-all duration-300 ${
-                  isOpen ? "border-[#bf4417]/40 shadow-[0_0_20px_rgba(191,68,23,0.08)]" : "border-white/10 hover:border-white/20"
+                  isOpen ? "border-[#06b6d4]/40 shadow-[0_0_20px_rgba(6,182,212,0.08)]" : "border-white/10 hover:border-white/20"
                 }`}
               >
                 <button
@@ -381,13 +381,13 @@ export const Contact = () => {
                   className="w-full flex items-center justify-between p-5 text-left text-sm sm:text-base font-semibold text-white/90 hover:text-white transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-3">
-                    <span className="text-xs font-mono text-[#bf4417]">0{idx + 1}.</span>
+                    <span className="text-xs font-mono text-[#06b6d4]">0{idx + 1}.</span>
                     {faq.q}
                   </span>
                   <ChevronDown
                     size={18}
                     className={`text-white/50 shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180 text-[#bf4417]" : ""
+                      isOpen ? "rotate-180 text-[#06b6d4]" : ""
                     }`}
                   />
                 </button>

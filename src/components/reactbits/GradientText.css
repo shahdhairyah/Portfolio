@@ -3,7 +3,7 @@
   color: transparent;
   background-image: linear-gradient(
     100deg,
-    var(--gradient-colors, #bf4417, #ea580c, #ffb26b)
+    var(--gradient-colors, #06b6d4, #22d3ee, #ffb26b)
   );
   background-size: 300% 100%;
   background-position: 0% 50%;

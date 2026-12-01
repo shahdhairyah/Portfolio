@@ -74,13 +74,13 @@ const hackathons = [
 
 const sectionHeader = (icon, label) => (
   <div className="flex items-center gap-3 mb-6">
-    <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#bf4417]/10 border border-[#bf4417]/30 text-[#bf4417]">
+    <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#06b6d4]/10 border border-[#06b6d4]/30 text-[#06b6d4]">
       {icon}
     </span>
-    <h2 className="text-xs font-bold uppercase tracking-[0.25em] text-[#bf4417]">
+    <h2 className="text-xs font-bold uppercase tracking-[0.25em] text-[#06b6d4]">
       {label}
     </h2>
-    <span className="flex-1 h-px bg-gradient-to-r from-[#bf4417]/40 to-transparent" />
+    <span className="flex-1 h-px bg-gradient-to-r from-[#06b6d4]/40 to-transparent" />
   </div>
 );
 
@@ -102,8 +102,8 @@ const breadcrumbJsonLd = {
 
 export const Resume = () => {
   return (
-    <ClickSpark color="#ff9a4d" count={10} size={14} radius={34} className="relative flex w-full flex-col items-center justify-center gap-[10vh] overflow-hidden bg-[#020202] px-[4vw] py-[4vh] pb-40 font-sans">
-      <DotGrid className="opacity-20" dotSize={1.5} gap={32} radius={150} activeColor="#ff9a4d" />
+    <ClickSpark color="#38bdf8" count={10} size={14} radius={34} className="relative flex w-full flex-col items-center justify-center gap-[10vh] overflow-hidden bg-[#06080f] px-[4vw] py-[4vh] pb-40 font-sans">
+      <DotGrid className="opacity-20" dotSize={1.5} gap={32} radius={150} activeColor="#38bdf8" />
       <SEO
         title="Shah Dhairya's Resume – Full-Stack Developer"
         description="Resume of Shah Dhairya — Full-Stack Developer & Digital Architect. Skills, projects, education, and achievements."
@@ -122,7 +122,7 @@ export const Resume = () => {
           <a
             href={identity.resume}
             download
-            className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[#bf4417] to-[#991b1b] hover:from-[#ea580c] hover:to-[#7f1d1d] shadow-[0_0_25px_rgba(191,68,23,0.35)] hover:shadow-[0_0_40px_rgba(191,68,23,0.55)] transition-all duration-300"
+            className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[#06b6d4] to-[#1d4ed8] hover:from-[#22d3ee] hover:to-[#1e3a8a] shadow-[0_0_25px_rgba(6,182,212,0.35)] hover:shadow-[0_0_40px_rgba(6,182,212,0.55)] transition-all duration-300"
           >
             <Download size={16} className="transition-transform duration-300 group-hover:translate-y-0.5" />
             <span>Download Resume (PDF)</span>
@@ -149,27 +149,27 @@ export const Resume = () => {
               {sectionHeader(<Mail size={15} />, "Contact")}
               <ul className="space-y-3.5 text-sm">
                 <li className="flex items-center gap-3">
-                  <Mail size={15} className="text-[#bf4417] shrink-0" />
+                  <Mail size={15} className="text-[#06b6d4] shrink-0" />
                   <a href={`mailto:${identity.email}`} className="text-white/70 hover:text-white transition-colors break-all">
                     {identity.email}
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Phone size={15} className="text-[#bf4417] shrink-0" />
+                  <Phone size={15} className="text-[#06b6d4] shrink-0" />
                   <span className="text-white/70">{identity.phone}</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <MapPin size={15} className="text-[#bf4417] shrink-0" />
+                  <MapPin size={15} className="text-[#06b6d4] shrink-0" />
                   <span className="text-white/70">{identity.location}</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Globe size={15} className="text-[#bf4417] shrink-0" />
+                  <Globe size={15} className="text-[#06b6d4] shrink-0" />
                   <a href={identity.website} target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white transition-colors">
                     {identity.website.replace("https://", "")}
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Github size={15} className="text-[#bf4417] shrink-0" />
+                  <Github size={15} className="text-[#06b6d4] shrink-0" />
                   <a href={githubUrl} target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white transition-colors">
                     github.com/shahdhairyah
                   </a>
@@ -209,7 +209,7 @@ export const Resume = () => {
             <motion.div {...reveal(0.2)} className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-6">
               {sectionHeader(<GraduationCap size={15} />, "Education")}
               <div className="flex items-start gap-4">
-                <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-[#bf4417]/10 border border-[#bf4417]/30 text-[#bf4417] shrink-0">
+                <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-[#06b6d4]/10 border border-[#06b6d4]/30 text-[#06b6d4] shrink-0">
                   <GraduationCap size={19} />
                 </div>
                 <div>
@@ -232,9 +232,9 @@ export const Resume = () => {
               <div className="relative pl-6 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-white/10">
                 {experience.map((e) => (
                   <div key={e.title} className="relative pb-7 last:pb-0">
-                    <span className="absolute left-[-22px] top-1.5 w-[13px] h-[13px] rotate-45 bg-[#bf4417] shadow-[0_0_12px_rgba(191,68,23,0.6)]" />
+                    <span className="absolute left-[-22px] top-1.5 w-[13px] h-[13px] rotate-45 bg-[#06b6d4] shadow-[0_0_12px_rgba(6,182,212,0.6)]" />
                     <div className="flex flex-wrap items-center gap-3 mb-1.5">
-                      <span className="px-2.5 py-1 rounded-md bg-[#bf4417]/10 border border-[#bf4417]/30 text-[#bf4417] text-[11px] font-bold font-mono">
+                      <span className="px-2.5 py-1 rounded-md bg-[#06b6d4]/10 border border-[#06b6d4]/30 text-[#06b6d4] text-[11px] font-bold font-mono">
                         {e.year}
                       </span>
                       <h3 className="text-sm font-semibold text-white/90">
@@ -253,10 +253,10 @@ export const Resume = () => {
               {sectionHeader(<Globe size={15} />, "Key Projects")}
               <div className="space-y-5">
                 {keyProjects.map((p, i) => (
-                  <div key={p.id} className="rounded-xl bg-white/[0.02] border border-white/5 hover:border-[#bf4417]/40 transition-colors duration-300 p-5">
+                  <div key={p.id} className="rounded-xl bg-white/[0.02] border border-white/5 hover:border-[#06b6d4]/40 transition-colors duration-300 p-5">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                       <h3 className="text-sm font-semibold text-white/90">
-                        <span className="font-mono text-[10px] text-[#bf4417] mr-2">0{i + 1}</span>
+                        <span className="font-mono text-[10px] text-[#06b6d4] mr-2">0{i + 1}</span>
                         {p.title}
                       </h3>
                       <span className="text-[11px] font-mono text-white/50">{p.year} · {p.category}</span>
@@ -292,7 +292,7 @@ export const Resume = () => {
                               href={h.link}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[11px] font-mono text-[#ff9a4d] hover:underline shrink-0"
+                              className="inline-flex items-center gap-1 text-[11px] font-mono text-[#38bdf8] hover:underline shrink-0"
                             >
                               {h.linkText || "PDF"} <ExternalLink size={10} />
                             </a>
@@ -308,7 +308,7 @@ export const Resume = () => {
           </div>
         </div>
 
-        <motion.div {...reveal(0.1)} className="flex flex-col sm:flex-row items-center justify-between gap-6 rounded-2xl border border-[#bf4417]/30 bg-gradient-to-r from-[#bf4417]/10 to-transparent p-6">
+        <motion.div {...reveal(0.1)} className="flex flex-col sm:flex-row items-center justify-between gap-6 rounded-2xl border border-[#06b6d4]/30 bg-gradient-to-r from-[#06b6d4]/10 to-transparent p-6">
           <div>
             <h3 className="text-sm font-semibold text-white/90">
               Want the full picture?
@@ -320,7 +320,7 @@ export const Resume = () => {
           <a
             href={identity.resume}
             download
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-[#bf4417] hover:bg-[#a33811] shadow-[0_0_20px_rgba(191,68,23,0.4)] transition-all duration-300"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-[#06b6d4] hover:bg-[#0891b2] shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all duration-300"
           >
             <Download size={15} />
             <span>Resume PDF</span>

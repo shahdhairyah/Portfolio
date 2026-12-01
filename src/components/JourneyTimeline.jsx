@@ -92,7 +92,7 @@ const RotatingWord = () => {
   }, []);
 
   return (
-    <span className="inline-flex items-center gap-2 font-mono text-sm text-[#ff8a5c]">
+    <span className="inline-flex items-center gap-2 font-mono text-sm text-[#67e8f9]">
       <span className="text-white/50">&gt;</span>
       <AnimatePresence mode="wait">
         <motion.span
@@ -106,7 +106,7 @@ const RotatingWord = () => {
           {WORDS[index]}
         </motion.span>
       </AnimatePresence>
-      <span className="ml-1 inline-block h-3.5 w-2 bg-[#bf4417] animate-blink" />
+      <span className="ml-1 inline-block h-3.5 w-2 bg-[#06b6d4] animate-blink" />
     </span>
   );
 };
@@ -162,13 +162,13 @@ const JourneyTimeline = () => {
   const ActiveIcon = journeyData[active].icon;
 
   return (
-    <section ref={sectionRef} className="relative h-[340vh] bg-[#020202]">
+    <section ref={sectionRef} className="relative h-[340vh] bg-[#06080f]">
       <div
         ref={stickyRef}
         className="sticky top-0 flex h-screen items-center overflow-hidden"
       >
         <div className="absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:54px_54px] pointer-events-none" />
-        <div className="pointer-events-none absolute left-1/3 top-0 h-[420px] w-[700px] bg-[radial-gradient(#bf4417_0%,transparent_70%)] opacity-15 blur-[150px]" />
+        <div className="pointer-events-none absolute left-1/3 top-0 h-[420px] w-[700px] bg-[radial-gradient(#06b6d4_0%,transparent_70%)] opacity-15 blur-[150px]" />
 
         <motion.span
           aria-hidden
@@ -182,7 +182,7 @@ const JourneyTimeline = () => {
           style={{ opacity: hudOpacity }}
           className="absolute left-6 top-20 z-30 hidden font-mono text-xs text-white/50 md:left-[7vw] md:block"
         >
-          ~/journey <span className="text-[#ff8a5c]">--reverse</span>
+          ~/journey <span className="text-[#67e8f9]">--reverse</span>
         </motion.div>
 
         <motion.div
@@ -207,7 +207,7 @@ const JourneyTimeline = () => {
             </AnimatePresence>
             <span className="font-mono text-sm text-white/30">/ {pad(TOTAL)}</span>
           </div>
-          <div className="flex items-center gap-2 font-mono text-sm text-[#ff8a5c]">
+          <div className="flex items-center gap-2 font-mono text-sm text-[#67e8f9]">
             <ActiveIcon size={13} />
             <AnimatePresence mode="wait">
               <motion.span
@@ -229,14 +229,14 @@ const JourneyTimeline = () => {
           className="relative z-10 flex items-stretch gap-5 py-10 pl-6 pr-[14vw] will-change-transform md:gap-8 md:pl-[7vw]"
         >
           <div className="flex w-[82vw] shrink-0 flex-col justify-center sm:w-[430px]">
-            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#bf4417]/30 bg-[#bf4417]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#bf4417]">
+            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#06b6d4]/30 bg-[#06b6d4]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#06b6d4]">
               <Sparkles size={14} />
               <span>The Journey</span>
             </div>
 
             <h2 className="mt-5 font-display text-4xl font-extrabold tracking-tight leading-[1.05] sm:text-5xl lg:text-6xl">
               How I{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#bf4417] via-amber-600 to-[#991b1b]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#06b6d4] via-amber-600 to-[#1d4ed8]">
                 Got Here
               </span>
             </h2>
@@ -251,7 +251,7 @@ const JourneyTimeline = () => {
             </p>
 
             <p className="mt-8 inline-flex items-center gap-2 font-mono text-xs text-white/50">
-              <span className="text-emerald-400">➜</span> keep scrolling — time
+              <span className="text-cyan-400">➜</span> keep scrolling — time
               moves sideways
             </p>
           </div>
@@ -266,7 +266,7 @@ const JourneyTimeline = () => {
                 transition={{ duration: 0.35, ease: EASE }}
                 className={`group relative flex w-[78vw] shrink-0 flex-col justify-between rounded-2xl border p-6 transition-all duration-500 sm:w-[380px] md:p-7 ${
                   isActive
-                    ? "border-[#bf4417]/50 bg-white/[0.06] shadow-[0_0_60px_rgba(191,68,23,0.15)]"
+                    ? "border-[#06b6d4]/50 bg-white/[0.06] shadow-[0_0_60px_rgba(6,182,212,0.15)]"
                     : "border-white/10 bg-white/[0.03]"
                 }`}
               >
@@ -274,7 +274,7 @@ const JourneyTimeline = () => {
                   aria-hidden
                   className={`absolute right-5 top-5 h-9 w-9 rounded-full border transition-all duration-500 ${
                     isActive
-                      ? "border-[#bf4417]/40 bg-[#bf4417]/10"
+                      ? "border-[#06b6d4]/40 bg-[#06b6d4]/10"
                       : "border-white/10 bg-transparent"
                   }`}
                 />
@@ -282,22 +282,22 @@ const JourneyTimeline = () => {
                   aria-hidden
                   className={`absolute right-8 top-8 h-3 w-3 rotate-45 transition-all duration-500 ${
                     isActive
-                      ? "bg-[#bf4417] shadow-[0_0_16px_rgba(191,68,23,0.9)]"
+                      ? "bg-[#06b6d4] shadow-[0_0_16px_rgba(6,182,212,0.9)]"
                       : "bg-white/20"
                   }`}
                 />
 
                 <div>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px]">
-                    <span className="text-[#ff8a5c]">* {item.hash}</span>
+                    <span className="text-[#67e8f9]">* {item.hash}</span>
                     <span className="text-white/50">({item.year})</span>
                   </div>
 
                   <span
                     className={`mt-5 flex h-12 w-12 items-center justify-center rounded-xl border transition-all duration-500 ${
                       isActive
-                        ? "border-[#bf4417]/50 bg-gradient-to-br from-[#bf4417]/25 to-transparent text-[#ffb08a]"
-                        : "border-white/10 bg-white/[0.04] text-[#ff8a5c]"
+                        ? "border-[#06b6d4]/50 bg-gradient-to-br from-[#06b6d4]/25 to-transparent text-[#ffb08a]"
+                        : "border-white/10 bg-white/[0.04] text-[#67e8f9]"
                     }`}
                   >
                     <Icon size={20} />
@@ -326,24 +326,24 @@ const JourneyTimeline = () => {
 
           <div className="flex w-[70vw] shrink-0 flex-col justify-center gap-6 sm:w-[360px]">
             <span className="relative flex h-4 w-4 rotate-45 items-center justify-center">
-              <span className="absolute inset-0 animate-ping bg-[#bf4417]/40" />
-              <span className="relative h-4 w-4 bg-[#bf4417] shadow-[0_0_22px_rgba(191,68,23,0.9)]" />
+              <span className="absolute inset-0 animate-ping bg-[#06b6d4]/40" />
+              <span className="relative h-4 w-4 bg-[#06b6d4] shadow-[0_0_22px_rgba(6,182,212,0.9)]" />
             </span>
 
             <p className="font-display text-3xl font-extrabold leading-tight text-white sm:text-4xl">
               Next chapter{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#bf4417] via-amber-600 to-[#991b1b]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#06b6d4] via-amber-600 to-[#1d4ed8]">
                 compiling…
               </span>
             </p>
 
             <p className="font-mono text-xs text-white/45">
-              <span className="text-[#ff8a5c]">HEAD</span> → Now · to be continued.
+              <span className="text-[#67e8f9]">HEAD</span> → Now · to be continued.
             </p>
 
             <Link
               to="/achievements"
-              className="group inline-flex w-fit items-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-medium text-white/80 transition-all duration-200 hover:border-[#bf4417]/60 hover:text-white"
+              className="group inline-flex w-fit items-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-medium text-white/80 transition-all duration-200 hover:border-[#06b6d4]/60 hover:text-white"
             >
               See achievements
               <ArrowUpRight
@@ -361,11 +361,11 @@ const JourneyTimeline = () => {
           <div className="relative h-[3px] w-full overflow-visible rounded-full bg-white/10">
             <motion.div
               style={{ scaleX: scrollYProgress }}
-              className="h-full origin-left rounded-full bg-gradient-to-r from-[#bf4417] via-amber-600 to-[#991b1b] shadow-[0_0_12px_rgba(191,68,23,0.6)]"
+              className="h-full origin-left rounded-full bg-gradient-to-r from-[#06b6d4] via-amber-600 to-[#1d4ed8] shadow-[0_0_12px_rgba(6,182,212,0.6)]"
             />
             <motion.div
               style={{ left: markerLeft }}
-              className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#bf4417] shadow-[0_0_14px_rgba(191,68,23,0.9)]"
+              className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#06b6d4] shadow-[0_0_14px_rgba(6,182,212,0.9)]"
             />
           </div>
 
@@ -378,7 +378,7 @@ const JourneyTimeline = () => {
                 aria-label={`Go to chapter ${index + 1}: ${item.title}`}
                 className={`h-2 rounded-full transition-all duration-500 ${
                   index === active
-                    ? "w-7 bg-[#bf4417] shadow-[0_0_10px_rgba(191,68,23,0.7)]"
+                    ? "w-7 bg-[#06b6d4] shadow-[0_0_10px_rgba(6,182,212,0.7)]"
                     : "w-2 bg-white/20 hover:bg-white/40"
                 }`}
               />

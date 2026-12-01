@@ -38,7 +38,7 @@ const sections = [
 
 export const Privacy = () => {
   return (
-    <ClickSpark color="#ff9a4d" count={10} size={14} radius={34} className="w-full overflow-hidden bg-[#020202]">
+    <ClickSpark color="#38bdf8" count={10} size={14} radius={34} className="w-full overflow-hidden bg-[#06080f]">
       <SEO
         title="Privacy Policy – Shah Dhairya"
         description="Privacy policy for shahdhairyah.in. Learn how your data is collected, used, and protected when visiting this portfolio."
@@ -54,8 +54,8 @@ export const Privacy = () => {
       />
 
       <section className="relative min-h-screen overflow-hidden py-16 text-white sm:py-24">
-        <DotGrid className="opacity-20" dotSize={1.5} gap={32} radius={150} activeColor="#ff9a4d" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#020202]/60 to-[#bf4417]/[0.03]" />
+        <DotGrid className="opacity-20" dotSize={1.5} gap={32} radius={150} activeColor="#38bdf8" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#06080f]/60 to-[#06b6d4]/[0.03]" />
         <div className="relative container mx-auto max-w-4xl px-6">
           <div className="mb-10 flex flex-col items-center gap-3 text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/60 backdrop-blur-md">
@@ -65,7 +65,7 @@ export const Privacy = () => {
             <ShinyText
               text="LAST UPDATED · JULY 2026"
               color="#8b8b8b"
-              shineColor="#ff9a4d"
+              shineColor="#38bdf8"
               speed={5}
               className="text-[10px] font-semibold uppercase tracking-[0.26em]"
             />
@@ -84,7 +84,7 @@ export const Privacy = () => {
                 >
                   <SpotlightCard className="p-5 sm:p-6">
                     <div className="flex items-start gap-4">
-                      <div className="p-2.5 rounded-lg bg-[#bf4417]/15 text-[#ff9a4d] border border-[#bf4417]/30 shrink-0">
+                      <div className="p-2.5 rounded-lg bg-[#06b6d4]/15 text-[#38bdf8] border border-[#06b6d4]/30 shrink-0">
                         <Icon size={18} />
                       </div>
                       <div>

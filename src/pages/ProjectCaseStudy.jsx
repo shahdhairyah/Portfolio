@@ -28,9 +28,9 @@ GithubIcon.propTypes = { size: PropTypes.number };
 
 const SectionTitle = ({ kicker, children }) => (
   <div className="flex items-baseline gap-3 mb-6">
-    <span className="w-1.5 h-6 bg-gradient-to-b from-[#bf4417] to-[#991b1b] rounded-full" />
+    <span className="w-1.5 h-6 bg-gradient-to-b from-[#06b6d4] to-[#1d4ed8] rounded-full" />
     <div>
-      <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#ff9a4d]">
+      <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#38bdf8]">
         {kicker}
       </div>
       <h2 className="mt-1 text-xl sm:text-2xl font-display font-bold text-white uppercase tracking-widest">
@@ -47,7 +47,7 @@ SectionTitle.propTypes = {
 
 const StatTile = ({ stat }) => (
   <SpotlightCard className="px-4 py-5">
-    <div className="font-display text-xl sm:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-[#ff9a4d] to-[#991b1b]">
+    <div className="font-display text-xl sm:text-2xl text-transparent bg-clip-text bg-gradient-to-r from-[#38bdf8] to-[#1d4ed8]">
       {stat.value}
     </div>
     <div className="mt-1 text-[9px] uppercase tracking-[0.18em] text-white/50">
@@ -71,10 +71,10 @@ export const ProjectCaseStudy = () => {
   const upcoming = nextProject(project.slug);
 
   return (
-    <ClickSpark color="#ff9a4d" count={10} size={14} radius={34} className="relative flex min-h-screen w-full flex-col items-center overflow-hidden bg-[#020202] px-[4vw] py-[4vh] pb-40 font-sans text-white">
+    <ClickSpark color="#38bdf8" count={10} size={14} radius={34} className="relative flex min-h-screen w-full flex-col items-center overflow-hidden bg-[#06080f] px-[4vw] py-[4vh] pb-40 font-sans text-white">
       <div className="absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:54px_54px] pointer-events-none" />
-      <DotGrid className="opacity-20" dotSize={1.5} gap={32} radius={150} activeColor="#ff9a4d" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[radial-gradient(#bf4417_0%,transparent_70%)] blur-[140px] opacity-10 pointer-events-none" />
+      <DotGrid className="opacity-20" dotSize={1.5} gap={32} radius={150} activeColor="#38bdf8" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[radial-gradient(#06b6d4_0%,transparent_70%)] blur-[140px] opacity-10 pointer-events-none" />
 
       <SEO
         title={`${project.title} – Case Study by Shah Dhairya`}
@@ -86,7 +86,7 @@ export const ProjectCaseStudy = () => {
         <motion.div {...reveal()}>
           <Link
             to="/projects"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-white/50 hover:text-[#ff9a4d] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-white/50 hover:text-[#38bdf8] transition-colors"
           >
             <ArrowLeft size={15} />
             Back to Projects
@@ -97,17 +97,17 @@ export const ProjectCaseStudy = () => {
           {...reveal(0.1)}
           className="mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-md"
         >
-          <div className="h-1 bg-gradient-to-r from-[#bf4417] via-amber-500 to-[#991b1b]" />
+          <div className="h-1 bg-gradient-to-r from-[#06b6d4] via-amber-500 to-[#1d4ed8]" />
 
           <div className="p-8 md:p-12">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#bf4417]/10 border border-[#bf4417]/30 text-[11px] font-bold text-[#ff9a4d]">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#06b6d4]/10 border border-[#06b6d4]/30 text-[11px] font-bold text-[#38bdf8]">
                 {project.category}
               </span>
               <span className="text-[11px] uppercase tracking-[0.2em] text-white/50 font-mono">
                 {project.year} · {project.role}
               </span>
-              <span className="ml-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-400/10 border border-emerald-400/30 text-emerald-400 text-[11px] font-bold">
+              <span className="ml-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-400/10 border border-emerald-400/30 text-cyan-400 text-[11px] font-bold">
                 {project.status}
               </span>
             </div>
@@ -124,7 +124,7 @@ export const ProjectCaseStudy = () => {
               {project.stack.map((s) => (
                 <span
                   key={s}
-                  className="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-[12px] font-mono text-white/60 hover:text-[#ff9a4d] hover:border-[#bf4417]/50 transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-[12px] font-mono text-white/60 hover:text-[#38bdf8] hover:border-[#06b6d4]/50 transition-colors"
                 >
                   {s}
                 </span>
@@ -137,7 +137,7 @@ export const ProjectCaseStudy = () => {
                   href={project.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#bf4417] to-[#991b1b] hover:from-[#ea580c] hover:to-[#7f1d1d] text-sm font-semibold text-white transition-all duration-300 shadow-[0_0_18px_rgba(191,68,23,0.35)]"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#06b6d4] to-[#1d4ed8] hover:from-[#22d3ee] hover:to-[#1e3a8a] text-sm font-semibold text-white transition-all duration-300 shadow-[0_0_18px_rgba(6,182,212,0.35)]"
                 >
                   Open Live App <ArrowUpRight size={15} />
                 </a>
@@ -147,7 +147,7 @@ export const ProjectCaseStudy = () => {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/15 text-sm font-semibold text-white/70 hover:text-[#ff9a4d] hover:border-[#bf4417]/50 transition-all duration-300"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/15 text-sm font-semibold text-white/70 hover:text-[#38bdf8] hover:border-[#06b6d4]/50 transition-all duration-300"
                 >
                   <GithubIcon size={16} />
                   GitHub Repository
@@ -197,7 +197,7 @@ export const ProjectCaseStudy = () => {
                       key={point}
                       className="flex items-start gap-3 text-white/70 leading-relaxed"
                     >
-                      <CheckCircle2 size={16} className="text-[#bf4417] mt-1 shrink-0" />
+                      <CheckCircle2 size={16} className="text-[#06b6d4] mt-1 shrink-0" />
                       <span className="text-[14px] md:text-[15px]">{point}</span>
                     </li>
                   ))}
@@ -213,9 +213,9 @@ export const ProjectCaseStudy = () => {
                   {project.capabilities.map((cap) => (
                     <div
                       key={cap}
-                      className="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#bf4417]/40 hover:bg-white/[0.04] transition-all duration-300"
+                      className="flex items-center gap-3 px-4 py-3.5 rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#06b6d4]/40 hover:bg-white/[0.04] transition-all duration-300"
                     >
-                      <Code2 size={15} className="text-[#bf4417] shrink-0" />
+                      <Code2 size={15} className="text-[#06b6d4] shrink-0" />
                       <span className="text-[13px] text-white/75">{cap}</span>
                     </div>
                   ))}
@@ -234,7 +234,7 @@ export const ProjectCaseStudy = () => {
                     className="w-full h-auto object-cover"
                   />
                   <div className="flex items-center gap-2 px-4 py-3 border-t border-white/10 bg-black/40">
-                    <LayoutGrid size={13} className="text-[#bf4417]" />
+                    <LayoutGrid size={13} className="text-[#06b6d4]" />
                     <span className="text-[11px] uppercase tracking-widest text-white/45 font-mono">
                       {project.title} — Primary Interface
                     </span>
@@ -251,14 +251,14 @@ export const ProjectCaseStudy = () => {
                   {project.challenges.map((challenge, i) => (
                     <div
                       key={challenge.title}
-                      className="flex gap-5 p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#bf4417]/40 transition-all duration-300"
+                      className="flex gap-5 p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#06b6d4]/40 transition-all duration-300"
                     >
-                      <span className="font-mono text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#ff9a4d] to-[#991b1b] shrink-0">
+                      <span className="font-mono text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#38bdf8] to-[#1d4ed8] shrink-0">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <div>
                         <div className="flex items-center gap-2 mb-1.5">
-                          <Cpu size={14} className="text-[#bf4417]" />
+                          <Cpu size={14} className="text-[#06b6d4]" />
                           <h4 className="text-white font-semibold">{challenge.title}</h4>
                         </div>
                         <p className="text-white/55 leading-relaxed text-[14px]">
@@ -273,14 +273,14 @@ export const ProjectCaseStudy = () => {
               <motion.div {...reveal(0.32)} className="flex flex-wrap gap-4">
                 <Link
                   to="/projects"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#bf4417] to-[#991b1b] hover:from-[#ea580c] hover:to-[#7f1d1d] text-sm font-semibold text-white transition-all duration-300 shadow-[0_0_18px_rgba(191,68,23,0.35)]"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#06b6d4] to-[#1d4ed8] hover:from-[#22d3ee] hover:to-[#1e3a8a] text-sm font-semibold text-white transition-all duration-300 shadow-[0_0_18px_rgba(6,182,212,0.35)]"
                 >
                   <ArrowLeft size={15} />
                   All Projects
                 </Link>
                 <a
                   href="mailto:sdhairyah@gmail.com"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/15 text-sm font-semibold text-white/70 hover:text-[#ff9a4d] hover:border-[#bf4417]/50 transition-all duration-300"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/15 text-sm font-semibold text-white/70 hover:text-[#38bdf8] hover:border-[#06b6d4]/50 transition-all duration-300"
                 >
                   Contact Me
                 </a>
@@ -293,15 +293,15 @@ export const ProjectCaseStudy = () => {
           <motion.div {...reveal(0.18)} className="mt-14">
             <Link
               to={`/projects/${upcoming.slug}`}
-              className="group relative flex flex-col gap-6 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-7 transition-all duration-500 hover:border-[#bf4417]/50 hover:bg-white/[0.05] sm:flex-row sm:items-center sm:justify-between md:p-9"
+              className="group relative flex flex-col gap-6 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-7 transition-all duration-500 hover:border-[#06b6d4]/50 hover:bg-white/[0.05] sm:flex-row sm:items-center sm:justify-between md:p-9"
             >
-              <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(#bf4417,transparent)] opacity-0 blur-[70px] transition-opacity duration-500 group-hover:opacity-30" />
+              <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(#06b6d4,transparent)] opacity-0 blur-[70px] transition-opacity duration-500 group-hover:opacity-30" />
               <div className="relative min-w-0">
-                <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#ff9a4d]">
+                <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#38bdf8]">
                   <ArrowRight size={12} />
                   Next Project
                 </span>
-                <h3 className="mt-3 font-display text-2xl font-extrabold leading-tight text-white transition-colors duration-300 group-hover:text-[#ff9a4d] md:text-3xl">
+                <h3 className="mt-3 font-display text-2xl font-extrabold leading-tight text-white transition-colors duration-300 group-hover:text-[#38bdf8] md:text-3xl">
                   {upcoming.title}
                 </h3>
                 <p className="mt-3 max-w-xl text-sm font-light leading-relaxed text-white/60 line-clamp-2">
@@ -318,7 +318,7 @@ export const ProjectCaseStudy = () => {
                   ))}
                 </div>
               </div>
-              <span className="relative inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-white/70 transition-all duration-300 group-hover:border-[#bf4417]/50 group-hover:text-white sm:self-center">
+              <span className="relative inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-white/70 transition-all duration-300 group-hover:border-[#06b6d4]/50 group-hover:text-white sm:self-center">
                 Read Case Study
                 <ArrowUpRight
                   size={14}
@@ -340,9 +340,9 @@ export const ProjectCaseStudy = () => {
               <Link
                 key={p.slug}
                 to={`/projects/${p.slug}`}
-                className="group rounded-2xl border border-white/10 bg-white/[0.02] p-4 hover:border-[#bf4417]/50 hover:bg-white/[0.04] transition-all duration-300"
+                className="group rounded-2xl border border-white/10 bg-white/[0.02] p-4 hover:border-[#06b6d4]/50 hover:bg-white/[0.04] transition-all duration-300"
               >
-                <FolderGit2 size={16} className="text-[#bf4417] mb-2.5" />
+                <FolderGit2 size={16} className="text-[#06b6d4] mb-2.5" />
                 <div className="text-[13px] font-semibold text-white/80 group-hover:text-white leading-snug">
                   {p.title}
                 </div>

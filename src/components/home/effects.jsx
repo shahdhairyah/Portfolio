@@ -30,7 +30,7 @@ export const ParticleField = () => (
     {particles.map((p) => (
       <motion.div
         key={p.id}
-        className="absolute rounded-full bg-[#bf4417]/30"
+        className="absolute rounded-full bg-[#06b6d4]/30"
         style={{ width: p.size, height: p.size, left: `${p.x}%`, top: `${p.y}%` }}
         animate={{ y: [0, -80, 0], opacity: [0.15, 0.5, 0.15] }}
         transition={{ duration: p.duration, repeat: Infinity, delay: p.delay, ease: "linear" }}
@@ -47,15 +47,15 @@ const orbitTechs = ["React", "PHP", "Python", "Node.js", "MySQL", "Tailwind", "G
 export const OrbitRing = () => (
   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
     <div className="relative w-[340px] h-[340px] md:w-[480px] md:h-[480px]">
-      <div className="absolute inset-0 rounded-full border border-dashed border-[#bf4417]/15" />
-      <div className="absolute inset-6 rounded-full border border-[#bf4417]/8" />
+      <div className="absolute inset-0 rounded-full border border-dashed border-[#06b6d4]/15" />
+      <div className="absolute inset-6 rounded-full border border-[#06b6d4]/8" />
       <motion.div
         className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2"
         animate={{ rotate: 360 }}
         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
         style={{ transformOrigin: "50% 240px" }}
       >
-        <div className="w-2.5 h-2.5 rounded-full bg-[#bf4417] shadow-[0_0_12px_rgba(191,68,23,0.6)]" />
+        <div className="w-2.5 h-2.5 rounded-full bg-[#06b6d4] shadow-[0_0_12px_rgba(6,182,212,0.6)]" />
       </motion.div>
       {orbitTechs.map((tech, i) => {
         const angle = (i / orbitTechs.length) * 360;
@@ -105,7 +105,7 @@ export const GlitchText = ({ children, className }) => {
       {glitch && (
         <>
           <span
-            className="absolute inset-0 text-[#bf4417] opacity-70 z-20"
+            className="absolute inset-0 text-[#06b6d4] opacity-70 z-20"
             style={{ clipPath: "inset(20% 0 60% 0)", transform: "translate(-2px, 1px)" }}
             aria-hidden
           >
@@ -230,7 +230,7 @@ export const MouseGlow = () => {
         style={{
           left: pos.x,
           top: pos.y,
-          background: "radial-gradient(circle, #bf4417 0%, transparent 70%)",
+          background: "radial-gradient(circle, #06b6d4 0%, transparent 70%)",
           transition: "left 0.15s ease-out, top 0.15s ease-out",
         }}
       />
@@ -256,7 +256,7 @@ export const AnimatedRole = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: "-100%", opacity: 0 }}
           transition={{ duration: 0.3, ease: EASE }}
-          className="absolute left-0 bottom-0 text-transparent bg-clip-text bg-gradient-to-r from-[#bf4417] via-amber-500 to-[#ff9a4d] font-semibold whitespace-nowrap"
+          className="absolute left-0 bottom-0 text-transparent bg-clip-text bg-gradient-to-r from-[#06b6d4] via-amber-500 to-[#38bdf8] font-semibold whitespace-nowrap"
         >
           {ROLES[index]}
         </motion.span>
@@ -285,7 +285,7 @@ export const RotatingWord = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: "-100%", opacity: 0 }}
           transition={{ duration: 0.3, ease: EASE }}
-          className="absolute left-0 bottom-0 text-transparent bg-clip-text bg-gradient-to-r from-[#bf4417] via-amber-600 to-[#991b1b] font-semibold whitespace-nowrap"
+          className="absolute left-0 bottom-0 text-transparent bg-clip-text bg-gradient-to-r from-[#06b6d4] via-amber-600 to-[#1d4ed8] font-semibold whitespace-nowrap"
         >
           {rotatingWords[index]}
         </motion.span>

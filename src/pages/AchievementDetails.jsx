@@ -199,10 +199,10 @@ export const AchievementDetails = () => {
   const Icon = hack.icon;
 
   return (
-    <ClickSpark color="#ff9a4d" count={10} size={14} radius={34} className="relative flex min-h-screen w-full flex-col items-center overflow-hidden bg-[#020202] px-[4vw] py-[4vh] pb-40 font-sans text-white">
+    <ClickSpark color="#38bdf8" count={10} size={14} radius={34} className="relative flex min-h-screen w-full flex-col items-center overflow-hidden bg-[#06080f] px-[4vw] py-[4vh] pb-40 font-sans text-white">
       <div className="absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:54px_54px] pointer-events-none" />
-      <DotGrid className="opacity-20" dotSize={1.5} gap={32} radius={150} activeColor="#ff9a4d" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[radial-gradient(#bf4417_0%,transparent_70%)] blur-[140px] opacity-10 pointer-events-none" />
+      <DotGrid className="opacity-20" dotSize={1.5} gap={32} radius={150} activeColor="#38bdf8" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[radial-gradient(#06b6d4_0%,transparent_70%)] blur-[140px] opacity-10 pointer-events-none" />
 
       <span
         aria-hidden
@@ -230,7 +230,7 @@ export const AchievementDetails = () => {
         <motion.div {...reveal()}>
           <Link
             to="/achievements"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-white/50 hover:text-[#ff9a4d] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-white/50 hover:text-[#38bdf8] transition-colors"
           >
             <ArrowLeft size={15} />
             Back to Achievements
@@ -241,15 +241,15 @@ export const AchievementDetails = () => {
           {...reveal(0.1)}
           className="mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-md"
         >
-          <div className="h-1 bg-gradient-to-r from-[#bf4417] via-amber-500 to-[#991b1b]" />
+          <div className="h-1 bg-gradient-to-r from-[#06b6d4] via-amber-500 to-[#1d4ed8]" />
 
           <div className="p-8 md:p-12">
             <div className="flex flex-wrap items-center gap-4">
-              <div className="flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#bf4417]/20 to-[#991b1b]/10 border border-[#bf4417]/30 text-[#ff9a4d] shadow-[0_0_24px_rgba(191,68,23,0.3)]">
+              <div className="flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-[#06b6d4]/20 to-[#1d4ed8]/10 border border-[#06b6d4]/30 text-[#38bdf8] shadow-[0_0_24px_rgba(6,182,212,0.3)]">
                 <Icon size={28} />
               </div>
               <div className="flex flex-col gap-1.5">
-                <span className="inline-flex items-center gap-1.5 w-fit px-3 py-1 rounded-md bg-[#bf4417]/10 border border-[#bf4417]/30 text-[11px] font-bold text-[#ff9a4d]">
+                <span className="inline-flex items-center gap-1.5 w-fit px-3 py-1 rounded-md bg-[#06b6d4]/10 border border-[#06b6d4]/30 text-[11px] font-bold text-[#38bdf8]">
                   {hack.org}
                 </span>
                 <span className="text-[11px] uppercase tracking-[0.2em] text-white/50 font-mono">
@@ -267,8 +267,8 @@ export const AchievementDetails = () => {
             </h1>
 
             {hack.paperTitle && (
-              <div className="mt-4 p-4 rounded-xl border border-[#bf4417]/30 bg-[#bf4417]/[0.08] backdrop-blur-sm">
-                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#ff9a4d] mb-1">
+              <div className="mt-4 p-4 rounded-xl border border-[#06b6d4]/30 bg-[#06b6d4]/[0.08] backdrop-blur-sm">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#38bdf8] mb-1">
                   Published Paper Title
                 </span>
                 <p className="font-display text-base sm:text-lg text-white font-medium italic">
@@ -286,12 +286,12 @@ export const AchievementDetails = () => {
                 {...reveal(0.15)}
                 className="relative mt-8 pl-6 md:pl-8 py-2"
               >
-                <span className="absolute left-0 top-0 bottom-0 w-1 rounded-full bg-gradient-to-b from-[#ff9a4d] to-[#991b1b]" />
+                <span className="absolute left-0 top-0 bottom-0 w-1 rounded-full bg-gradient-to-b from-[#38bdf8] to-[#1d4ed8]" />
                 <svg
                   viewBox="0 0 24 24"
                   fill="currentColor"
                   aria-hidden
-                  className="absolute -top-3 -left-1 w-9 h-9 text-[#bf4417]/25"
+                  className="absolute -top-3 -left-1 w-9 h-9 text-[#06b6d4]/25"
                 >
                   <path d="M10 7.5c-2.5 0-4.5 2-4.5 4.5s2 4.5 4.5 4.5 4.5-2 4.5-4.5c0-.3 0-.6-.1-.9C13.6 8.4 11.9 7.2 10 7.5Zm8.5 0c-2.5 0-4.5 2-4.5 4.5s2 4.5 4.5 4.5 4.5-2 4.5-4.5c0-.3 0-.6-.1-.9-.3-1.2-2-2.4-3.9-2.1l-.5-.8Z" />
                 </svg>
@@ -305,9 +305,9 @@ export const AchievementDetails = () => {
               {hack.stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="px-5 py-6 rounded-2xl bg-white/[0.02] border border-white/5 border-l-2 border-l-[#bf4417]"
+                  className="px-5 py-6 rounded-2xl bg-white/[0.02] border border-white/5 border-l-2 border-l-[#06b6d4]"
                 >
-                  <div className="font-display text-2xl sm:text-3xl text-transparent bg-clip-text bg-gradient-to-r from-[#ff9a4d] to-[#991b1b]">
+                  <div className="font-display text-2xl sm:text-3xl text-transparent bg-clip-text bg-gradient-to-r from-[#38bdf8] to-[#1d4ed8]">
                     {stat.value}
                   </div>
                   <div className="mt-2 text-[10px] uppercase tracking-[0.16em] text-white/50">
@@ -321,12 +321,12 @@ export const AchievementDetails = () => {
             {hack.documents && hack.documents.length > 0 && currentDoc && (
               <motion.div
                 {...reveal(0.2)}
-                className="mt-10 overflow-hidden rounded-3xl border border-[#bf4417]/35 bg-gradient-to-b from-[#160803]/80 via-[#0a0a0a] to-[#040404] shadow-[0_0_50px_rgba(191,68,23,0.22)] backdrop-blur-md"
+                className="mt-10 overflow-hidden rounded-3xl border border-[#06b6d4]/35 bg-gradient-to-b from-[#160803]/80 via-[#0a0a0a] to-[#040404] shadow-[0_0_50px_rgba(6,182,212,0.22)] backdrop-blur-md"
               >
                 {/* Stage Header / Document Control Bar */}
                 <div className="flex flex-wrap items-center justify-between gap-4 p-5 md:p-6 border-b border-white/10 bg-white/[0.02]">
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-[#bf4417]/30 to-[#991b1b]/20 border border-[#bf4417]/40 text-[#ff9a4d] shadow-[0_0_18px_rgba(191,68,23,0.35)] shrink-0">
+                    <div className="flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-[#06b6d4]/30 to-[#1d4ed8]/20 border border-[#06b6d4]/40 text-[#38bdf8] shadow-[0_0_18px_rgba(6,182,212,0.35)] shrink-0">
                       {currentDoc.id === "paper" ? (
                         <FileText size={22} />
                       ) : currentDoc.id === "certificate" ? (
@@ -337,10 +337,10 @@ export const AchievementDetails = () => {
                     </div>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-[#bf4417]/20 border border-[#bf4417]/40 text-[#ff9a4d]">
+                        <span className="font-mono text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-[#06b6d4]/20 border border-[#06b6d4]/40 text-[#38bdf8]">
                           {currentDoc.badge}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-400">
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-cyan-400">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                           Verified Official Document
                         </span>
@@ -361,7 +361,7 @@ export const AchievementDetails = () => {
                         download="IJRTI2610697-Dhairya-Shah.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#bf4417] hover:bg-[#d8501c] text-white text-xs font-semibold tracking-wide transition-all duration-200 shadow-[0_0_20px_rgba(191,68,23,0.4)] hover:scale-[1.02]"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#06b6d4] hover:bg-[#d8501c] text-white text-xs font-semibold tracking-wide transition-all duration-200 shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:scale-[1.02]"
                       >
                         <Download size={14} />
                         Download PDF
@@ -409,7 +409,7 @@ export const AchievementDetails = () => {
                         {/* Document Metadata Bar */}
                         <div className="px-5 py-3 border-t border-white/10 bg-black/60 flex flex-wrap items-center justify-between gap-3 text-xs text-white/60">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-[#ff9a4d]">Paper ID: IJRTI2610697</span>
+                            <span className="font-mono text-[#38bdf8]">Paper ID: IJRTI2610697</span>
                             <span>·</span>
                             <span>ISSN: 2456-3315</span>
                             <span>·</span>
@@ -426,7 +426,7 @@ export const AchievementDetails = () => {
                             href={currentDoc.pdfUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[#ff9a4d] hover:text-white transition-colors"
+                            className="inline-flex items-center gap-1 text-[#38bdf8] hover:text-white transition-colors"
                           >
                             Open full PDF in new tab <ExternalLink size={12} />
                           </a>
@@ -453,7 +453,7 @@ export const AchievementDetails = () => {
                               href={currentDoc.externalUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/80 hover:bg-[#bf4417] border border-white/20 text-white text-xs font-semibold backdrop-blur-md transition-colors shadow-lg"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/80 hover:bg-[#06b6d4] border border-white/20 text-white text-xs font-semibold backdrop-blur-md transition-colors shadow-lg"
                             >
                               Verify on IJRTI Portal <ExternalLink size={12} />
                             </a>
@@ -461,10 +461,10 @@ export const AchievementDetails = () => {
                         </div>
 
                         {/* Live official document link & verification box */}
-                        <div className="mt-5 w-full max-w-3xl rounded-2xl border border-[#bf4417]/30 bg-gradient-to-r from-[#bf4417]/10 via-black/40 to-black/20 p-4 md:p-5 flex flex-wrap items-center justify-between gap-4 text-left shadow-lg backdrop-blur-sm">
+                        <div className="mt-5 w-full max-w-3xl rounded-2xl border border-[#06b6d4]/30 bg-gradient-to-r from-[#06b6d4]/10 via-black/40 to-black/20 p-4 md:p-5 flex flex-wrap items-center justify-between gap-4 text-left shadow-lg backdrop-blur-sm">
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-mono text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 inline-flex items-center gap-1">
+                              <span className="font-mono text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-cyan-500/15 border border-emerald-500/30 text-cyan-400 inline-flex items-center gap-1">
                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                                 Official Live Link
                               </span>
@@ -476,7 +476,7 @@ export const AchievementDetails = () => {
                               href={currentDoc.externalUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="mt-1.5 block font-mono text-xs text-[#ff9a4d] hover:text-white hover:underline truncate"
+                              className="mt-1.5 block font-mono text-xs text-[#38bdf8] hover:text-white hover:underline truncate"
                             >
                               {currentDoc.externalUrl}
                             </a>
@@ -488,7 +488,7 @@ export const AchievementDetails = () => {
                             href={currentDoc.externalUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#bf4417] to-[#d8501c] hover:brightness-110 text-white text-xs font-semibold tracking-wide transition-all shadow-[0_0_20px_rgba(191,68,23,0.35)] shrink-0 hover:scale-[1.02]"
+                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#06b6d4] to-[#d8501c] hover:brightness-110 text-white text-xs font-semibold tracking-wide transition-all shadow-[0_0_20px_rgba(6,182,212,0.35)] shrink-0 hover:scale-[1.02]"
                           >
                             <span>Open Official Portal</span>
                             <ExternalLink size={13} />
@@ -505,7 +505,7 @@ export const AchievementDetails = () => {
                     <span className="text-[11px] font-mono uppercase tracking-wider text-white/50">
                       Document Showcase · Select Cover to Switch View
                     </span>
-                    <span className="text-[11px] font-mono text-[#ff9a4d]">
+                    <span className="text-[11px] font-mono text-[#38bdf8]">
                       {activeDocId === "paper"
                         ? "1/3 · Paper PDF"
                         : activeDocId === "certificate"
@@ -524,7 +524,7 @@ export const AchievementDetails = () => {
                           onClick={() => setActiveDocId(doc.id)}
                           className={`group relative text-left rounded-2xl overflow-hidden p-3 transition-all duration-300 border ${
                             isActive
-                              ? "border-[#ff9a4d] ring-2 ring-[#bf4417]/60 bg-gradient-to-b from-[#bf4417]/25 via-white/[0.04] to-transparent shadow-[0_0_25px_rgba(191,68,23,0.35)]"
+                              ? "border-[#38bdf8] ring-2 ring-[#06b6d4]/60 bg-gradient-to-b from-[#06b6d4]/25 via-white/[0.04] to-transparent shadow-[0_0_25px_rgba(6,182,212,0.35)]"
                               : "border-white/10 bg-white/[0.02] hover:border-white/25 hover:bg-white/[0.05] opacity-75 hover:opacity-100"
                           }`}
                         >
@@ -542,13 +542,13 @@ export const AchievementDetails = () => {
 
                             {/* Active Indicator Badge */}
                             {isActive && (
-                              <span className="absolute top-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/90 text-white font-mono text-[9px] uppercase tracking-wider font-semibold shadow-md backdrop-blur-md">
+                              <span className="absolute top-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-500/90 text-white font-mono text-[9px] uppercase tracking-wider font-semibold shadow-md backdrop-blur-md">
                                 <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                                 Active View
                               </span>
                             )}
 
-                            <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black/80 border border-white/15 text-[10px] font-mono text-[#ff9a4d]">
+                            <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black/80 border border-white/15 text-[10px] font-mono text-[#38bdf8]">
                               {doc.badge}
                             </span>
                           </div>
@@ -559,7 +559,7 @@ export const AchievementDetails = () => {
                               <span
                                 className={`block font-display text-sm font-bold truncate ${
                                   isActive
-                                    ? "text-[#ff9a4d]"
+                                    ? "text-[#38bdf8]"
                                     : "text-white group-hover:text-white/90"
                                 }`}
                               >
@@ -572,7 +572,7 @@ export const AchievementDetails = () => {
                             <div
                               className={`flex items-center justify-center w-7 h-7 rounded-lg shrink-0 transition-colors ${
                                 isActive
-                                  ? "bg-[#bf4417] text-white"
+                                  ? "bg-[#06b6d4] text-white"
                                   : "bg-white/5 text-white/40 group-hover:bg-white/10 group-hover:text-white"
                               }`}
                             >
@@ -603,7 +603,7 @@ export const AchievementDetails = () => {
             {hack.team && hack.team.length > 0 && (
               <div className="mt-10 rounded-2xl border border-white/10 bg-black/20 p-6 md:p-8">
                 <div className="flex items-center gap-2.5">
-                  <Users size={16} className="text-[#bf4417]" />
+                  <Users size={16} className="text-[#06b6d4]" />
                   <h2 className="text-sm font-bold uppercase tracking-widest text-white/80">
                     Team Members
                   </h2>
@@ -618,7 +618,7 @@ export const AchievementDetails = () => {
                       transition={{ duration: 0.4, delay: i * 0.08, ease: EASE }}
                       className="flex items-center gap-4"
                     >
-                      <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[#bf4417]/20 to-[#991b1b]/10 border border-[#bf4417]/30 text-[#ff9a4d] font-display font-bold">
+                      <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[#06b6d4]/20 to-[#1d4ed8]/10 border border-[#06b6d4]/30 text-[#38bdf8] font-display font-bold">
                         {m.name.split(" ").map((p) => p[0]).join("").slice(0, 2)}
                       </span>
                       <div>
@@ -634,11 +634,11 @@ export const AchievementDetails = () => {
             {hack.links && !hack.documents && (
               <motion.div
                 {...reveal(0.22)}
-                className="mt-10 rounded-2xl border border-[#bf4417]/35 bg-gradient-to-b from-[#bf4417]/10 via-black/40 to-black/30 p-6 md:p-8 shadow-[0_0_35px_rgba(191,68,23,0.18)]"
+                className="mt-10 rounded-2xl border border-[#06b6d4]/35 bg-gradient-to-b from-[#06b6d4]/10 via-black/40 to-black/30 p-6 md:p-8 shadow-[0_0_35px_rgba(6,182,212,0.18)]"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <FileCheck size={18} className="text-[#ff9a4d]" />
+                    <FileCheck size={18} className="text-[#38bdf8]" />
                     <h2 className="text-sm font-bold uppercase tracking-widest text-white">
                       Official Links &amp; Verification Documents
                     </h2>
@@ -661,7 +661,7 @@ export const AchievementDetails = () => {
                       href={hack.links.paper}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] hover:border-[#bf4417] hover:bg-white/[0.05] transition-all duration-300 shadow-lg"
+                      className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] hover:border-[#06b6d4] hover:bg-white/[0.05] transition-all duration-300 shadow-lg"
                     >
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-black/50 border-b border-white/10">
                         <img
@@ -671,7 +671,7 @@ export const AchievementDetails = () => {
                           className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                        <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-black/80 border border-white/15 text-[10px] font-bold uppercase tracking-wider text-[#ff9a4d] backdrop-blur-md">
+                        <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-black/80 border border-white/15 text-[10px] font-bold uppercase tracking-wider text-[#38bdf8] backdrop-blur-md">
                           <FileText size={11} />
                           Paper PDF
                         </span>
@@ -681,14 +681,14 @@ export const AchievementDetails = () => {
                       </div>
                       <div className="p-4 flex items-center justify-between gap-3">
                         <div className="min-w-0">
-                          <span className="block text-sm font-bold text-white group-hover:text-[#ff9a4d] transition-colors truncate">
+                          <span className="block text-sm font-bold text-white group-hover:text-[#38bdf8] transition-colors truncate">
                             Read Research Paper (PDF)
                           </span>
                           <span className="block text-[11px] font-mono text-white/45 truncate mt-0.5">
                             Full Published Paper · IJRTI
                           </span>
                         </div>
-                        <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#bf4417]/20 border border-[#bf4417]/40 text-[#ff9a4d] group-hover:scale-110 transition-transform shrink-0">
+                        <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#06b6d4]/20 border border-[#06b6d4]/40 text-[#38bdf8] group-hover:scale-110 transition-transform shrink-0">
                           <ArrowUpRight size={15} />
                         </span>
                       </div>
@@ -751,7 +751,7 @@ export const AchievementDetails = () => {
                           />
                         ) : (
                           <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-emerald-950/40 via-black/60 to-black p-4 text-center">
-                            <Award size={36} className="text-emerald-400/60 mb-2" />
+                            <Award size={36} className="text-cyan-400/60 mb-2" />
                             <span className="font-display text-sm font-bold text-white/80">
                               {hack.links.certificateLabel || "Official Certificate"}
                             </span>
@@ -835,7 +835,7 @@ export const AchievementDetails = () => {
 
             <div className="mt-10 rounded-2xl border border-white/10 bg-black/20 p-6 md:p-8">
               <div className="flex items-center gap-2.5">
-                <Sparkles size={16} className="text-[#bf4417]" />
+                <Sparkles size={16} className="text-[#06b6d4]" />
                 <h2 className="text-sm font-bold uppercase tracking-widest text-white/80">
                   Full Details
                 </h2>
@@ -850,7 +850,7 @@ export const AchievementDetails = () => {
                     transition={{ duration: 0.4, delay: i * 0.08, ease: EASE }}
                     className="flex items-start gap-3.5 text-white/70 leading-relaxed"
                   >
-                    <span className="mt-1.5 w-2 h-2 rotate-45 bg-[#bf4417] shrink-0" />
+                    <span className="mt-1.5 w-2 h-2 rotate-45 bg-[#06b6d4] shrink-0" />
                     {d}
                   </motion.li>
                 ))}
@@ -860,11 +860,11 @@ export const AchievementDetails = () => {
             {gallery.length > 0 && (
               <div className="mt-14">
                 <motion.div {...reveal(0.1)} className="flex items-end gap-2.5">
-                  <Sparkles size={18} className="text-[#bf4417]" />
+                  <Sparkles size={18} className="text-[#06b6d4]" />
                   <h2 className="text-sm font-bold uppercase tracking-widest text-white/80">
                     Moments from the journey
                   </h2>
-                  <span className="ml-auto flex items-center justify-center min-w-9 h-9 px-2 rounded-full bg-[#bf4417]/10 border border-[#bf4417]/30 text-[#ff9a4d] text-xs font-mono font-bold">
+                  <span className="ml-auto flex items-center justify-center min-w-9 h-9 px-2 rounded-full bg-[#06b6d4]/10 border border-[#06b6d4]/30 text-[#38bdf8] text-xs font-mono font-bold">
                     {gallery.length} photos
                   </span>
                 </motion.div>
@@ -885,7 +885,7 @@ export const AchievementDetails = () => {
                       onClick={() => setLightbox(i)}
                       className="group relative flex flex-col cursor-zoom-in rounded-xl bg-white/[0.04] border border-white/10 p-3 pb-4 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.9)] text-left"
                     >
-                      <span className="absolute -top-3 -right-3 z-10 flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-[#bf4417] to-[#991b1b] text-white text-xs font-mono font-bold shadow-[0_0_16px_rgba(191,68,23,0.5)]">
+                      <span className="absolute -top-3 -right-3 z-10 flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-[#06b6d4] to-[#1d4ed8] text-white text-xs font-mono font-bold shadow-[0_0_16px_rgba(6,182,212,0.5)]">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="relative overflow-hidden rounded-lg bg-black/30">
@@ -902,7 +902,7 @@ export const AchievementDetails = () => {
                         </span>
                       </span>
                       <span className="mt-4 flex items-start gap-2.5 px-1">
-                        <span className="w-1 self-stretch shrink-0 rounded-full bg-gradient-to-b from-[#ff9a4d] to-[#991b1b]/60" />
+                        <span className="w-1 self-stretch shrink-0 rounded-full bg-gradient-to-b from-[#38bdf8] to-[#1d4ed8]/60" />
                         <span className="text-[13px] leading-relaxed text-white/55">
                           {hack.captions && hack.captions[i]
                             ? hack.captions[i]
@@ -986,7 +986,7 @@ export const AchievementDetails = () => {
                   href={hack.links.paper}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#bf4417] to-[#991b1b] hover:from-[#ea580c] hover:to-[#7f1d1d] text-sm font-semibold text-white transition-all duration-300 shadow-[0_0_18px_rgba(191,68,23,0.35)]"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#06b6d4] to-[#1d4ed8] hover:from-[#22d3ee] hover:to-[#1e3a8a] text-sm font-semibold text-white transition-all duration-300 shadow-[0_0_18px_rgba(6,182,212,0.35)]"
                 >
                   <FileText size={15} />
                   Read Research Paper (PDF)
@@ -997,7 +997,7 @@ export const AchievementDetails = () => {
                   href={hack.links.certificate}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#bf4417] to-[#991b1b] hover:from-[#ea580c] hover:to-[#7f1d1d] text-sm font-semibold text-white transition-all duration-300 shadow-[0_0_18px_rgba(191,68,23,0.35)]"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#06b6d4] to-[#1d4ed8] hover:from-[#22d3ee] hover:to-[#1e3a8a] text-sm font-semibold text-white transition-all duration-300 shadow-[0_0_18px_rgba(6,182,212,0.35)]"
                 >
                   <Award size={15} />
                   View Certificate
@@ -1008,7 +1008,7 @@ export const AchievementDetails = () => {
                 className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-300 ${
                   hack.links?.paper || hack.links?.certificate
                     ? "border border-white/15 text-white/80 hover:text-white hover:border-white/30 bg-white/[0.03]"
-                    : "bg-gradient-to-r from-[#bf4417] to-[#991b1b] hover:from-[#ea580c] hover:to-[#7f1d1d] text-white shadow-[0_0_18px_rgba(191,68,23,0.35)]"
+                    : "bg-gradient-to-r from-[#06b6d4] to-[#1d4ed8] hover:from-[#22d3ee] hover:to-[#1e3a8a] text-white shadow-[0_0_18px_rgba(6,182,212,0.35)]"
                 }`}
               >
                 <ArrowLeft size={15} />
@@ -1016,7 +1016,7 @@ export const AchievementDetails = () => {
               </Link>
               <a
                 href="mailto:sdhairyah@gmail.com"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/15 text-sm font-semibold text-white/70 hover:text-[#ff9a4d] hover:border-[#bf4417]/50 transition-all duration-300"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/15 text-sm font-semibold text-white/70 hover:text-[#38bdf8] hover:border-[#06b6d4]/50 transition-all duration-300"
               >
                 Contact Me
               </a>

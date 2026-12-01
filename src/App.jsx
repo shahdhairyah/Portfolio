@@ -29,13 +29,13 @@ const Terms = lazyPage(() => import("@/pages/Terms"), "Terms");
 const NotFound = lazyPage(() => import("@/pages/NotFound"), "NotFound");
 
 const RouteFallback = () => (
-  <div className="flex min-h-screen w-full items-center justify-center bg-[#020202]">
+  <div className="flex min-h-screen w-full items-center justify-center bg-[#06080f]">
     <div className="flex flex-col items-center gap-4">
-      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#bf4417] via-[#ea580c] to-[#991b1b] font-syne text-sm font-extrabold text-white shadow-[0_0_20px_rgba(191,68,23,0.45)]">
+      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#06b6d4] via-[#22d3ee] to-[#1d4ed8] font-syne text-sm font-extrabold text-white shadow-[0_0_20px_rgba(6,182,212,0.45)]">
         SD
       </span>
       <span className="h-1 w-24 overflow-hidden rounded-full bg-white/10">
-        <span className="block h-full w-1/2 animate-marquee-left rounded-full bg-gradient-to-r from-[#bf4417] to-[#ff9a4d]" />
+        <span className="block h-full w-1/2 animate-marquee-left rounded-full bg-gradient-to-r from-[#06b6d4] to-[#38bdf8]" />
       </span>
     </div>
   </div>
@@ -69,7 +69,7 @@ const PageTransition = () => {
       {playing && (
         <motion.div key={pathname} className="fixed inset-0 z-[95] pointer-events-none">
           <motion.div
-            className="absolute inset-0 bg-[#020202]"
+            className="absolute inset-0 bg-[#06080f]"
             initial={{ scaleY: 0 }}
             animate={{ scaleY: [0, 1, 1, 0] }}
             exit={{ opacity: 0 }}

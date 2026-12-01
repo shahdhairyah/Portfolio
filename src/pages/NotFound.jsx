@@ -10,7 +10,7 @@ import ClickSpark from "@/components/reactbits/ClickSpark";
 
 export const NotFound = () => {
   return (
-    <ClickSpark color="#ff9a4d" count={12} size={16} radius={40} className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#020202] text-white">
+    <ClickSpark color="#38bdf8" count={12} size={16} radius={40} className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#06080f] text-white">
       <SEO
         title="Page Not Found – Shah Dhairya"
         description="The page you're looking for doesn't exist. Return to Shah Dhairya's portfolio homepage."
@@ -20,16 +20,16 @@ export const NotFound = () => {
 
       <Aurora
         className="absolute inset-0"
-        colorStops={["#bf4417", "#ea580c", "#7f1d1d"]}
+        colorStops={["#06b6d4", "#22d3ee", "#1e3a8a"]}
         speed={0.4}
         amplitude={1}
         opacity={0.35}
       />
-      <DotGrid className="opacity-30" dotSize={1.6} gap={30} radius={170} activeColor="#ff9a4d" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_10%,#020202_78%)]" />
+      <DotGrid className="opacity-30" dotSize={1.6} gap={30} radius={170} activeColor="#38bdf8" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_10%,#06080f_78%)]" />
 
       <div className="relative z-10 flex flex-col items-center px-6 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#bf4417]/30 bg-[#bf4417]/10 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#ff9a4d]">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#06b6d4]/30 bg-[#06b6d4]/10 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#38bdf8]">
           <SearchX size={12} />
           Signal lost
         </span>
@@ -38,7 +38,7 @@ export const NotFound = () => {
           text="404"
           animateOn="view"
           loop
-          className="mt-6 block font-display text-[clamp(5rem,22vw,14rem)] font-extrabold leading-none tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-white/70 to-[#bf4417]"
+          className="mt-6 block font-display text-[clamp(5rem,22vw,14rem)] font-extrabold leading-none tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white via-white/70 to-[#06b6d4]"
         />
 
         <h1 className="mt-2 text-xl font-bold uppercase tracking-[0.18em] text-white/90 sm:text-3xl">
@@ -54,7 +54,7 @@ export const NotFound = () => {
           <StarBorder
             as={Link}
             to="/"
-            color="#ff9a4d"
+            color="#38bdf8"
             backgroundColor="#1a0d08"
             textColor="#ffffff"
             speed={4.5}

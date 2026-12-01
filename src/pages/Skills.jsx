@@ -85,20 +85,20 @@ const SkillsHeader = () => (
 /* ═══ SIDEBAR ITEM ═══ */
 const SidebarItem = ({ cat, active, onClick }) => {
   const Icon = catIcons[cat.id];
-  const color = cat.id === "all" ? "#bf4417" : categoryColors[cat.id];
+  const color = cat.id === "all" ? "#06b6d4" : categoryColors[cat.id];
 
   return (
     <button
       onClick={onClick}
       className={`w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-left text-xs font-medium transition-all duration-200 ${
         active
-          ? "bg-[#bf4417]/10 text-white border border-[#bf4417]/20"
+          ? "bg-[#06b6d4]/10 text-white border border-[#06b6d4]/20"
           : "text-white/50 hover:text-white/70 hover:bg-white/[0.03] border border-transparent"
       }`}
     >
       <Icon size={15} style={{ color: active ? color : undefined }} className={active ? "" : "text-white/30"} />
       <span className="flex-1 capitalize">{cat.label}</span>
-      <span className={`font-mono text-[10px] ${active ? "text-[#bf4417]/70" : "text-white/15"}`}>
+      <span className={`font-mono text-[10px] ${active ? "text-[#06b6d4]/70" : "text-white/15"}`}>
         {catCounts[cat.id] || 0}
       </span>
     </button>
@@ -132,7 +132,7 @@ const SkillGridCard = forwardRef(({ skill, index, onHover }, ref) => {
       onMouseLeave={() => onHover(null)}
       onFocus={() => onHover(skill.name)}
       onBlur={() => onHover(null)}
-      className="group relative flex flex-col items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-5 text-center transition-all duration-300 hover:border-[#bf4417]/25 hover:bg-white/[0.045] cursor-pointer"
+      className="group relative flex flex-col items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-5 text-center transition-all duration-300 hover:border-[#06b6d4]/25 hover:bg-white/[0.045] cursor-pointer"
     >
       {/* Top accent on hover */}
       <div
@@ -172,7 +172,7 @@ const SkillGridCard = forwardRef(({ skill, index, onHover }, ref) => {
         <span
           className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wider border ${
             isCore
-              ? "bg-[#bf4417]/12 border-[#bf4417]/40 text-[#ff9a4d]"
+              ? "bg-[#06b6d4]/12 border-[#06b6d4]/40 text-[#38bdf8]"
               : "bg-white/[0.03] border-white/10 text-white/55"
           }`}
         >
@@ -219,7 +219,7 @@ const SkillProjectLinks = ({ skillName }) => {
                 <Link
                   key={p.slug}
                   to={`/projects/${p.slug}`}
-                  className="group inline-flex items-center gap-2 rounded-lg border border-[#bf4417]/30 bg-[#bf4417]/10 px-3 py-1.5 text-[11px] font-medium text-[#ff9a4d] transition-colors hover:border-[#bf4417]/70 hover:bg-[#bf4417]/20"
+                  className="group inline-flex items-center gap-2 rounded-lg border border-[#06b6d4]/30 bg-[#06b6d4]/10 px-3 py-1.5 text-[11px] font-medium text-[#38bdf8] transition-colors hover:border-[#06b6d4]/70 hover:bg-[#06b6d4]/20"
                 >
                   {p.title}
                   <ArrowUpRight
@@ -260,7 +260,7 @@ export const Skills = () => {
       : skills.filter((s) => s.category === activeCat);
 
   return (
-    <ClickSpark color="#ff9a4d" count={10} size={14} radius={34} className="relative w-full overflow-x-clip bg-[#020202]">
+    <ClickSpark color="#38bdf8" count={10} size={14} radius={34} className="relative w-full overflow-x-clip bg-[#06080f]">
       <SEO
         title="Shah Dhairya's Skills – React, Node.js, Python, MySQL"
         description="Technical skills of Shah Dhairya: React, PHP, Python, MySQL, Tailwind CSS, Git, and more."
@@ -272,8 +272,8 @@ export const Skills = () => {
 
       {/* ═══ EXPLORER SECTION ═══ */}
       <section className="relative w-full overflow-x-clip px-5 py-14 md:py-20">
-        <DotGrid className="opacity-25" dotSize={1.5} gap={32} radius={160} activeColor="#ff9a4d" />
-        <div className="pointer-events-none absolute right-0 top-0 h-[400px] w-[500px] bg-[radial-gradient(#bf4417_0%,transparent_70%)] opacity-10 blur-[140px]" />
+        <DotGrid className="opacity-25" dotSize={1.5} gap={32} radius={160} activeColor="#38bdf8" />
+        <div className="pointer-events-none absolute right-0 top-0 h-[400px] w-[500px] bg-[radial-gradient(#06b6d4_0%,transparent_70%)] opacity-10 blur-[140px]" />
 
         <div className="relative z-10 mx-auto max-w-6xl">
           {/* Section label */}
@@ -333,7 +333,7 @@ export const Skills = () => {
                 key={tier.id}
                 className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-5"
               >
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#ff9a4d]">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#38bdf8]">
                   {tier.label}
                 </p>
                 <p className="mt-2 text-[13px] leading-relaxed text-white/60">
@@ -365,7 +365,7 @@ export const Skills = () => {
               <div className="sticky top-24 rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
                 {/* Sidebar header */}
                 <div className="flex items-center gap-2 px-2 py-1.5 mb-2 border-b border-white/[0.05]">
-                  <Hash size={12} className="text-[#bf4417]/50" />
+                  <Hash size={12} className="text-[#06b6d4]/50" />
                   <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/45">Categories</span>
                 </div>
 
@@ -384,7 +384,7 @@ export const Skills = () => {
                 <div className="mt-4 pt-3 border-t border-white/[0.05] px-2">
                   <div className="flex items-center justify-between text-[9px] font-mono text-white/15 uppercase tracking-wider">
                     <span>Total</span>
-                    <span className="text-[#bf4417]/50">{filtered.length} items</span>
+                    <span className="text-[#06b6d4]/50">{filtered.length} items</span>
                   </div>
                 </div>
               </div>
@@ -394,7 +394,7 @@ export const Skills = () => {
             <div className="flex-1 min-w-0">
               {/* Breadcrumb */}
               <div className="flex items-center gap-2 mb-5 font-mono text-[11px] text-white/45">
-                <span className="text-[#bf4417]/50">skills</span>
+                <span className="text-[#06b6d4]/50">skills</span>
                 <ChevronRight size={10} />
                 <span className="text-white/50 capitalize">{activeCat === "all" ? "all" : activeCat}</span>
                 <span className="text-white/15">({filtered.length})</span>

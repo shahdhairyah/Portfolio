@@ -100,10 +100,10 @@ const AboutHeader = () => (
 
 const ProfileSection = () => {
   return (
-    <section className="relative w-full bg-[#020202] text-white px-6 pt-20 pb-20 md:pt-28 md:pb-24 overflow-hidden">
+    <section className="relative w-full bg-[#06080f] text-white px-6 pt-20 pb-20 md:pt-28 md:pb-24 overflow-hidden">
       <div className="absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:54px_54px] pointer-events-none" />
-      <DotGrid className="pointer-events-none absolute inset-0 opacity-30" dotSize={1.5} gap={30} radius={170} activeColor="#ff9a4d" />
-      <div className="absolute top-0 left-1/4 w-[600px] h-[400px] bg-[radial-gradient(#bf4417_0%,transparent_70%)] blur-[140px] opacity-15 pointer-events-none" />
+      <DotGrid className="pointer-events-none absolute inset-0 opacity-30" dotSize={1.5} gap={30} radius={170} activeColor="#38bdf8" />
+      <div className="absolute top-0 left-1/4 w-[600px] h-[400px] bg-[radial-gradient(#06b6d4_0%,transparent_70%)] blur-[140px] opacity-15 pointer-events-none" />
 
       <div className="relative z-10 mx-auto max-w-6xl">
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
@@ -112,14 +112,14 @@ const ProfileSection = () => {
             className="lg:col-span-5"
           >
             <div className="relative mx-auto w-full max-w-sm">
-              <div className="absolute -inset-6 bg-[radial-gradient(#bf4417_0%,transparent_70%)] opacity-15 blur-[40px] pointer-events-none" />
+              <div className="absolute -inset-6 bg-[radial-gradient(#06b6d4_0%,transparent_70%)] opacity-15 blur-[40px] pointer-events-none" />
               <span
                 aria-hidden
-                className="absolute -top-3 -left-3 h-10 w-10 border-t-2 border-l-2 border-[#bf4417]"
+                className="absolute -top-3 -left-3 h-10 w-10 border-t-2 border-l-2 border-[#06b6d4]"
               />
               <span
                 aria-hidden
-                className="absolute -bottom-3 -right-3 h-10 w-10 border-b-2 border-r-2 border-[#bf4417]"
+                className="absolute -bottom-3 -right-3 h-10 w-10 border-b-2 border-r-2 border-[#06b6d4]"
               />
 
               <div className="overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a] p-2 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
@@ -183,7 +183,7 @@ const ProfileSection = () => {
                 const Icon = fact.icon;
                 return (
                   <li key={fact.label} className="flex flex-wrap items-center gap-x-4 gap-y-1.5 py-3.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.04] border border-white/10 text-[#ff8a5c]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.04] border border-white/10 text-[#67e8f9]">
                       <Icon size={16} />
                     </span>
                     <span className="w-auto shrink-0 text-[11px] font-medium uppercase tracking-[0.16em] text-white/50 sm:w-36">
@@ -201,7 +201,7 @@ const ProfileSection = () => {
               <StarBorder
                 as={Link}
                 to="/contact"
-                color="#ff9a4d"
+                color="#38bdf8"
                 backgroundColor="#1a0d08"
                 textColor="#ffffff"
                 speed={4.5}
@@ -212,7 +212,7 @@ const ProfileSection = () => {
               </StarBorder>
               <Link
                 to="/resume"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-white/[0.03] border border-white/15 hover:border-[#bf4417]/60 hover:text-white text-white/80 text-sm font-medium rounded-xl transition-all duration-200"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-white/[0.03] border border-white/15 hover:border-[#06b6d4]/60 hover:text-white text-white/80 text-sm font-medium rounded-xl transition-all duration-200"
               >
                 View résumé
               </Link>
@@ -237,7 +237,7 @@ const ProfileSection = () => {
 
 const PhilosophySection = () => {
   return (
-    <section className="relative w-full bg-[#020202] text-white px-6 pb-24 md:pb-32 overflow-hidden">
+    <section className="relative w-full bg-[#06080f] text-white px-6 pb-24 md:pb-32 overflow-hidden">
       <div className="relative z-10 mx-auto max-w-6xl">
         <motion.div {...reveal()} className="max-w-2xl">
           <SectionEyebrow icon={Compass}>How I Work</SectionEyebrow>
@@ -260,7 +260,7 @@ const PhilosophySection = () => {
               <SpotlightCard className="group relative h-full p-7 transition-all duration-300 hover:-translate-y-1">
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute -top-2 right-4 font-display text-[88px] font-extrabold leading-none text-transparent [-webkit-text-stroke:1px_rgba(191,68,23,0.35)] select-none transition-all duration-300 group-hover:[-webkit-text-stroke-color:rgba(191,68,23,0.7)]"
+                  className="pointer-events-none absolute -top-2 right-4 font-display text-[88px] font-extrabold leading-none text-transparent [-webkit-text-stroke:1px_rgba(6,182,212,0.35)] select-none transition-all duration-300 group-hover:[-webkit-text-stroke-color:rgba(6,182,212,0.7)]"
                 >
                   {item.num}
                 </span>
@@ -274,7 +274,7 @@ const PhilosophySection = () => {
 
                 <span
                   aria-hidden
-                  className="mt-6 block h-px w-10 bg-gradient-to-r from-[#bf4417] to-transparent transition-all duration-300 group-hover:w-full"
+                  className="mt-6 block h-px w-10 bg-gradient-to-r from-[#06b6d4] to-transparent transition-all duration-300 group-hover:w-full"
                 />
               </SpotlightCard>
             </motion.article>
@@ -296,7 +296,7 @@ const ClosingSection = () => (
 
 export const About = () => {
   return (
-    <ClickSpark color="#ff9a4d" count={10} size={14} radius={34} className="w-full overflow-x-clip bg-[#020202]">
+    <ClickSpark color="#38bdf8" count={10} size={14} radius={34} className="w-full overflow-x-clip bg-[#06080f]">
       <SEO
         title="About Dhairya Shah – Full-Stack Developer Portfolio"
         description="Learn about Shah Dhairya's journey from first C program to building full-stack applications with React, PHP, Python and modern web technologies."

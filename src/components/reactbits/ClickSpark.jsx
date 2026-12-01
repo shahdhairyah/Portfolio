@@ -4,7 +4,7 @@ import PropTypes from "prop-types";
 const ClickSpark = ({
   children,
   className = "",
-  color = "#ea580c",
+  color = "#22d3ee",
   count = 10,
   size = 14,
   radius = 30,

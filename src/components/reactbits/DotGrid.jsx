@@ -8,7 +8,7 @@ const DotGrid = ({
   gap = 26,
   radius = 150,
   baseColor = "rgba(255, 255, 255, 0.14)",
-  activeColor = "#ea580c",
+  activeColor = "#22d3ee",
   style,
 }) => {
   const canvasRef = useRef(null);

@@ -23,10 +23,10 @@ const Ticker = ({ words = DEFAULT_WORDS, reverse = false, className = "" }) => {
             key={`${word}-${i}`}
             className="flex items-center gap-8 whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.18em]"
           >
-            <span className="text-white/15 transition-colors hover:text-[#bf4417]">
+            <span className="text-white/15 transition-colors hover:text-[#06b6d4]">
               {word}
             </span>
-            <span className="text-[#bf4417]/25">◆</span>
+            <span className="text-[#06b6d4]/25">◆</span>
           </span>
         ))}
       </div>

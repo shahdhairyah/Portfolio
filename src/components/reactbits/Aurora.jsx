@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import "./Aurora.css";
 
 const Aurora = ({
-  colorStops = ["#bf4417", "#ea580c", "#7f1d1d"],
+  colorStops = ["#06b6d4", "#22d3ee", "#1e3a8a"],
   speed = 0.7,
   amplitude = 1,
   opacity = 0.75,
@@ -56,7 +56,7 @@ const Aurora = ({
         const cx = width * (blob.x + Math.sin(t * blob.s + blob.p) * 0.14 * s.amplitude);
         const cy = height * (blob.y + Math.cos(t * blob.s * 1.2 + blob.p) * 0.11 * s.amplitude);
         const radius = Math.max(width, height) * blob.r * (1 + Math.sin(t * blob.s * 0.8 + blob.p) * 0.08);
-        const color = s.colorStops[blob.i % Math.max(1, s.colorStops.length)] || "#bf4417";
+        const color = s.colorStops[blob.i % Math.max(1, s.colorStops.length)] || "#06b6d4";
         const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
         gradient.addColorStop(0, color);
         gradient.addColorStop(0.35, color);

@@ -13,7 +13,6 @@ import {
   ArrowRight,
   Command,
   MapPin,
-  CircleDot,
 } from "lucide-react";
 import {
   SiReact,
@@ -46,6 +45,8 @@ import StarBorder from "@/components/reactbits/StarBorder";
 import CountUp from "@/components/reactbits/CountUp";
 import DotGrid from "@/components/reactbits/DotGrid";
 import ClickSpark from "@/components/reactbits/ClickSpark";
+import { HolographicPortrait } from "@/components/home/HolographicPortrait";
+import { ScrollNarrative } from "@/components/home/ScrollNarrative";
 
 const TICKER = [
   "React", "PHP", "Python", "Node.js", "MySQL",
@@ -135,7 +136,7 @@ const Home = () => {
   }, [location.state]);
 
   return (
-    <ClickSpark color="#ff9a4d" count={12} size={16} radius={36} className="w-full overflow-hidden bg-[#020202]">
+    <ClickSpark color="#38bdf8" count={12} size={16} radius={36} className="w-full overflow-hidden bg-[#06080f]">
       <SEO
         title="Shah Dhairya – Full-Stack Developer & Digital Architect"
         description="Portfolio of Shah Dhairya, a full-stack developer building fast, modern web applications with React, Node.js, Python, and PHP. Explore selected projects, technical stack, and achievements."
@@ -144,16 +145,18 @@ const Home = () => {
         jsonLd={personJsonLd}
       />
 
+      <ScrollNarrative />
+
       {/* HERO */}
-      <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden">
+      <section id="hero" className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden">
         <Aurora
           className="absolute inset-0"
-          colorStops={["#bf4417", "#ea580c", "#7f1d1d", "#ff9a4d"]}
+          colorStops={["#06b6d4", "#22d3ee", "#1e3a8a", "#38bdf8"]}
           speed={0.55}
           amplitude={1.15}
           opacity={0.85}
         />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_10%,#020202_78%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_10%,#06080f_78%)]" />
         <div className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] [background-size:58px_58px] [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_78%)]" />
 
         {floatingIcons.map((item, i) => {
@@ -164,7 +167,7 @@ const Home = () => {
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 1.6 + i * 0.1 }}
-              className={`absolute hidden xl:block ${item.pos} z-20 rounded-xl border border-[#bf4417]/25 bg-white/[0.04] p-3 text-[#ff9a4d]/80 backdrop-blur-md animate-bounce`}
+              className={`absolute hidden xl:block ${item.pos} z-20 rounded-xl border border-[#06b6d4]/25 bg-white/[0.04] p-3 text-[#38bdf8]/80 backdrop-blur-md animate-bounce`}
               style={{ animationDuration: item.anim }}
             >
               <Icon size={item.size} />
@@ -199,7 +202,7 @@ const Home = () => {
                 />
                 <GradientText
                   className="mt-1 block text-[clamp(2.5rem,13.5vw,8.7rem)] leading-[0.85] lg:text-[clamp(3.3rem,8vw,6.5rem)]"
-                  colors={["#bf4417", "#ea580c", "#ffb26b", "#ff9a4d", "#bf4417"]}
+                  colors={["#06b6d4", "#22d3ee", "#ffb26b", "#38bdf8", "#06b6d4"]}
                   speed={7}
                   glow={0.45}
                 >
@@ -208,14 +211,14 @@ const Home = () => {
               </h1>
 
               <div className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] uppercase tracking-[0.22em] text-white/45 lg:justify-start">
-                <span className="h-px w-9 bg-gradient-to-r from-[#bf4417] to-transparent" />
+                <span className="h-px w-9 bg-gradient-to-r from-[#06b6d4] to-transparent" />
                 <DecryptedText
                   text="Full-Stack Developer"
                   animateOn="view"
                   className="font-medium text-white/80"
                 />
-                <span className="text-[#bf4417]">/</span>
-                <span className="font-semibold text-[#ff9a4d]">Digital Architect</span>
+                <span className="text-[#06b6d4]">/</span>
+                <span className="font-semibold text-[#38bdf8]">Digital Architect</span>
               </div>
 
               <p className="mx-auto mt-7 max-w-lg text-sm font-light leading-relaxed text-white/60 sm:text-base lg:mx-0">
@@ -228,7 +231,7 @@ const Home = () => {
                   <StarBorder
                     as={Link}
                     to="/projects"
-                    color="#ff9a4d"
+                    color="#38bdf8"
                     backgroundColor="#1a0d08"
                     textColor="#ffffff"
                     speed={4.5}
@@ -256,7 +259,7 @@ const Home = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.02] text-white/60 transition-colors hover:border-[#bf4417]/50 hover:text-white"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.02] text-white/60 transition-colors hover:border-[#06b6d4]/50 hover:text-white"
                   >
                     <GithubIcon size={17} />
                   </a>
@@ -267,85 +270,21 @@ const Home = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.02] text-white/60 transition-colors hover:border-[#bf4417]/50 hover:text-white"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.02] text-white/60 transition-colors hover:border-[#06b6d4]/50 hover:text-white"
                   >
                     <LinkedinIcon size={17} />
                   </a>
                 </Magnet>
                 <span className="h-px w-8 bg-white/10" />
                 <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-white/40">
-                  <MapPin size={11} className="text-[#bf4417]" />
+                  <MapPin size={11} className="text-[#06b6d4]" />
                   Gujarat, India
                 </span>
               </div>
             </div>
 
-            {/* Right side photo & identity showcase card */}
-            <div className="relative mx-auto mt-6 w-full max-w-[390px] lg:mt-0">
-              <div className="pointer-events-none absolute -inset-10 rounded-full bg-gradient-to-br from-[#bf4417]/25 via-[#ea580c]/15 to-transparent blur-[80px]" />
-              <SpotlightCard
-                className="relative overflow-hidden rounded-[2rem] border-white/15 bg-gradient-to-b from-[#0f0704]/90 via-[#080808]/90 to-[#040404]/95 p-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_40px_rgba(191,68,23,0.18)] backdrop-blur-2xl ring-1 ring-white/10"
-                color="rgba(234, 88, 12, 0.35)"
-                size={380}
-              >
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#0a0a0a]">
-                  <picture>
-                    <source srcSet="/passport.webp" type="image/webp" />
-                    <img
-                      src="/passport.png"
-                      alt="Shah Dhairya"
-                      width="380"
-                      height="475"
-                      fetchPriority="high"
-                      decoding="async"
-                      className="h-full w-full object-cover object-top filter brightness-[0.98] contrast-[1.03] transition-transform duration-700 hover:scale-[1.03]"
-                    />
-                  </picture>
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#020202] via-[#020202]/30 to-transparent" />
-                  
-                  {/* Status Badge */}
-                  <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-black/60 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.16em] text-emerald-300 shadow-lg backdrop-blur-md">
-                    <CircleDot size={10} className="text-emerald-400 animate-pulse" />
-                    Open to work
-                  </div>
-
-                  {/* Top Right Focus Pill */}
-                  <div className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-[#bf4417]/35 bg-[#bf4417]/20 px-2.5 py-1 text-[9px] font-semibold tracking-wider text-[#ff9a4d] backdrop-blur-md">
-                    <Code2 size={11} />
-                    <span>Full-Stack</span>
-                  </div>
-
-                  {/* Bottom Identity Overlay */}
-                  <div className="absolute inset-x-0 bottom-0 p-5">
-                    <div className="inline-flex items-center gap-1.5 rounded-md border border-[#bf4417]/30 bg-[#bf4417]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#ff9a4d]">
-                      Digital Architect
-                    </div>
-                    <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white drop-shadow-md">
-                      Shah Dhairya
-                    </h2>
-                    <p className="mt-1 text-xs font-medium leading-relaxed text-white/80">
-                      Computer Engineering, ADIT (CVM University), Anand
-                    </p>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-4 gap-1.5 p-3">
-                  {stats.map((stat) => (
-                    <div
-                      key={stat.label}
-                      className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-1.5 py-3 text-center transition-colors hover:border-[#bf4417]/40 hover:bg-white/[0.05]"
-                    >
-                      <div className="font-display text-lg font-extrabold text-white">
-                        <CountUp to={statNumber(stat.value)} suffix={statSuffix(stat.value)} />
-                      </div>
-                      <div className="mt-0.5 text-[7px] uppercase tracking-[0.12em] text-white/50">
-                        {stat.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </SpotlightCard>
-            </div>
+            {/* Right side interactive 3D holographic portrait */}
+            <HolographicPortrait stats={stats} />
           </div>
         </div>
 
@@ -371,7 +310,7 @@ const Home = () => {
                 className="flex items-center gap-10 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.16em]"
               >
                 <span className="text-white/20">{word}</span>
-                <span className="text-[#bf4417]/40">◆</span>
+                <span className="text-[#06b6d4]/40">◆</span>
               </span>
             ))}
           </div>
@@ -380,10 +319,10 @@ const Home = () => {
 
       {/* INTRO — BENTO */}
       <section id="about" className="relative w-full px-6 py-24 md:py-32">
-        <div className="pointer-events-none absolute left-1/4 top-1/3 h-[400px] w-[600px] bg-[radial-gradient(#bf4417_0%,transparent_70%)] opacity-10 blur-[120px]" />
+        <div className="pointer-events-none absolute left-1/4 top-1/3 h-[400px] w-[600px] bg-[radial-gradient(#06b6d4_0%,transparent_70%)] opacity-10 blur-[120px]" />
 
         <div className="relative z-10 mx-auto max-w-6xl">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#bf4417]/30 bg-[#bf4417]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#ff8a5c]">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#06b6d4]/30 bg-[#06b6d4]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#67e8f9]">
             <Sparkles size={12} />
             The Approach
           </div>
@@ -412,7 +351,7 @@ const Home = () => {
             >
               <SpotlightCard className="h-full p-8 md:p-10">
                 <span className="mb-6 flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white/45">
-                  <Command size={13} className="text-[#bf4417]" />
+                  <Command size={13} className="text-[#06b6d4]" />
                   Full lifecycle
                 </span>
                 <p className="text-sm font-light leading-relaxed text-white/55 sm:text-base">
@@ -465,7 +404,7 @@ const Home = () => {
                   color="rgba(234, 88, 12, 0.22)"
                   size={260}
                 >
-                  <span className="font-mono text-4xl font-extrabold text-transparent [-webkit-text-stroke:1px_rgba(191,68,23,0.55)]">
+                  <span className="font-mono text-4xl font-extrabold text-transparent [-webkit-text-stroke:1px_rgba(6,182,212,0.55)]">
                     {item.num}
                   </span>
                   <h3 className="mt-6 font-display text-xl font-extrabold text-white">
@@ -483,12 +422,12 @@ const Home = () => {
 
       {/* FEATURED WORK */}
       <section id="work" className="relative w-full px-6 py-24 md:py-32">
-        <div className="pointer-events-none absolute right-1/4 top-1/3 h-[400px] w-[600px] bg-[radial-gradient(#bf4417_0%,transparent_70%)] opacity-[0.08] blur-[120px]" />
+        <div className="pointer-events-none absolute right-1/4 top-1/3 h-[400px] w-[600px] bg-[radial-gradient(#06b6d4_0%,transparent_70%)] opacity-[0.08] blur-[120px]" />
 
         <div className="relative z-10 mx-auto max-w-6xl">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#bf4417]/30 bg-[#bf4417]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#ff8a5c]">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#06b6d4]/30 bg-[#06b6d4]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#67e8f9]">
                 <Briefcase size={12} />
                 Selected Work
               </div>
@@ -511,16 +450,16 @@ const Home = () => {
       </section>
 
       {/* TECH STACK */}
-      <section className="relative w-full overflow-hidden px-6 py-24 md:py-28">
-        <DotGrid className="opacity-50" dotSize={1.6} gap={30} radius={170} activeColor="#ff9a4d" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#020202_72%)]" />
+      <section id="stack" className="relative w-full overflow-hidden px-6 py-24 md:py-28">
+        <DotGrid className="opacity-50" dotSize={1.6} gap={30} radius={170} activeColor="#38bdf8" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#06080f_72%)]" />
 
         <div className="relative z-10 mx-auto max-w-6xl">
           <div className="text-center">
             <ShinyText
               text="TECH STACK"
               color="#8b8b8b"
-              shineColor="#ff9a4d"
+              shineColor="#38bdf8"
               speed={5}
               className="text-[10px] font-semibold uppercase tracking-[0.26em]"
             />
@@ -538,7 +477,7 @@ const Home = () => {
               const Icon = tech.icon;
               return (
                 <Magnet key={tech.name} maxOffset={10} strength={0.22} padding={60}>
-                  <div className="group flex flex-col items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] px-3 py-5 backdrop-blur-sm transition-all duration-300 hover:border-[#bf4417]/35 hover:bg-white/[0.04]">
+                  <div className="group flex flex-col items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] px-3 py-5 backdrop-blur-sm transition-all duration-300 hover:border-[#06b6d4]/35 hover:bg-white/[0.04]">
                     <Icon
                       size={26}
                       style={{ color: tech.color }}
@@ -560,8 +499,8 @@ const Home = () => {
                   key={i}
                   className="flex items-center gap-8 whitespace-nowrap text-sm font-bold uppercase tracking-wider"
                 >
-                  <span className="text-white/10 transition-colors hover:text-[#bf4417]">{word}</span>
-                  <span className="text-[#bf4417]/20">•</span>
+                  <span className="text-white/10 transition-colors hover:text-[#06b6d4]">{word}</span>
+                  <span className="text-[#06b6d4]/20">•</span>
                 </span>
               ))}
             </div>
@@ -574,8 +513,8 @@ const Home = () => {
                   key={i}
                   className="flex items-center gap-8 whitespace-nowrap text-sm font-bold uppercase tracking-wider"
                 >
-                  <span className="text-white/10 transition-colors hover:text-[#bf4417]">{word}</span>
-                  <span className="text-[#bf4417]/20">•</span>
+                  <span className="text-white/10 transition-colors hover:text-[#06b6d4]">{word}</span>
+                  <span className="text-[#06b6d4]/20">•</span>
                 </span>
               ))}
             </div>
@@ -585,7 +524,7 @@ const Home = () => {
 
       {/* CTA */}
       <section id="contact" className="relative w-full px-6 py-24 md:py-32">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(#bf4417_0%,transparent_70%)] opacity-[0.12] blur-[120px]" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(#06b6d4_0%,transparent_70%)] opacity-[0.12] blur-[120px]" />
 
         <motion.div
           initial={{ opacity: 0, y: 28 }}
@@ -602,7 +541,7 @@ const Home = () => {
             <ShinyText
               text="GET IN TOUCH"
               color="#8b8b8b"
-              shineColor="#ff9a4d"
+              shineColor="#38bdf8"
               speed={4}
               className="text-[10px] font-semibold uppercase tracking-[0.26em]"
             />
@@ -622,7 +561,7 @@ const Home = () => {
                 <StarBorder
                   as="a"
                   href={`mailto:${identity.email}`}
-                  color="#ff9a4d"
+                  color="#38bdf8"
                   backgroundColor="#1a0d08"
                   textColor="#ffffff"
                   speed={4}
@@ -637,7 +576,7 @@ const Home = () => {
                   to="/projects"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-6 py-3.5 text-sm font-medium text-white/55 transition-all duration-300 hover:border-white/25 hover:text-white"
                 >
-                  <Code2 size={15} className="text-[#bf4417]" />
+                  <Code2 size={15} className="text-[#06b6d4]" />
                   View Projects
                   <ArrowUpRight size={14} />
                 </Link>
@@ -646,7 +585,7 @@ const Home = () => {
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4 border-t border-white/[0.06] pt-8 text-[10px] uppercase tracking-[0.16em] text-white/35">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin size={11} className="text-[#bf4417]" />
+                <MapPin size={11} className="text-[#06b6d4]" />
                 Gujarat, India
               </span>
               <span className="h-3 w-px bg-white/10" />

@@ -53,7 +53,7 @@ const FilterPills = ({ categories, active, counts, onChange }) => (
           {isActive && (
             <motion.span
               layoutId="project-filter-pill"
-              className="absolute inset-0 rounded-full bg-gradient-to-r from-[#bf4417] to-[#991b1b] shadow-[0_0_18px_rgba(191,68,23,0.4)]"
+              className="absolute inset-0 rounded-full bg-gradient-to-r from-[#06b6d4] to-[#1d4ed8] shadow-[0_0_18px_rgba(6,182,212,0.4)]"
               transition={{ type: "spring", stiffness: 380, damping: 32 }}
             />
           )}
@@ -103,7 +103,7 @@ export const Projects = () => {
     activeCat === "All" ? rest : rest.filter((p) => p.category === activeCat);
 
   return (
-    <ClickSpark color="#ff9a4d" count={10} size={14} radius={34} className="relative w-full overflow-hidden bg-[#020202]">
+    <ClickSpark color="#38bdf8" count={10} size={14} radius={34} className="relative w-full overflow-hidden bg-[#06080f]">
       <SEO
         title="Projects by Shah Dhairya – Full-Stack Case Studies"
         description="Explore full-stack projects built by Shah Dhairya — web apps, AI/IoT integrations, and digital products crafted with React, PHP, Python and Node.js."
@@ -114,8 +114,8 @@ export const Projects = () => {
       <ProjectsHeader />
 
       <div className="relative w-full overflow-hidden py-16 md:py-24">
-        <DotGrid className="opacity-20" dotSize={1.5} gap={32} radius={160} activeColor="#ff9a4d" />
-        <div className="pointer-events-none absolute left-1/4 top-0 h-[500px] w-[600px] bg-[radial-gradient(#bf4417_0%,transparent_70%)] opacity-10 blur-[140px]" />
+        <DotGrid className="opacity-20" dotSize={1.5} gap={32} radius={160} activeColor="#38bdf8" />
+        <div className="pointer-events-none absolute left-1/4 top-0 h-[500px] w-[600px] bg-[radial-gradient(#06b6d4_0%,transparent_70%)] opacity-10 blur-[140px]" />
 
         <div className="relative z-10 space-y-16 md:space-y-24">
           <section className="mx-auto w-full max-w-6xl px-6">

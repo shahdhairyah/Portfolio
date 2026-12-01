@@ -5,6 +5,7 @@ import BlurText from "@/components/reactbits/BlurText";
 import ShinyText from "@/components/reactbits/ShinyText";
 import GradientText from "@/components/reactbits/GradientText";
 import Ticker from "@/components/shared/Ticker";
+import { DimensionalHeroScene } from "@/three/DimensionalHeroScene";
 
 const DefaultIcons = [
   { icon: Code2, pos: "top-[15%] left-[1%]", speed: "4s", size: 24 },
@@ -18,15 +19,18 @@ const PageHeader = ({ title, subtitle, titleSize, kicker }) => {
   const lines = title.split("\n");
 
   return (
-    <div className="relative flex min-h-[360px] w-full flex-col items-center justify-center overflow-hidden bg-[#020202] pb-24 pt-20 md:min-h-[440px]">
+    <div className="relative flex min-h-[360px] w-full flex-col items-center justify-center overflow-hidden bg-[#06080f] pb-24 pt-20 md:min-h-[440px]">
       <Aurora
         className="absolute inset-0"
-        colorStops={["#bf4417", "#ea580c", "#7f1d1d"]}
+        colorStops={["#06b6d4", "#22d3ee", "#1e3a8a"]}
         speed={0.45}
         amplitude={1}
         opacity={0.5}
       />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_5%,#020202_75%)]" />
+      <div className="pointer-events-none absolute inset-0 opacity-40">
+        <DimensionalHeroScene variant="ambient" className="h-full w-full" />
+      </div>
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_5%,#06080f_75%)]" />
       <div className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:54px_54px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
 
       {DefaultIcons.map((item, index) => {
@@ -34,7 +38,7 @@ const PageHeader = ({ title, subtitle, titleSize, kicker }) => {
         return (
           <div
             key={index}
-            className={`absolute ${item.pos} z-20 hidden rounded-xl border border-[#bf4417]/30 bg-white/5 p-3 text-[#bf4417] backdrop-blur-md animate-bounce xl:block`}
+            className={`absolute ${item.pos} z-20 hidden rounded-xl border border-[#06b6d4]/30 bg-white/5 p-3 text-[#06b6d4] backdrop-blur-md animate-bounce xl:block`}
             style={{ animationDuration: item.speed }}
           >
             <IconComponent size={item.size} />
@@ -46,14 +50,14 @@ const PageHeader = ({ title, subtitle, titleSize, kicker }) => {
         <ShinyText
           text="SHAH DHAIRYA · PORTFOLIO"
           color="#8b8b8b"
-          shineColor="#ff9a4d"
+          shineColor="#38bdf8"
           speed={5}
           className="text-[10px] font-semibold uppercase tracking-[0.28em]"
         />
 
         {kicker && (
           <p className="mt-5 font-mono text-[11px] tracking-[0.08em] text-white/50 sm:text-xs">
-            <span className="text-emerald-400">➜</span>{" "}
+            <span className="text-cyan-400">➜</span>{" "}
             <span className="text-sky-400">~</span>{" "}
             <span className="text-white/45">{kicker}</span>
           </p>
@@ -88,7 +92,7 @@ const PageHeader = ({ title, subtitle, titleSize, kicker }) => {
           })}
         </h1>
 
-        <div className="mx-auto mt-3 h-px w-24 bg-gradient-to-r from-transparent via-[#bf4417] to-transparent" />
+        <div className="mx-auto mt-3 h-px w-24 bg-gradient-to-r from-transparent via-[#06b6d4] to-transparent" />
 
         {subtitle && (
           <p className="mx-auto mt-6 max-w-2xl text-base font-light tracking-wide text-white/65 sm:text-lg md:text-xl">

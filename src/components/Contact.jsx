@@ -51,14 +51,14 @@ const cards = [
     value: identity.email,
     href: `mailto:${identity.email}`,
     icon: Mail,
-    color: "text-[#bf4417] border-[#bf4417]/30 bg-[#bf4417]/10",
+    color: "text-[#06b6d4] border-[#06b6d4]/30 bg-[#06b6d4]/10",
   },
   {
     label: "WhatsApp",
     value: identity.phone,
     href: `https://wa.me/${identity.phone.replace(/[^0-9]/g, "")}`,
     icon: MessageSquare,
-    color: "text-emerald-400 border-emerald-400/30 bg-emerald-400/10",
+    color: "text-cyan-400 border-emerald-400/30 bg-emerald-400/10",
   },
 ];
 
@@ -147,10 +147,10 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="relative w-full bg-[#020202] text-white py-20 md:py-28 px-6 overflow-hidden"
+      className="relative w-full bg-[#06080f] text-white py-20 md:py-28 px-6 overflow-hidden"
     >
       <div className="absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:54px_54px] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[360px] bg-[radial-gradient(#bf4417_0%,transparent_70%)] blur-[110px] opacity-20 pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[360px] bg-[radial-gradient(#06b6d4_0%,transparent_70%)] blur-[110px] opacity-20 pointer-events-none" />
 
       <span
         aria-hidden
@@ -161,13 +161,13 @@ const Contact = () => {
 
       <div className="relative z-10 max-w-5xl mx-auto">
         <div className="text-center mb-14">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-[#bf4417]/30 text-[#bf4417] text-[11px] font-semibold uppercase tracking-[0.18em]">
+          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-[#06b6d4]/30 text-[#06b6d4] text-[11px] font-semibold uppercase tracking-[0.18em]">
             <Sparkles size={13} />
             Get in Touch
           </span>
           <h2 className="mt-5 text-4xl md:text-6xl font-extrabold font-syne tracking-tight">
             Let&apos;s{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff9a4d] via-[#ea580c] to-[#991b1b]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38bdf8] via-[#22d3ee] to-[#1d4ed8]">
               Connect
             </span>
           </h2>
@@ -185,7 +185,7 @@ const Contact = () => {
                 href={c.href}
                 target={c.href.startsWith("http") ? "_blank" : undefined}
                 rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="group flex items-center gap-4 p-4 bg-white/[0.03] hover:bg-white/[0.06] backdrop-blur-md rounded-2xl border border-white/10 hover:border-[#bf4417]/50 transition-all duration-300"
+                className="group flex items-center gap-4 p-4 bg-white/[0.03] hover:bg-white/[0.06] backdrop-blur-md rounded-2xl border border-white/10 hover:border-[#06b6d4]/50 transition-all duration-300"
               >
                 <div
                   className={`flex items-center justify-center w-11 h-11 rounded-xl ${c.color} group-hover:scale-105 transition-transform shrink-0`}
@@ -203,7 +203,7 @@ const Contact = () => {
                 </div>
                 <ArrowUpRight
                   size={16}
-                  className="text-white/30 group-hover:text-[#bf4417] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                  className="text-white/30 group-hover:text-[#06b6d4] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                 />
               </a>
             ))}
@@ -212,7 +212,7 @@ const Contact = () => {
               href={github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-4 p-4 bg-white/[0.03] hover:bg-white/[0.06] backdrop-blur-md rounded-2xl border border-white/10 hover:border-[#bf4417]/50 transition-all duration-300"
+              className="group flex items-center gap-4 p-4 bg-white/[0.03] hover:bg-white/[0.06] backdrop-blur-md rounded-2xl border border-white/10 hover:border-[#06b6d4]/50 transition-all duration-300"
             >
               <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-white/5 border border-white/10 text-white/80 group-hover:scale-105 transition-transform shrink-0">
                 <Github size={18} />
@@ -228,7 +228,7 @@ const Contact = () => {
               </div>
               <ArrowUpRight
                 size={16}
-                className="text-white/30 group-hover:text-[#bf4417] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                className="text-white/30 group-hover:text-[#06b6d4] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
               />
             </a>
 
@@ -236,7 +236,7 @@ const Contact = () => {
               href={linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-4 p-4 bg-white/[0.03] hover:bg-white/[0.06] backdrop-blur-md rounded-2xl border border-white/10 hover:border-[#bf4417]/50 transition-all duration-300"
+              className="group flex items-center gap-4 p-4 bg-white/[0.03] hover:bg-white/[0.06] backdrop-blur-md rounded-2xl border border-white/10 hover:border-[#06b6d4]/50 transition-all duration-300"
             >
               <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-white/5 border border-white/10 text-white/80 group-hover:scale-105 transition-transform shrink-0">
                 <Linkedin size={18} />
@@ -252,7 +252,7 @@ const Contact = () => {
               </div>
               <ArrowUpRight
                 size={16}
-                className="text-white/30 group-hover:text-[#bf4417] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                className="text-white/30 group-hover:text-[#06b6d4] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
               />
             </a>
           </div>
@@ -267,7 +267,7 @@ const Contact = () => {
                   new_message.txt
                 </span>
               </div>
-              <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+              <div className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-cyan-400">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 Replies in 2-4 days
               </div>
@@ -296,7 +296,7 @@ const Contact = () => {
                   autoComplete="name"
                   maxLength={LIMITS.name}
                   required
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/35 focus:outline-none focus:border-[#bf4417] focus:ring-1 focus:ring-[#bf4417] transition-all"
+                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/35 focus:outline-none focus:border-[#06b6d4] focus:ring-1 focus:ring-[#06b6d4] transition-all"
                 />
               </div>
               <div className="flex flex-col gap-1.5">
@@ -311,7 +311,7 @@ const Contact = () => {
                   autoComplete="email"
                   maxLength={LIMITS.email}
                   required
-                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/35 focus:outline-none focus:border-[#bf4417] focus:ring-1 focus:ring-[#bf4417] transition-all"
+                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/35 focus:outline-none focus:border-[#06b6d4] focus:ring-1 focus:ring-[#06b6d4] transition-all"
                 />
               </div>
             </div>
@@ -325,7 +325,7 @@ const Contact = () => {
                 value={form.subject}
                 onChange={handleChange}
                 maxLength={LIMITS.subject}
-                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/35 focus:outline-none focus:border-[#bf4417] focus:ring-1 focus:ring-[#bf4417] transition-all"
+                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/35 focus:outline-none focus:border-[#06b6d4] focus:ring-1 focus:ring-[#06b6d4] transition-all"
               />
             </div>
 
@@ -341,7 +341,7 @@ const Contact = () => {
                 maxLength={LIMITS.message}
                 minLength={10}
                 required
-                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/35 focus:outline-none focus:border-[#bf4417] focus:ring-1 focus:ring-[#bf4417] transition-all resize-none"
+                className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-white/35 focus:outline-none focus:border-[#06b6d4] focus:ring-1 focus:ring-[#06b6d4] transition-all resize-none"
               />
             </div>
 
@@ -349,7 +349,7 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 cursor-pointer bg-gradient-to-r from-[#bf4417] to-[#991b1b] hover:from-[#ea580c] hover:to-[#7f1d1d] text-white shadow-[0_0_25px_rgba(191,68,23,0.35)] hover:shadow-[0_0_40px_rgba(191,68,23,0.55)] disabled:opacity-60 disabled:cursor-not-allowed"
+                className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300 cursor-pointer bg-gradient-to-r from-[#06b6d4] to-[#1d4ed8] hover:from-[#22d3ee] hover:to-[#1e3a8a] text-white shadow-[0_0_25px_rgba(6,182,212,0.35)] hover:shadow-[0_0_40px_rgba(6,182,212,0.55)] disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {status === "sending" ? (
                   <Loader2 size={16} className="animate-spin" />
@@ -362,7 +362,7 @@ const Contact = () => {
               <button
                 type="button"
                 onClick={handleWhatsApp}
-                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-medium text-sm transition-all duration-300 cursor-pointer border border-emerald-400/30 bg-emerald-500/10 text-emerald-400 hover:border-emerald-400/60 hover:bg-emerald-500/20"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-medium text-sm transition-all duration-300 cursor-pointer border border-emerald-400/30 bg-cyan-500/10 text-cyan-400 hover:border-emerald-400/60 hover:bg-cyan-500/20"
               >
                 <MessageSquare size={15} />
                 <span>Quick Chat on WhatsApp</span>
@@ -379,7 +379,7 @@ const Contact = () => {
                   aria-live="polite"
                   className={`flex items-center gap-2 text-xs ${
                     status === "success"
-                      ? "text-emerald-400"
+                      ? "text-cyan-400"
                       : status === "error"
                         ? "text-amber-400"
                         : "text-white/60"
@@ -403,7 +403,7 @@ const Contact = () => {
         preserveAspectRatio="none"
       >
         <path
-          fill="#020202"
+          fill="#06080f"
           fillOpacity="1"
           d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,133.3C672,139,768,181,864,181.3C960,181,1056,139,1152,122.7C1248,107,1344,117,1392,122.7L1440,128L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"
         />

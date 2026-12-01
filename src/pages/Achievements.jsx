@@ -112,8 +112,8 @@ const ImageWithFallback = ({ src, alt, className, rank, org }) => {
         className={`relative flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#180e0a] via-[#0d0d0d] to-[#040404] p-6 text-center ${className}`}
       >
         <div className="absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
-        <div className="absolute -top-12 -right-12 h-32 w-32 rounded-full bg-[radial-gradient(#bf4417,transparent)] opacity-20 blur-2xl" />
-        <Trophy size={36} className="text-[#ff9a4d]/40 mb-2" />
+        <div className="absolute -top-12 -right-12 h-32 w-32 rounded-full bg-[radial-gradient(#06b6d4,transparent)] opacity-20 blur-2xl" />
+        <Trophy size={36} className="text-[#38bdf8]/40 mb-2" />
         <span className="font-display text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-white/60">
           {rank || "WINNER"}
         </span>
@@ -162,7 +162,7 @@ const FilterPills = ({ categories, active, counts, onChange }) => (
           {isActive && (
             <motion.span
               layoutId="achievements-filter-pill"
-              className="absolute inset-0 rounded-full bg-gradient-to-r from-[#bf4417] to-[#991b1b] shadow-[0_0_18px_rgba(191,68,23,0.4)]"
+              className="absolute inset-0 rounded-full bg-gradient-to-r from-[#06b6d4] to-[#1d4ed8] shadow-[0_0_18px_rgba(6,182,212,0.4)]"
               transition={{ type: "spring", stiffness: 380, damping: 32 }}
             />
           )}
@@ -238,7 +238,7 @@ const QuickLightboxModal = ({ hack, initialIndex = 0, onClose }) => {
           {/* Top Bar */}
           <div className="flex w-full items-center justify-between border-b border-white/10 px-6 py-4">
             <div className="flex items-center gap-3">
-              <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#bf4417]/20 border border-[#bf4417]/40 text-[#ff9a4d]">
+              <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#06b6d4]/20 border border-[#06b6d4]/40 text-[#38bdf8]">
                 <Trophy size={16} />
               </span>
               <div>
@@ -280,7 +280,7 @@ const QuickLightboxModal = ({ hack, initialIndex = 0, onClose }) => {
                 <button
                   type="button"
                   onClick={goPrev}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center justify-center w-10 h-10 rounded-full border border-white/15 bg-black/60 text-white/80 hover:bg-[#bf4417] hover:text-white transition-all shadow-lg backdrop-blur-md"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center justify-center w-10 h-10 rounded-full border border-white/15 bg-black/60 text-white/80 hover:bg-[#06b6d4] hover:text-white transition-all shadow-lg backdrop-blur-md"
                   aria-label="Previous photo"
                 >
                   <ChevronLeft size={20} />
@@ -288,7 +288,7 @@ const QuickLightboxModal = ({ hack, initialIndex = 0, onClose }) => {
                 <button
                   type="button"
                   onClick={goNext}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center justify-center w-10 h-10 rounded-full border border-white/15 bg-black/60 text-white/80 hover:bg-[#bf4417] hover:text-white transition-all shadow-lg backdrop-blur-md"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center justify-center w-10 h-10 rounded-full border border-white/15 bg-black/60 text-white/80 hover:bg-[#06b6d4] hover:text-white transition-all shadow-lg backdrop-blur-md"
                   aria-label="Next photo"
                 >
                   <ChevronRight size={20} />
@@ -313,7 +313,7 @@ const QuickLightboxModal = ({ hack, initialIndex = 0, onClose }) => {
                     onClick={() => setIndex(i)}
                     className={`h-7 w-9 rounded overflow-hidden border transition-all ${
                       i === index
-                        ? "border-[#ff9a4d] ring-2 ring-[#bf4417]/50 scale-105"
+                        ? "border-[#38bdf8] ring-2 ring-[#06b6d4]/50 scale-105"
                         : "border-white/15 opacity-50 hover:opacity-100"
                     }`}
                   >
@@ -325,7 +325,7 @@ const QuickLightboxModal = ({ hack, initialIndex = 0, onClose }) => {
               <Link
                 to={`/achievements/${hack.slug}`}
                 onClick={onClose}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#bf4417] to-[#991b1b] px-4 py-2 text-xs font-semibold text-white shadow-[0_0_15px_rgba(191,68,23,0.3)] hover:from-[#ea580c] hover:to-[#7f1d1d] transition-all"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#06b6d4] to-[#1d4ed8] px-4 py-2 text-xs font-semibold text-white shadow-[0_0_15px_rgba(6,182,212,0.3)] hover:from-[#22d3ee] hover:to-[#1e3a8a] transition-all"
               >
                 Full Case Study
                 <ArrowUpRight size={13} />
@@ -358,10 +358,10 @@ const FeaturedMilestoneCard = ({ hack, onOpenGallery }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.65, ease: EASE }}
-      className="group relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-white/[0.05] via-[#090909] to-[#040404] p-1 shadow-[0_0_50px_rgba(191,68,23,0.12)] hover:border-[#bf4417]/60 transition-all duration-500"
+      className="group relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-white/[0.05] via-[#090909] to-[#040404] p-1 shadow-[0_0_50px_rgba(6,182,212,0.12)] hover:border-[#06b6d4]/60 transition-all duration-500"
     >
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#bf4417] via-amber-400 to-[#991b1b]" />
-      <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-[radial-gradient(#bf4417,transparent)] blur-[100px] opacity-15 pointer-events-none group-hover:opacity-25 transition-opacity" />
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#06b6d4] via-amber-400 to-[#1d4ed8]" />
+      <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-[radial-gradient(#06b6d4,transparent)] blur-[100px] opacity-15 pointer-events-none group-hover:opacity-25 transition-opacity" />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 p-6 sm:p-8 md:p-10">
         {/* Left Column: Visual Showcase */}
@@ -374,7 +374,7 @@ const FeaturedMilestoneCard = ({ hack, onOpenGallery }) => {
               org={hack.org}
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#020202] via-[#020202]/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#06080f] via-[#06080f]/30 to-transparent" />
 
             {/* Overlaid Badges */}
             <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2">
@@ -392,14 +392,14 @@ const FeaturedMilestoneCard = ({ hack, onOpenGallery }) => {
               <button
                 type="button"
                 onClick={() => onOpenGallery(hack, 0)}
-                className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/70 border border-white/15 text-white/90 text-xs font-mono backdrop-blur-md hover:bg-[#bf4417] hover:text-white transition-all shadow-lg"
+                className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/70 border border-white/15 text-white/90 text-xs font-mono backdrop-blur-md hover:bg-[#06b6d4] hover:text-white transition-all shadow-lg"
               >
                 <Images size={13} />
                 <span>{hack.gallery.length} Photos</span>
               </button>
             )}
 
-            <div className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#bf4417]/30 border border-[#bf4417]/50 text-[#ff9a4d] text-xs font-bold font-mono backdrop-blur-md">
+            <div className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#06b6d4]/30 border border-[#06b6d4]/50 text-[#38bdf8] text-xs font-bold font-mono backdrop-blur-md">
               <Trophy size={13} />
               {hack.rank}
             </div>
@@ -407,7 +407,7 @@ const FeaturedMilestoneCard = ({ hack, onOpenGallery }) => {
 
           {/* Quick Quote / Mentor acknowledgment teaser */}
           <div className="mt-4 hidden lg:flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] p-3 text-xs text-white/60">
-            <ShieldCheck size={16} className="text-[#ff9a4d] shrink-0" />
+            <ShieldCheck size={16} className="text-[#38bdf8] shrink-0" />
             <span className="italic">
               Official recognized entry validated by state judging panels & organizers.
             </span>
@@ -418,7 +418,7 @@ const FeaturedMilestoneCard = ({ hack, onOpenGallery }) => {
         <div className="lg:col-span-7 flex flex-col justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-block px-3 py-1 rounded-lg bg-[#bf4417]/15 border border-[#bf4417]/30 text-xs font-bold uppercase tracking-wider text-[#ff9a4d]">
+              <span className="inline-block px-3 py-1 rounded-lg bg-[#06b6d4]/15 border border-[#06b6d4]/30 text-xs font-bold uppercase tracking-wider text-[#38bdf8]">
                 {hack.org}
               </span>
               {hack.role && (
@@ -428,7 +428,7 @@ const FeaturedMilestoneCard = ({ hack, onOpenGallery }) => {
               )}
             </div>
 
-            <h3 className="mt-4 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-snug group-hover:text-[#ff9a4d] transition-colors duration-300">
+            <h3 className="mt-4 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-snug group-hover:text-[#38bdf8] transition-colors duration-300">
               {hack.title}
             </h3>
 
@@ -441,9 +441,9 @@ const FeaturedMilestoneCard = ({ hack, onOpenGallery }) => {
               {hack.stats.map((st) => (
                 <div
                   key={st.label}
-                  className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-center transition-all hover:border-[#bf4417]/40"
+                  className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-center transition-all hover:border-[#06b6d4]/40"
                 >
-                  <div className="font-display text-lg sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#ff9a4d] to-amber-300">
+                  <div className="font-display text-lg sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#38bdf8] to-amber-300">
                     {st.value}
                   </div>
                   <div className="mt-1 text-[9px] uppercase tracking-wider text-white/50 truncate">
@@ -470,7 +470,7 @@ const FeaturedMilestoneCard = ({ hack, onOpenGallery }) => {
           <div className="mt-8 flex flex-wrap items-center gap-4 pt-4 border-t border-white/10">
             <Link
               to={`/achievements/${hack.slug}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#bf4417] to-[#991b1b] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-[0_0_25px_rgba(191,68,23,0.35)] hover:from-[#ea580c] hover:to-[#7f1d1d] hover:shadow-[0_0_35px_rgba(191,68,23,0.5)] transition-all duration-300"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#06b6d4] to-[#1d4ed8] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-[0_0_25px_rgba(6,182,212,0.35)] hover:from-[#22d3ee] hover:to-[#1e3a8a] hover:shadow-[0_0_35px_rgba(6,182,212,0.5)] transition-all duration-300"
             >
               Explore Full Case Study
               <ArrowUpRight size={15} />
@@ -511,11 +511,11 @@ const AchievementCard = ({ hack, index, onOpenGallery }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.55, delay: index * 0.08, ease: EASE }}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] hover:border-[#bf4417]/50 hover:-translate-y-1.5 transition-all duration-300"
+      className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] hover:border-[#06b6d4]/50 hover:-translate-y-1.5 transition-all duration-300"
     >
       {/* Top accent bar */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#bf4417] via-amber-500 to-[#991b1b]" />
-      <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[radial-gradient(#bf4417,transparent)] blur-[70px] opacity-[0.08] group-hover:opacity-[0.22] transition-opacity" />
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#06b6d4] via-amber-500 to-[#1d4ed8]" />
+      <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[radial-gradient(#06b6d4,transparent)] blur-[70px] opacity-[0.08] group-hover:opacity-[0.22] transition-opacity" />
 
       {/* Rank watermark background */}
       <span
@@ -535,11 +535,11 @@ const AchievementCard = ({ hack, index, onOpenGallery }) => {
             org={hack.org}
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#020202] via-[#020202]/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#06080f] via-[#06080f]/30 to-transparent" />
 
           {/* Floating Badges */}
           <div className="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-black/70 border border-white/15 text-[10px] font-bold uppercase tracking-wider text-[#ff9a4d] backdrop-blur-md">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-black/70 border border-white/15 text-[10px] font-bold uppercase tracking-wider text-[#38bdf8] backdrop-blur-md">
               {hack.category || "Hackathon"}
             </span>
           </div>
@@ -556,7 +556,7 @@ const AchievementCard = ({ hack, index, onOpenGallery }) => {
             <button
               type="button"
               onClick={() => onOpenGallery(hack, 0)}
-              className="absolute bottom-3 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/60 border border-white/15 text-white/80 text-[11px] font-mono backdrop-blur-md hover:bg-[#bf4417] hover:text-white transition-colors"
+              className="absolute bottom-3 left-3.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/60 border border-white/15 text-white/80 text-[11px] font-mono backdrop-blur-md hover:bg-[#06b6d4] hover:text-white transition-colors"
             >
               <Images size={12} />
               {hack.gallery.length} Photos
@@ -571,11 +571,11 @@ const AchievementCard = ({ hack, index, onOpenGallery }) => {
         {/* Card Body */}
         <div className="p-6 md:p-7">
           <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-[#bf4417]/25 to-[#991b1b]/10 border border-[#bf4417]/35 text-[#ff9a4d] shadow-[0_0_15px_rgba(191,68,23,0.2)] group-hover:scale-105 transition-transform">
+            <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-[#06b6d4]/25 to-[#1d4ed8]/10 border border-[#06b6d4]/35 text-[#38bdf8] shadow-[0_0_15px_rgba(6,182,212,0.2)] group-hover:scale-105 transition-transform">
               <Icon size={20} />
             </div>
             <div>
-              <span className="inline-block text-[11px] font-bold text-[#ff9a4d]">
+              <span className="inline-block text-[11px] font-bold text-[#38bdf8]">
                 {hack.org}
               </span>
               <span className="block text-[10px] font-mono text-white/45">
@@ -584,7 +584,7 @@ const AchievementCard = ({ hack, index, onOpenGallery }) => {
             </div>
           </div>
 
-          <h3 className="relative mt-4 font-display text-xl md:text-2xl font-bold text-white leading-snug group-hover:text-[#ff9a4d] transition-colors duration-300">
+          <h3 className="relative mt-4 font-display text-xl md:text-2xl font-bold text-white leading-snug group-hover:text-[#38bdf8] transition-colors duration-300">
             {hack.title}
           </h3>
 
@@ -597,7 +597,7 @@ const AchievementCard = ({ hack, index, onOpenGallery }) => {
             {hack.stats.map((stat) => (
               <div
                 key={stat.label}
-                className="px-2 py-3 rounded-xl bg-white/[0.02] border border-white/5 border-l-2 border-l-[#bf4417] text-center"
+                className="px-2 py-3 rounded-xl bg-white/[0.02] border border-white/5 border-l-2 border-l-[#06b6d4] text-center"
               >
                 <div className="font-display text-base md:text-lg font-bold text-white">
                   {stat.value}
@@ -614,7 +614,7 @@ const AchievementCard = ({ hack, index, onOpenGallery }) => {
             <div className="relative mt-5 space-y-1.5 border-t border-white/5 pt-4">
               {hack.details.slice(0, 2).map((det, idx) => (
                 <div key={idx} className="flex items-start gap-2 text-[11px] text-white/65">
-                  <CheckCircle2 size={12} className="mt-0.5 text-[#ff9a4d] shrink-0" />
+                  <CheckCircle2 size={12} className="mt-0.5 text-[#38bdf8] shrink-0" />
                   <span className="line-clamp-1">{det}</span>
                 </div>
               ))}
@@ -628,7 +628,7 @@ const AchievementCard = ({ hack, index, onOpenGallery }) => {
         <div className="flex items-center gap-2">
           <Link
             to={`/achievements/${hack.slug}`}
-            className="group/more inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#bf4417]/40 bg-[#bf4417]/10 text-[#ff9a4d] text-xs font-semibold uppercase tracking-wider hover:bg-[#bf4417] hover:text-white transition-all duration-300"
+            className="group/more inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#06b6d4]/40 bg-[#06b6d4]/10 text-[#38bdf8] text-xs font-semibold uppercase tracking-wider hover:bg-[#06b6d4] hover:text-white transition-all duration-300"
           >
             Deep Dive Story
             <ArrowUpRight
@@ -641,10 +641,10 @@ const AchievementCard = ({ hack, index, onOpenGallery }) => {
               href={hack.links.paper}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-white/10 bg-white/[0.04] text-white/80 hover:text-white hover:border-[#bf4417]/50 text-xs font-mono transition-all duration-300"
+              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-white/10 bg-white/[0.04] text-white/80 hover:text-white hover:border-[#06b6d4]/50 text-xs font-mono transition-all duration-300"
               title="Read Research Paper (PDF)"
             >
-              <FileText size={13} className="text-[#ff9a4d]" />
+              <FileText size={13} className="text-[#38bdf8]" />
               <span className="hidden sm:inline">Paper</span>
             </a>
           )}
@@ -653,10 +653,10 @@ const AchievementCard = ({ hack, index, onOpenGallery }) => {
               href={hack.links.certificate}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-white/10 bg-white/[0.04] text-white/80 hover:text-white hover:border-[#bf4417]/50 text-xs font-mono transition-all duration-300"
+              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-white/10 bg-white/[0.04] text-white/80 hover:text-white hover:border-[#06b6d4]/50 text-xs font-mono transition-all duration-300"
               title="View Official Certificate"
             >
-              <Award size={13} className="text-[#ff9a4d]" />
+              <Award size={13} className="text-[#38bdf8]" />
               <span className="hidden sm:inline">Certificate</span>
             </a>
           )}
@@ -700,19 +700,19 @@ const TimelineNode = ({ hack, index, isLast, onOpenGallery }) => {
     >
       {/* Central Connector Spine */}
       {!isLast && (
-        <div className="absolute left-[19px] md:left-[23px] top-12 bottom-0 w-0.5 bg-gradient-to-b from-[#bf4417] via-amber-500/50 to-white/10" />
+        <div className="absolute left-[19px] md:left-[23px] top-12 bottom-0 w-0.5 bg-gradient-to-b from-[#06b6d4] via-amber-500/50 to-white/10" />
       )}
 
       {/* Luminous Node Emblem */}
-      <div className="relative z-10 flex h-10 w-10 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-2xl border border-[#bf4417]/40 bg-gradient-to-br from-[#bf4417]/30 to-[#991b1b]/20 text-[#ff9a4d] shadow-[0_0_20px_rgba(191,68,23,0.3)]">
+      <div className="relative z-10 flex h-10 w-10 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-2xl border border-[#06b6d4]/40 bg-gradient-to-br from-[#06b6d4]/30 to-[#1d4ed8]/20 text-[#38bdf8] shadow-[0_0_20px_rgba(6,182,212,0.3)]">
         <Icon size={20} />
       </div>
 
       {/* Timeline Card */}
-      <div className="flex-1 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7 hover:border-[#bf4417]/50 transition-all duration-300">
+      <div className="flex-1 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7 hover:border-[#06b6d4]/50 transition-all duration-300">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-3">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-bold text-[#ff9a4d]">
+            <span className="font-mono text-xs font-bold text-[#38bdf8]">
               {hack.year}
             </span>
             <span className="text-white/20">/</span>
@@ -741,7 +741,7 @@ const TimelineNode = ({ hack, index, isLast, onOpenGallery }) => {
                   key={st.label}
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/[0.03] border border-white/10 text-xs font-mono text-white/70"
                 >
-                  <strong className="text-[#ff9a4d]">{st.value}</strong>
+                  <strong className="text-[#38bdf8]">{st.value}</strong>
                   <span className="text-white/40">{st.label}</span>
                 </span>
               ))}
@@ -767,7 +767,7 @@ const TimelineNode = ({ hack, index, isLast, onOpenGallery }) => {
                   href={hack.links.paper}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-mono text-[#ff9a4d] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-mono text-[#38bdf8] hover:underline"
                 >
                   <FileText size={12} />
                   Paper (PDF)
@@ -778,7 +778,7 @@ const TimelineNode = ({ hack, index, isLast, onOpenGallery }) => {
                   href={hack.links.certificate}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-mono text-[#ff9a4d] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-mono text-[#38bdf8] hover:underline"
                 >
                   <Award size={12} />
                   Certificate
@@ -788,14 +788,14 @@ const TimelineNode = ({ hack, index, isLast, onOpenGallery }) => {
                 <button
                   type="button"
                   onClick={() => onOpenGallery(hack, 0)}
-                  className="text-xs font-mono text-white/50 hover:text-[#ff9a4d] transition-colors"
+                  className="text-xs font-mono text-white/50 hover:text-[#38bdf8] transition-colors"
                 >
                   📸 {hack.gallery.length} Photos
                 </button>
               )}
               <Link
                 to={`/achievements/${hack.slug}`}
-                className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[#ff9a4d] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[#38bdf8] hover:text-white transition-colors"
               >
                 Case Study
                 <ArrowUpRight size={13} />
@@ -891,11 +891,11 @@ export const Achievements = () => {
 
   return (
     <ClickSpark
-      color="#ff9a4d"
+      color="#38bdf8"
       count={10}
       size={14}
       radius={34}
-      className="relative w-full overflow-hidden bg-[#020202]"
+      className="relative w-full overflow-hidden bg-[#06080f]"
     >
       <SEO
         title="Achievements – Shah Dhairya, Hackathons & Awards"
@@ -912,9 +912,9 @@ export const Achievements = () => {
           dotSize={1.5}
           gap={32}
           radius={160}
-          activeColor="#ff9a4d"
+          activeColor="#38bdf8"
         />
-        <div className="pointer-events-none absolute left-1/4 top-0 h-[500px] w-[600px] bg-[radial-gradient(#bf4417_0%,transparent_70%)] opacity-10 blur-[140px]" />
+        <div className="pointer-events-none absolute left-1/4 top-0 h-[500px] w-[600px] bg-[radial-gradient(#06b6d4_0%,transparent_70%)] opacity-10 blur-[140px]" />
 
         <div className="relative z-10 max-w-6xl mx-auto px-6 space-y-16 md:space-y-24">
           {/* ═════ 1. TRACK RECORD STATS BENTO ═════ */}
@@ -942,11 +942,11 @@ export const Achievements = () => {
                 return (
                   <SpotlightCard
                     key={a.label}
-                    color="rgba(191, 68, 23, 0.28)"
-                    className="p-6 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-[#bf4417]/50 hover:-translate-y-1 transition-all duration-300"
+                    color="rgba(6, 182, 212, 0.28)"
+                    className="p-6 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-[#06b6d4]/50 hover:-translate-y-1 transition-all duration-300"
                   >
                     <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#bf4417]/15 border border-[#bf4417]/30 text-[#ff9a4d]">
+                      <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-[#06b6d4]/15 border border-[#06b6d4]/30 text-[#38bdf8]">
                         <Icon size={18} />
                       </div>
                       <span className="font-mono text-[10px] text-white/30">
@@ -954,7 +954,7 @@ export const Achievements = () => {
                       </span>
                     </div>
 
-                    <div className="font-display text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#ff9a4d] to-amber-200">
+                    <div className="font-display text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#38bdf8] to-amber-200">
                       <StatCountUp
                         value={a.number}
                         suffixOverride={a.displaySuffix}
@@ -1009,7 +1009,7 @@ export const Achievements = () => {
                   onClick={() => setViewMode("grid")}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                     viewMode === "grid"
-                      ? "bg-[#bf4417] text-white shadow-md"
+                      ? "bg-[#06b6d4] text-white shadow-md"
                       : "text-white/50 hover:text-white"
                   }`}
                   aria-label="Grid Showcase View"
@@ -1022,7 +1022,7 @@ export const Achievements = () => {
                   onClick={() => setViewMode("timeline")}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                     viewMode === "timeline"
-                      ? "bg-[#bf4417] text-white shadow-md"
+                      ? "bg-[#06b6d4] text-white shadow-md"
                       : "text-white/50 hover:text-white"
                   }`}
                   aria-label="Chronological Timeline View"
@@ -1053,7 +1053,7 @@ export const Achievements = () => {
                   placeholder="Filter wins & records..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full rounded-full border border-white/10 bg-white/[0.03] py-2 pl-9 pr-4 text-xs text-white placeholder-white/35 focus:border-[#bf4417] focus:outline-none focus:ring-1 focus:ring-[#bf4417] transition-all"
+                  className="w-full rounded-full border border-white/10 bg-white/[0.03] py-2 pl-9 pr-4 text-xs text-white placeholder-white/35 focus:border-[#06b6d4] focus:outline-none focus:ring-1 focus:ring-[#06b6d4] transition-all"
                 />
                 {searchQuery && (
                   <button
@@ -1100,7 +1100,7 @@ export const Achievements = () => {
                         setActiveCategory("All");
                         setSearchQuery("");
                       }}
-                      className="mt-4 px-4 py-2 rounded-xl border border-white/10 text-xs text-[#ff9a4d] hover:bg-white/5 transition-all"
+                      className="mt-4 px-4 py-2 rounded-xl border border-white/10 text-xs text-[#38bdf8] hover:bg-white/5 transition-all"
                     >
                       Reset Filters
                     </button>
@@ -1160,12 +1160,12 @@ export const Achievements = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.55, delay: idx * 0.1, ease: EASE }}
-                  className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] p-7 hover:border-[#bf4417]/40 transition-colors duration-300"
+                  className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] p-7 hover:border-[#06b6d4]/40 transition-colors duration-300"
                 >
-                  <span className="font-mono text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-[#bf4417]/80 to-[#bf4417]/20">
+                  <span className="font-mono text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-[#06b6d4]/80 to-[#06b6d4]/20">
                     {item.num}
                   </span>
-                  <h3 className="mt-4 font-display text-lg font-bold text-white group-hover:text-[#ff9a4d] transition-colors">
+                  <h3 className="mt-4 font-display text-lg font-bold text-white group-hover:text-[#38bdf8] transition-colors">
                     {item.title}
                   </h3>
                   <p className="mt-2.5 text-xs text-white/60 leading-relaxed font-light">
@@ -1186,17 +1186,17 @@ export const Achievements = () => {
               transition={{ duration: 0.6, ease: EASE }}
               className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 flex flex-col justify-between"
             >
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#bf4417]/60 to-transparent" />
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#06b6d4]/60 to-transparent" />
               <div>
-                <Quote size={24} className="text-[#bf4417] mb-4" />
+                <Quote size={24} className="text-[#06b6d4] mb-4" />
                 <p className="font-display text-lg sm:text-xl text-white/90 leading-relaxed">
                   &ldquo;The clarity of presentation and depth of technical
                   understanding set Dhairya&apos;s team apart.&rdquo;
                 </p>
               </div>
               <div className="mt-6 flex items-center gap-3">
-                <span className="h-px w-6 bg-[#bf4417]/40" />
-                <span className="text-xs font-bold uppercase tracking-widest text-[#ff9a4d]">
+                <span className="h-px w-6 bg-[#06b6d4]/40" />
+                <span className="text-xs font-bold uppercase tracking-widest text-[#38bdf8]">
                   — CVMU 2025 Hackathon Jury
                 </span>
               </div>

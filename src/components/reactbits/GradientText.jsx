@@ -3,7 +3,7 @@ import "./GradientText.css";
 
 const GradientText = ({
   children,
-  colors = ["#bf4417", "#ea580c", "#ffb26b", "#ea580c", "#bf4417"],
+  colors = ["#06b6d4", "#22d3ee", "#ffb26b", "#22d3ee", "#06b6d4"],
   speed = 8,
   className = "",
   glow = 0,

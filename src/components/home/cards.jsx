@@ -64,7 +64,7 @@ export const FeaturedProjectCard = ({ project }) => {
       initial={{ opacity: 0, y: 40 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.7, ease: EASE }}
-      className="group relative rounded-3xl border border-white/[0.08] bg-white/[0.03] overflow-hidden hover:border-[#bf4417]/30 transition-all duration-500"
+      className="group relative rounded-3xl border border-white/[0.08] bg-white/[0.03] overflow-hidden hover:border-[#06b6d4]/30 transition-all duration-500"
     >
       <div className="relative w-full h-[300px] sm:h-[360px] md:h-[440px] overflow-hidden bg-[#06080d] flex items-center justify-center">
         {/* Ambient blurred backdrop for aesthetic full bleed */}
@@ -88,9 +88,9 @@ export const FeaturedProjectCard = ({ project }) => {
           height="500"
           className="relative z-10 max-w-full max-h-full object-contain p-2 sm:p-3 md:p-4 transition-transform duration-700 group-hover:scale-[1.02]"
         />
-        <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-[#020202]/90 via-transparent to-black/20" />
+        <div className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-t from-[#06080f]/90 via-transparent to-black/20" />
         <div className="absolute top-5 left-5 z-20 flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-[10px] font-bold uppercase tracking-wider backdrop-blur-md">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/20 border border-emerald-500/40 text-cyan-400 text-[10px] font-bold uppercase tracking-wider backdrop-blur-md">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             {project.status}
           </span>
@@ -98,11 +98,11 @@ export const FeaturedProjectCard = ({ project }) => {
             {project.category}
           </span>
         </div>
-        <div className="absolute top-5 right-5 z-20 px-3 py-1 rounded-full bg-[#bf4417]/20 border border-[#bf4417]/40 text-[#ff9a4d] text-[10px] font-mono font-bold backdrop-blur-md">
+        <div className="absolute top-5 right-5 z-20 px-3 py-1 rounded-full bg-[#06b6d4]/20 border border-[#06b6d4]/40 text-[#38bdf8] text-[10px] font-mono font-bold backdrop-blur-md">
           {project.year}
         </div>
         {project.featured && (
-          <div className="absolute bottom-5 right-5 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#bf4417]/20 border border-[#bf4417]/40 text-[#ff9a4d] text-[10px] font-bold uppercase tracking-wider backdrop-blur-md">
+          <div className="absolute bottom-5 right-5 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#06b6d4]/20 border border-[#06b6d4]/40 text-[#38bdf8] text-[10px] font-bold uppercase tracking-wider backdrop-blur-md">
             <Star size={12} fill="currentColor" />
             Featured
           </div>
@@ -117,7 +117,7 @@ export const FeaturedProjectCard = ({ project }) => {
           </span>
         </div>
 
-        <h3 className="text-2xl md:text-3xl font-extrabold font-display text-white tracking-tight group-hover:text-[#ff9a4d] transition-colors duration-300">
+        <h3 className="text-2xl md:text-3xl font-extrabold font-display text-white tracking-tight group-hover:text-[#38bdf8] transition-colors duration-300">
           {project.title}
         </h3>
 
@@ -135,7 +135,7 @@ export const FeaturedProjectCard = ({ project }) => {
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
             {project.stats.map((st) => (
               <div key={st.label} className="text-center p-2 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-                <div className="text-xs font-bold text-[#ff9a4d]">{st.value}</div>
+                <div className="text-xs font-bold text-[#38bdf8]">{st.value}</div>
                 <div className="text-[9px] uppercase tracking-wider text-white/50 mt-0.5">{st.label}</div>
               </div>
             ))}
@@ -148,7 +148,7 @@ export const FeaturedProjectCard = ({ project }) => {
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/btn inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#bf4417] to-[#991b1b] hover:from-[#ea580c] hover:to-[#7f1d1d] text-white text-xs font-semibold rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(191,68,23,0.2)] hover:shadow-[0_0_30px_rgba(191,68,23,0.4)]"
+              className="group/btn inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#06b6d4] to-[#1d4ed8] hover:from-[#22d3ee] hover:to-[#1e3a8a] text-white text-xs font-semibold rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(6,182,212,0.2)] hover:shadow-[0_0_30px_rgba(6,182,212,0.4)]"
             >
               <ExternalLink size={13} />
               Live Demo
@@ -168,7 +168,7 @@ export const FeaturedProjectCard = ({ project }) => {
           )}
           <Link
             to={`/projects/${project.slug}`}
-            className="inline-flex items-center gap-2 px-5 py-2.5 border border-white/10 hover:border-[#bf4417]/40 text-white/50 hover:text-[#ff9a4d] text-xs font-medium rounded-xl transition-all duration-300 ml-auto"
+            className="inline-flex items-center gap-2 px-5 py-2.5 border border-white/10 hover:border-[#06b6d4]/40 text-white/50 hover:text-[#38bdf8] text-xs font-medium rounded-xl transition-all duration-300 ml-auto"
           >
             Case Study
             <ArrowRight size={12} />
@@ -193,9 +193,9 @@ export const PhilosophyCard = ({ item, index }) => {
       initial={{ opacity: 0, y: 28 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.08, ease: EASE }}
-      className="group relative rounded-3xl border border-white/[0.08] bg-white/[0.02] p-8 overflow-hidden hover:border-[#bf4417]/30 transition-colors duration-500"
+      className="group relative rounded-3xl border border-white/[0.08] bg-white/[0.02] p-8 overflow-hidden hover:border-[#06b6d4]/30 transition-colors duration-500"
     >
-      <span className="font-mono text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-[#bf4417]/60 to-[#bf4417]/10">{item.num}</span>
+      <span className="font-mono text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-[#06b6d4]/60 to-[#06b6d4]/10">{item.num}</span>
       <h3 className="mt-6 text-xl font-extrabold font-display text-white">{item.title}</h3>
       <p className="mt-3 text-sm text-white/60 leading-relaxed font-light">{item.text}</p>
     </motion.div>
@@ -208,7 +208,7 @@ PhilosophyCard.propTypes = { item: PropTypes.object.isRequired, index: PropTypes
    Section eyebrow helper
    ═══════════════════════════════════════════ */
 export const SectionEyebrow = ({ icon: Icon, children, center }) => (
-  <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#bf4417]/10 border border-[#bf4417]/30 text-[#ff8a5c] text-xs font-semibold uppercase tracking-wider ${center ? "mx-auto" : ""}`}>
+  <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#06b6d4]/10 border border-[#06b6d4]/30 text-[#67e8f9] text-xs font-semibold uppercase tracking-wider ${center ? "mx-auto" : ""}`}>
     {Icon && <Icon size={14} />}
     {children}
   </div>
