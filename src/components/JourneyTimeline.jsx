@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import {
   motion,
   useScroll,
+  useSpring,
   useTransform,
   useMotionValueEvent,
   AnimatePresence,
@@ -119,6 +120,11 @@ const JourneyTimeline = () => {
   const trackRef = useRef(null);
 
   const { scrollYProgress } = useScroll({ target: sectionRef });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   const [maxTravel, setMaxTravel] = useState(2200);
 
@@ -139,10 +145,10 @@ const JourneyTimeline = () => {
     };
   }, []);
 
-  const x = useTransform(scrollYProgress, [0, 1], [0, -maxTravel]);
-  const ghostX = useTransform(scrollYProgress, [0, 1], ["6%", "-38%"]);
-  const hudOpacity = useTransform(scrollYProgress, [0.05, 0.13], [0, 1]);
-  const markerLeft = useTransform(scrollYProgress, (v) => `${v * 100}%`);
+  const x = useTransform(smoothProgress, [0, 1], [0, -maxTravel]);
+  const ghostX = useTransform(smoothProgress, [0, 1], ["6%", "-38%"]);
+  const hudOpacity = useTransform(smoothProgress, [0.05, 0.13], [0, 1]);
+  const markerLeft = useTransform(smoothProgress, (v) => `${v * 100}%`);
 
   const [active, setActive] = useState(0);
 
@@ -332,25 +338,38 @@ const JourneyTimeline = () => {
 
             <p className="font-display text-3xl font-extrabold leading-tight text-white sm:text-4xl">
               Next chapter{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#06b6d4] via-amber-600 to-[#1d4ed8]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#06b6d4] via-[#22d3ee] to-[#3b82f6]">
                 compiling…
               </span>
             </p>
 
-            <p className="font-mono text-xs text-white/45">
-              <span className="text-[#67e8f9]">HEAD</span> → Now · to be continued.
+            <p className="text-sm font-light leading-relaxed text-white/60">
+              Currently building full-stack products, exploring AI systems, and
+              open to high-impact engineering roles.
             </p>
 
-            <Link
-              to="/achievements"
-              className="group inline-flex w-fit items-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-medium text-white/80 transition-all duration-200 hover:border-[#06b6d4]/60 hover:text-white"
-            >
-              See achievements
-              <ArrowUpRight
-                size={15}
-                className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </Link>
+            <p className="font-mono text-xs text-white/45">
+              <span className="text-[#67e8f9]">HEAD</span> → Now · v7 · next
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                to="/projects"
+                className="group inline-flex items-center gap-2 rounded-xl bg-[#06b6d4] px-5 py-3 text-sm font-semibold text-[#06080f] transition-all duration-200 hover:bg-[#22d3ee] hover:shadow-[0_0_24px_rgba(6,182,212,0.4)]"
+              >
+                Explore Projects
+                <ArrowUpRight
+                  size={15}
+                  className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-5 py-3 text-sm font-medium text-white/80 transition-all duration-200 hover:border-[#06b6d4]/60 hover:text-white"
+              >
+                Get in Touch
+              </Link>
+            </div>
           </div>
         </motion.div>
 
