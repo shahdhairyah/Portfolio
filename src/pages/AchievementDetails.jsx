@@ -214,7 +214,6 @@ export const AchievementDetails = () => {
       <SEO
         title={`${hack.title} – Shah Dhairya Achievements`}
         description={hack.text}
-              {hack.verification && <span className="block mt-3 text-sm text-white/65">{hack.verification}</span>}
         path={`/achievements/${hack.slug}`}
         image={hack.image || "/images/achievement/ijrti-paper-2026-cover.webp"}
         type={isResearchPaper ? "article" : "website"}
@@ -281,6 +280,7 @@ export const AchievementDetails = () => {
             <p className="mt-5 text-white/60 leading-relaxed text-base md:text-lg">
               {hack.text}
             </p>
+            {hack.verification && <p className="mt-3 text-sm text-white/65">{hack.verification}</p>}
 
             {hack.story && (
               <motion.blockquote
