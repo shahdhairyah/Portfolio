@@ -41,12 +41,6 @@ const RouteFallback = () => (
   </div>
 );
 
-// Home has its own compact header/footer; inner pages keep their original chrome.
-const InnerPageChrome = ({ children }) => {
-  const { pathname } = useLocation();
-  return pathname === "/" ? null : children;
-};
-
 const ScrollToTop = () => {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -97,7 +91,7 @@ const PageTransition = () => {
 function App() {
   const [welcomeComplete, setWelcomeComplete] = useState(() => {
     try {
-      return window.location.pathname === "/" || localStorage.getItem("welcomeShown") === "true";
+      return localStorage.getItem("welcomeShown") === "true";
     } catch {
       return false;
     }
@@ -128,7 +122,7 @@ function App() {
           <Toaster />
           <BrowserRouter>
             <ScrollToTop />
-            <InnerPageChrome><Navbar /></InnerPageChrome>
+            <Navbar />
             <Suspense fallback={<RouteFallback />}>
             <Routes>
               <Route index element={<Home />} />
@@ -145,10 +139,10 @@ function App() {
               <Route path="*" element={<NotFound />} />
             </Routes>
             </Suspense>
-            <InnerPageChrome><Footer /></InnerPageChrome>
+            <Footer />
             <ChatbotWidget />
-            <InnerPageChrome><CursorAccent /></InnerPageChrome>
-            <InnerPageChrome><PageTransition /></InnerPageChrome>
+            <CursorAccent />
+            <PageTransition />
             {/* Only inject Vercel Analytics in production on the deployed domain to prevent local 404 console errors */}
             {typeof window !== "undefined" &&
               !["localhost", "127.0.0.1"].includes(window.location.hostname) && (
