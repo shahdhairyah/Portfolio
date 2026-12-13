@@ -8,6 +8,9 @@ import {
   GraduationCap,
   MapPin,
   Sparkles,
+  BookOpen,
+  Award,
+  ArrowUpRight,
 } from "lucide-react";
 import JourneyTimeline from "@/components/JourneyTimeline";
 import PageHeader from "@/components/PageHeader";
@@ -20,8 +23,9 @@ import GradientText from "@/components/reactbits/GradientText";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import StarBorder from "@/components/reactbits/StarBorder";
 import { SectionEyebrow } from "@/components/home/cards";
-import { identity, stats, philosophy } from "@/data/profile";
+import { identity, philosophy } from "@/data/profile";
 import { projects } from "@/data/projects";
+import { paper } from "@/data/portfolio2026";
 import "./about2026.css";
 
 const breadcrumbJsonLd = {
@@ -57,12 +61,14 @@ const reveal = (delay = 0) => ({
 
 const facts = [
   { icon: MapPin, label: "Based in", value: identity.location },
-  { icon: GraduationCap, label: "Education", value: identity.education },
+  { icon: GraduationCap, label: "Education", value: "B.Tech Computer Engineering · ADIT, CVM University" },
   {
     icon: Compass,
     label: "Exploring",
     value: "Full-stack engineering, AI & IoT",
   },
+  { icon: GraduationCap, label: "Diploma", value: "Computer Engineering · 8.00 CGPA" },
+  { icon: Award, label: "Leadership", value: "3Skill Campus Coordinator · ADIT" },
 ];
 
 const CountUp = ({ value }) => {
@@ -84,7 +90,7 @@ const CountUp = ({ value }) => {
 
   return (
     <span ref={ref}>
-      {Math.round(display)}
+      {value.includes(".") ? display.toFixed(2) : Math.round(display)}
       {suffix}
     </span>
   );
@@ -225,7 +231,7 @@ const ProfileSection = () => {
         </div>
 
         <motion.dl {...reveal(0.1)} className="mt-20 md:mt-24 grid grid-cols-2 gap-y-10 gap-x-6 border-t border-white/10 pt-10 md:grid-cols-4">
-          {stats.map((stat) => stat.label === "Portfolio projects" ? {...stat,value:String(projects.length)} : stat).map((stat) => (
+          {[{value:String(projects.length),label:"Portfolio projects"},{value:"8.00",label:"Diploma CGPA"},{value:"18",label:"Age at first publication"},{value:"1",label:"Research publication"}].map((stat) => (
             <div key={stat.label}>
               <dt className="font-display text-4xl md:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-white/60">
                 <CountUp value={stat.value} />
@@ -234,6 +240,10 @@ const ProfileSection = () => {
             </div>
           ))}
         </motion.dl>
+        <motion.div {...reveal(.12)} className="sd-about-evidence">
+          <article><BookOpen size={22}/><div><small>RESEARCH / OCTOBER 2026</small><h3>Published at age 18</h3><p>{paper.title}</p><a href={paper.pdf}>Read publication <ArrowUpRight size={14}/></a><a href={paper.url}>DOI <ArrowUpRight size={14}/></a></div></article>
+          <article><Award size={22}/><div><small>LEADERSHIP / OCTOBER 2026</small><h3>3Skill Campus Coordinator</h3><p>Campus coordinator at A. D. Patel Institute of Technology, CVM University.</p><Link to="/achievements">Explore achievements <ArrowUpRight size={14}/></Link></div></article>
+        </motion.div>
       </div>
     </section>
   );
