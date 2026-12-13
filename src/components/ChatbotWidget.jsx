@@ -8,16 +8,12 @@ import {
 import { QUICK_TOPICS, KB, FALLBACK } from "@/data/chatContext";
 
 function renderMarkdown(text) {
-  return String(text)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
-    .replace(/`(.*?)`/g, '<code class="bg-white/10 px-1.5 py-0.5 rounded text-[11px] font-mono text-[#38bdf8]">$1</code>')
-    .replace(/\n{2,}/g, "<br/><br/>")
-    .replace(/\n/g, "<br/>");
+  return String(text).split(/(\*\*[^*]+\*\*|\n)/g).map((part,i)=>{
+    if(part==="\n")return <br key={i}/>;
+    if(part.startsWith("**")&&part.endsWith("**"))return <strong key={i}>{part.slice(2,-2)}</strong>;
+    return part;
+  });
 }
-
 function matchTopic(input) {
   const lower = input.toLowerCase().trim();
   let best = null;
@@ -52,17 +48,17 @@ function BotMessage({ data }) {
       <div className="flex-1 min-w-0 space-y-2.5 bg-white/[0.04] border border-white/10 rounded-2xl rounded-tl-sm p-3.5">
         {data.title && <p className="text-[13px] font-bold text-white tracking-tight">{data.title}</p>}
         {data.body && (
-          <p className="text-[13px] leading-relaxed text-white/70" dangerouslySetInnerHTML={{ __html: renderMarkdown(data.body) }} />
+          <p className="text-[13px] leading-relaxed text-white/70">{renderMarkdown(data.body)}</p>
         )}
         {data.body2 && (
-          <p className="text-[13px] leading-relaxed text-white/70" dangerouslySetInnerHTML={{ __html: renderMarkdown(data.body2) }} />
+          <p className="text-[13px] leading-relaxed text-white/70">{renderMarkdown(data.body2)}</p>
         )}
         {data.bullets && (
           <div className="space-y-1.5">
             {data.bullets.map((b, i) => (
               <div key={i} className="flex items-start gap-2 text-[13px] text-white/75">
                 <ChevronRight size={13} className="mt-1 shrink-0 text-[#67e8f9]" />
-                <span dangerouslySetInnerHTML={{ __html: renderMarkdown(b) }} />
+                <span>{renderMarkdown(b)}</span>
               </div>
             ))}
           </div>
@@ -90,7 +86,7 @@ function BotMessage({ data }) {
             <div key={i} className="p-3 rounded-xl bg-white/[0.03] border border-white/10">
               <p className="text-[13px] font-semibold text-white">{c.name}</p>
               {c.tech && <p className="text-[11px] text-[#38bdf8] font-mono mt-0.5">{c.tech}</p>}
-              <p className="text-[12px] text-white/60 mt-1" dangerouslySetInnerHTML={{ __html: renderMarkdown(c.desc) }} />
+              <p className="text-[12px] text-white/60 mt-1">{renderMarkdown(c.desc)}</p>
             </div>
           ))}
         {data.stats && (

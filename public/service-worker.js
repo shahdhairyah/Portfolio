@@ -1,73 +1,13 @@
-const CACHE_VERSION = "v11";
-const CACHE_NAME = `shahdhairyah-${CACHE_VERSION}`;
-
-const PRECACHE_URLS = ["/", "/index.html", "/logo.svg", "/logo.png", "/manifest.json"];
-
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
-      .then(() => self.skipWaiting())
-  );
-});
-
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(keys.filter((key) => key.startsWith("shahdhairyah-") && key !== CACHE_NAME).map((key) => caches.delete(key)))
-      )
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener("fetch", (event) => {
-  const { request } = event;
-
-  if (request.method !== "GET") return;
-
-  const url = new URL(request.url);
-
-  /* Never interfere with cross-origin requests (analytics, CDN icons, APIs). */
-  if (url.origin !== self.location.origin) return;
-
-  /* Network-first for page navigations so deploys are picked up immediately,
-     falling back to the cached shell when offline. */
-  if (request.mode === "navigate" || request.destination === "document") {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put("/index.html", clone));
-          }
-          return response;
-        })
-        .catch(async () => (await caches.match("/index.html")) || Response.error())
-    );
-    return;
-  }
-
-  /* Cache-first for immutable, content-hashed build assets; stale-while-
-     revalidate for everything else (images, fonts, etc.). */
-  const isHashedAsset = /\/assets\/.+\.(?:js|css|woff2?)$/.test(url.pathname);
-
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const network = fetch(request)
-        .then((response) => {
-          if (response && response.status === 200 && response.type === "basic") {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-          }
-          return response;
-        })
-        .catch(() => cached);
-
-      if (isHashedAsset && cached) return cached;
-      return cached || network;
-    })
-  );
+const CACHE_VERSION="v12";
+const SHELL="shahdhairyah-shell-"+CACHE_VERSION, ASSETS="shahdhairyah-assets-"+CACHE_VERSION;
+self.addEventListener("install",event=>event.waitUntil(caches.open(SHELL).then(cache=>cache.addAll(["/","/index.html","/logo-192.png","/manifest.json"])).then(()=>self.skipWaiting())));
+self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("shahdhairyah-")&&![SHELL,ASSETS].includes(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",event=>{
+ const request=event.request,url=new URL(request.url);
+ if(request.method!=="GET"||url.origin!==self.location.origin||url.pathname.startsWith("/api/")||url.pathname.endsWith(".pdf")||request.headers.has("range"))return;
+ if(request.mode==="navigate"){
+  event.respondWith(fetch(request).then(async response=>{if(response.ok&&response.headers.get("content-type")?.includes("text/html")){const cache=await caches.open(SHELL);await cache.put("/index.html",response.clone());}return response;}).catch(async()=>await caches.match("/index.html")||Response.error()));return;
+ }
+ if(!/^\/assets\/.+-[A-Za-z0-9_-]{6,}\.(js|css|woff2?)$/.test(url.pathname))return;
+ event.respondWith((async()=>{const cache=await caches.open(ASSETS),cached=await cache.match(request);if(cached)return cached;const response=await fetch(request);if(response.ok&&response.type==="basic")await cache.put(request,response.clone());return response;})());
 });

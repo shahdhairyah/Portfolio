@@ -1,3 +1,4 @@
+import { projectDetails } from "./projectDetails.js";
 import { newProjects } from "./newProjects.js";
 export const projects = [
   {
@@ -307,6 +308,17 @@ const skillTrack = newProjects.find(project => project.slug === "iti-skilltrack"
 if (skillTrack) projects.splice(1, 0, skillTrack);
 projects.push(...newProjects.filter(project => project.slug !== "iti-skilltrack"));
 
+for (const p of projects) {
+  const detail = projectDetails[p.slug];
+  if (!detail) continue;
+  Object.assign(p, detail);
+  p.featured = p.slug === "entrygo";
+  if (p.slug === "entrygo") p.status = "Live";
+  if (p.slug === "smart-home-system" || p.slug === "weather-application") p.status = "Prototype";
+  if (p.image?.includes("concept-cover")) p.image = "/images/projects/" + p.slug + "-concept.svg";
+  p.conceptImage = p.image?.endsWith(".svg");
+  p.gallery = p.conceptImage ? [] : [p.image];
+}
 export const projectCategories = ["All", ...new Set(projects.map((p) => p.category))];
 
 export const isPrivateProject = (project) => !project.githubUrl;

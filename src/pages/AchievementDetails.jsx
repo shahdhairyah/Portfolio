@@ -214,6 +214,7 @@ export const AchievementDetails = () => {
       <SEO
         title={`${hack.title} – Shah Dhairya Achievements`}
         description={hack.text}
+              {hack.verification && <span className="block mt-3 text-sm text-white/65">{hack.verification}</span>}
         path={`/achievements/${hack.slug}`}
         image={hack.image || "/images/achievement/ijrti-paper-2026-cover.webp"}
         type={isResearchPaper ? "article" : "website"}
@@ -772,7 +773,7 @@ export const AchievementDetails = () => {
                             {hack.links.certificateLabel || "Publication Certificate"}
                           </span>
                           <span className="block text-[11px] font-mono text-white/45 truncate mt-0.5">
-                            {hack.links.certificateSubtext || "Verified Official Certificate"}
+                            {hack.links.certificateSubtext || "Certificate link supplied"}
                           </span>
                         </div>
                         <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 group-hover:scale-110 transition-transform shrink-0">

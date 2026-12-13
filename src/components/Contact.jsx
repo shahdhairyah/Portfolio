@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import PropTypes from "prop-types";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -41,7 +41,10 @@ const FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 const statusCopy = {
   idle: "",
   sending: "Sending your message…",
-  success: "Message sent. I'll get back to you within 2-4 days.",
+  success: "Your message was accepted by the form service.",
+  draft: "Email draft opened. Please send it from your mail application.",
+  invalid: "Please enter a valid name, email and message (10–2000 characters).",
+  rate: "Please wait briefly before submitting another message.",
   error: "Couldn't send that. Please email me directly or use WhatsApp.",
 };
 
@@ -65,6 +68,7 @@ const cards = [
 const Contact = () => {
   const [form, setForm] = useState(emptyForm);
   const [status, setStatus] = useState("idle");
+  const lastAttempt = useRef(0);
 
   const github = socials.find((s) => s.label === "GitHub")?.href;
   const linkedin = socials.find((s) => s.label === "LinkedIn")?.href;
@@ -75,8 +79,7 @@ const Contact = () => {
     const subject = form.subject || "Portfolio Inquiry";
     const body = `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`;
     window.location.href = `mailto:${identity.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus("success");
-    setForm(emptyForm);
+    setStatus("draft");
   };
 
   const handleSubmit = async (e) => {
@@ -99,14 +102,16 @@ const Contact = () => {
 
     const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email);
     if (
-      !payload.name ||
+      !payload.name || payload.name.length > LIMITS.name || payload.email.length > LIMITS.email || payload.subject.length > LIMITS.subject ||
       !emailValid ||
       payload.message.length < 10 ||
       payload.message.length > LIMITS.message
     ) {
-      setStatus("error");
+      setStatus("invalid");
       return;
     }
+    if(Date.now()-lastAttempt.current<5000){setStatus("rate");return;}
+    lastAttempt.current=Date.now();
 
     if (!FORMS_KEY) {
       mailtoFallback();
@@ -114,9 +119,12 @@ const Contact = () => {
     }
 
     setStatus("sending");
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),15000);
     try {
       const res = await fetch(FORMS_ENDPOINT, {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: FORMS_KEY,
@@ -133,7 +141,7 @@ const Contact = () => {
       setForm(emptyForm);
     } catch {
       setStatus("error");
-    }
+    } finally {clearTimeout(timeout);}
   };
 
   const handleWhatsApp = () => {
@@ -172,8 +180,7 @@ const Contact = () => {
             </span>
           </h2>
           <p className="text-white/60 text-sm md:text-base max-w-xl mx-auto font-light leading-relaxed mt-4">
-            Have a project in mind or an opportunity? Send a message and it lands
-            directly in my inbox — or skip the form and start a WhatsApp chat.
+            Have a project in mind or an opportunity? Send a message or use your email application.
           </p>
         </div>
 
@@ -356,7 +363,7 @@ const Contact = () => {
                 ) : (
                   <Send size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 )}
-                <span>{status === "sending" ? "Sending…" : "Send Message"}</span>
+                <span>{status === "sending" ? "Sending…" : FORMS_KEY ? "Send Message" : "Open email draft"}</span>
               </button>
 
               <button

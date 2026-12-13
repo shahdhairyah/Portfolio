@@ -39,7 +39,7 @@ export const KB = [
       "Completed **Diploma in Computer Engineering** (8.00 CGPA) at BBIT, CVM University",
       "Published **first peer-reviewed research paper at age 18** in IJRTI (ISSN: 2456-3315, DOI: 10.56975/ijrti.v11i10.301844)",
       "Specializes in **React, PHP, Python, Node.js**",
-      "Honours include a **Gujarat Gaurav Award** and State Hackathon titles",
+      "Milestones include research, SFIC state-level finale selection and hackathon participation",
     ],
     followUp: ["Skills", "Projects", "Achievements", "Contact"],
   },
@@ -268,6 +268,7 @@ const projectTopic=KB.find(x=>x.id==="projects");
 projectTopic.body="Explore "+projects.length+" portfolio projects, including prototypes and live applications.";
 projectTopic.cards=projects.map(p=>({name:p.title,tech:p.stack.join(", "),desc:p.tagline+" Status: "+p.status+"."}));
 const achievementTopic=KB.find(x=>x.id==="achievements");
+achievementTopic.body="Explore research, hackathons, nominations, certifications and leadership. Evidence availability varies by milestone.";
 achievementTopic.cards=hackathons.map(h=>({name:h.title,desc:h.text}));
 achievementTopic.stats=[{value:String(projects.length),label:"Projects"},{value:String(hackathons.length),label:"Milestones"},{value:"1",label:"Research paper"}];
 for(const p of projects.filter(p=>p.id>=6)) KB.unshift({id:p.slug,keywords:[p.slug,p.title.toLowerCase()],title:p.title,body:p.tagline,tags:p.stack,status:p.status,...(p.githubUrl?{github:p.githubUrl}:{}),...(p.demoUrl?{link:{label:"Project website",url:p.demoUrl}}:{})});

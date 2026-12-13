@@ -53,11 +53,11 @@ const staticRoutes = [
       },
       {
         loc: `${SITE}/images/achievement/ssip-2023-cover.webp`,
-        title: "SSIP Hackathon 2023 4th Place State Finalist",
+        title: "SSIP Hackathon 2023",
       },
       {
         loc: `${SITE}/images/achievement/creo-2024-cover.webp`,
-        title: "Creato 2024 Best Innovative Project",
+        title: "Creato 2024 Innovation Showcase",
       },
     ],
   },

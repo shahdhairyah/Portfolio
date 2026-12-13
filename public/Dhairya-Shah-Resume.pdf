@@ -6,7 +6,7 @@ endobj
 << /Type /Pages /Kids [3 0 R] /Count 1 >>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
 endobj
 4 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
@@ -15,28 +15,37 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 6 0 obj
-<< /Length 1308 >>
+<< /Length 2488 >>
 stream
-BT
-/F2 26 Tf 72 740 Td (Shah Dhairya) Tj
-/F1 13 Tf 72 716 Td (Full-Stack Developer & Digital Architect) Tj
-/F1 11 Tf 72 696 Td (admin@mail.shahdhairyah.in  |  +91 70692 76736  |  Gujarat, India) Tj
-/F1 11 Tf 72 680 Td (github.com/shahdhairyah  |  linkedin.com/in/shahdhairyah  |  shahdhairyah.in) Tj
-/F2 14 Tf 72 640 Td (Summary) Tj
-/F1 11 Tf 72 620 Td (Full-stack developer building performant web applications with React, PHP, Python,) Tj
-/F1 11 Tf 72 606 Td (Node.js and MySQL. Hackathon-recognized problem solver with a focus on clean,) Tj
-/F1 11 Tf 72 592 Td (scalable and secure software.) Tj
-/F2 14 Tf 72 552 Td (Technical Skills) Tj
-/F1 11 Tf 72 532 Td (Frontend: HTML5, CSS3, JavaScript, React, Bootstrap, Tailwind CSS) Tj
-/F1 11 Tf 72 518 Td (Backend:  PHP, Node.js, Python, Laravel, REST APIs, MySQL) Tj
-/F1 11 Tf 72 504 Td (Tools:    Git, GitHub, VS Code, XAMPP, Vite, Figma) Tj
-/F2 14 Tf 72 464 Td (Achievements) Tj
-/F1 11 Tf 72 444 Td (SSIP Hackathon \(2023-24\): 4th place statewide among 1800+ teams.) Tj
-/F1 11 Tf 72 430 Td (CVUM Hackathon \(Feb 2025\): Best Explanation Award among 150+ teams.) Tj
-/F2 14 Tf 72 390 Td (Projects) Tj
-/F1 11 Tf 72 370 Td (Centralized Dashboard | AI Fruit Ninja | OTP Verification System) Tj
-/F1 11 Tf 72 356 Td (Smart Home System | Weather Application) Tj
-ET
+BT /F2 21 Tf 42 794 Td (Shah Dhairya) Tj ET
+BT /F2 10 Tf 42 769 Td (Computer Engineering Student | Full-Stack Developer | Researcher) Tj ET
+BT /F1 9 Tf 42 754 Td (Anand, Gujarat, India | sdhairyah@gmail.com | shahdhairyah.in) Tj ET
+BT /F1 9 Tf 42 741 Td (github.com/shahdhairyah | linkedin.com/in/shahdhairyah) Tj ET
+BT /F2 11 Tf 42 721 Td (PROFILE) Tj ET
+BT /F1 10 Tf 42 706 Td (B.Tech Computer Engineering student building web applications, AI-enabled) Tj ET
+BT /F1 10 Tf 42 692 Td (prototypes and embedded systems. Interested in practical engineering.) Tj ET
+BT /F2 11 Tf 42 671 Td (EDUCATION) Tj ET
+BT /F1 10 Tf 42 656 Td (B.Tech Computer Engineering | ADIT, CVM University | 2026-present) Tj ET
+BT /F1 10 Tf 42 642 Td (Diploma in Computer Engineering | BBIT | 2023-2026 | CGPA: 8.00) Tj ET
+BT /F2 11 Tf 42 621 Td (TECHNICAL SKILLS) Tj ET
+BT /F1 10 Tf 42 606 Td (React, JavaScript, HTML, CSS, Tailwind CSS, PHP, REST APIs, MySQL, Supabase,) Tj ET
+BT /F1 10 Tf 42 592 Td (PostgreSQL, Python, YOLOv8, ByteTrack, Arduino, C++, Git, GitHub, Vercel) Tj ET
+BT /F2 11 Tf 42 571 Td (SELECTED PROJECTS) Tj ET
+BT /F1 10 Tf 42 556 Td (EntryGo - Event registration, CSV attendee lists and QR check-in.) Tj ET
+BT /F1 10 Tf 42 542 Td (ITI SkillTrack \(SFIC 26\) - Centralized ITI student, instructor and state admin portals.) Tj ET
+BT /F1 10 Tf 42 528 Td (BHU-NEXA - Land acquisition and governance prototype; React, Supabase, GIS.) Tj ET
+BT /F1 10 Tf 42 514 Td (ADIT CMS - Institutional content platform; React, PHP, MySQL, REST APIs.) Tj ET
+BT /F1 10 Tf 42 500 Td (Virasat Atlas - Cultural heritage archive digitization and discovery.) Tj ET
+BT /F1 10 Tf 42 486 Td (AgriTech - Role-aware digital agriculture platform; React and Supabase.) Tj ET
+BT /F2 11 Tf 42 465 Td (RESEARCH) Tj ET
+BT /F1 10 Tf 42 450 Td (An Arduino-Based Waterlogging Detection and Barrier-Control Prototype for) Tj ET
+BT /F1 10 Tf 42 436 Td (Subterranean Infrastructure | IJRTI | 26 October 2026 | Published at age 18) Tj ET
+BT /F1 10 Tf 42 422 Td (DOI: 10.56975/ijrti.v11i10.301844) Tj ET
+BT /F2 11 Tf 42 401 Td (LEADERSHIP & RECOGNITION) Tj ET
+BT /F1 10 Tf 42 386 Td (3Skill Campus Coordinator | ADIT | October 2026) Tj ET
+BT /F1 10 Tf 42 372 Td (SFIC 2026 - State-level grand finale selection | ITI SkillTrack | Edutech) Tj ET
+BT /F1 10 Tf 42 358 Td (HackOut 26 - Offline participation | Team TechX) Tj ET
+BT /F1 10 Tf 42 344 Td (Introduction to Model Context Protocol | Anthropic Education / Skilljar | June 2026) Tj ET
 endstream
 endobj
 xref
@@ -51,5 +60,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-1755
+2935
 %%EOF

@@ -74,3 +74,4 @@ export const projectsUsingSkill = (name, projects = []) => {
     })
   );
 };
+export const skillGroups = [{"category":"Frontend","tools":["React.js","JavaScript","Tailwind CSS","HTML","CSS","Bootstrap"],"evidence":["adit-cms","entrygo","agritech"]},{"category":"Backend","tools":["PHP","Node.js","REST APIs"],"evidence":["adit-cms","foodzip"]},{"category":"Database","tools":["MySQL","PostgreSQL","Supabase"],"evidence":["adit-cms","bhu-nexa","agritech"]},{"category":"AI & ML","tools":["Python","YOLOv8","ByteTrack","Gemini"],"evidence":["roadshow","bhu-nexa"]},{"category":"Hardware","tools":["Arduino","C++","ESP8266"],"evidence":["smart-home-system"]},{"category":"Deployment","tools":["GitHub","Vercel","Cloudflare"],"evidence":["adit-cms","entrygo"]},{"category":"Development","tools":["Linux","Git","VS Code"],"evidence":["adit-cms","agritech"]}];

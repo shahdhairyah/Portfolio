@@ -1,12 +1,6 @@
 import { Trophy, Award, Medal, BookOpen } from "lucide-react";
 
-export const achievementCategories = [
-  "All",
-  "Research & Publications",
-  "Winners & Awards",
-  "State & National",
-  "36h Sprints",
-];
+export const achievementCategories = ["All","Hackathons","Research","Awards","Certifications","Leadership"];
 
 export const hackathons = [
   {
@@ -328,3 +322,24 @@ hackathons.push(...[
     "story": "ITI SkillTrack selected for the state-level grand finale in the Edutech category."
   }
 ].map(item => ({ ...item, icon: Award })));
+
+/* Conservative public descriptions: assets and links are evidence, not independent verification. */
+const revisions = {
+ "SSIP-2023": {category:"Hackathons",rank:"Participant",badge:"State-level participation",title:"SSIP Hackathon 2023",text:"Participated in the SSIP Gujarat state-level hackathon. Event photographs are preserved below.",story:"A team engineering and problem-solving experience.",stats:[{value:"2023",label:"Year"}],details:["State-level hackathon experience"],verification:"Portfolio photographs; placement not independently verified."},
+ "bbit-creato-2024": {category:"Awards",rank:"Recognition",badge:"Innovation showcase",title:"Creato 2024 — Innovation showcase",text:"Presented a project at Creato 2024 with team CO17. Award placement is not independently verified.",story:"Presented a student engineering project at the innovation event.",stats:[{value:"2024",label:"Year"}],details:["Team CO17","Innovation project presentation"],verification:"Portfolio photographs; award evidence requires confirmation."},
+ "CVMU-2025": {category:"Hackathons",rank:"Participant",badge:"Hackathon participation",title:"CVMU Hackathon 2025",text:"Participated in CVMU Hackathon 2025.",story:"A collaborative student hackathon experience.",stats:[{value:"2025",label:"Year"}],details:["Hackathon participation"],verification:"Portfolio photographs; ranking not independently verified."},
+ "gujarat-gaurav-2026": {category:"Awards",rank:"Nominee",badge:"Award nominee",title:"Gujarat Gaurav Award 2026 — Waterlogging Project",text:"Selected nominee for the Gujarat Gaurav Award 2026 for the waterlogging project.",story:"Nomination for an engineering prototype addressing waterlogging.",stats:[{value:"2026",label:"Year"},{value:"Nominee",label:"Recognition"}],details:["Waterlogging prototype","Award nomination; no winner claim"],verification:"Portfolio photographs; nomination is self-reported."},
+ "ijrti-research-paper-2026": {category:"Research",verification:"Publisher PDF, DOI and certificate links provided."},
+ "hackout-26": {category:"Hackathons",rank:"Participant",badge:"Offline round selection",title:"HackOut 26 — Hackathon",text:"Selected for offline participation at HackOut 26 with team TechX.",story:"Developed a renewable intelligence prototype with the team.",stats:[{value:"2026",label:"Year"}],details:["Offline participation","Team TechX"],verification:"Certificate link provided; numerical ranking not asserted."},
+ "sfic-2026": {category:"Hackathons",verification:"State-level finale selection reported in portfolio; certificate not supplied."}
+};
+for (const h of hackathons) {
+  const r=revisions[h.slug];
+  if(r) Object.assign(h,r);
+  if(h.slug==="hackout-26"&&h.links) Object.assign(h.links,{certificateLabel:"Participation certificate",certificateSubtext:"Certificate link supplied"});
+  if(["SSIP-2023","bbit-creato-2024","CVMU-2025","gujarat-gaurav-2026","hackout-26"].includes(h.slug)) h.captions=(h.gallery||[]).map((_,i)=>"Event evidence / "+(i+1));
+}
+hackathons.push(
+ {slug:"mcp-certification-2026",icon:BookOpen,category:"Certifications",rank:"Completed",badge:"Course completion",title:"Introduction to Model Context Protocol",org:"Anthropic Education · Skilljar",year:"2026",date:"23 June 2026",text:"Completed the Introduction to Model Context Protocol course.",story:"Explored MCP fundamentals.",stats:[{value:"2026",label:"Year"}],details:["MCP fundamentals"],role:"Learner",image:"/images/achievement/milestone-cover.svg",gallery:[],captions:[],verification:"Completion reported; certificate not supplied."},
+ {slug:"3skill-campus-coordinator",icon:Award,category:"Leadership",rank:"Coordinator",badge:"Campus leadership",title:"3Skill Campus Coordinator",org:"3Skill · ADIT",year:"2026",date:"October 2026",text:"Campus coordinator at A. D. Patel Institute of Technology.",story:"Student community and campus coordination.",stats:[{value:"2026",label:"Year"}],details:["Campus coordination"],role:"Campus Coordinator",image:"/images/achievement/milestone-cover.svg",gallery:[],captions:[],verification:"Role reported; appointment evidence not supplied."}
+);

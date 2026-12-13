@@ -10,17 +10,18 @@ export function ParticlePortrait() {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!el || media.matches || !showParticles) { setReady(false); return; }
     let disposed = false, frame = 0, visible = true, renderer, geometry, material, scene, camera, observer, resize, points;
-    let restart = null, wake = null, lastInput = 0;
+    let restart = null, wake = null, lastInput = 0, cleaned = false;
     let start = 0;
     setReady(false);
     const mouse = new THREE.Vector2(10,10);
     const image = new Image();
     const onContextLost = e => { e.preventDefault(); disposed=true; cleanup(); setReady(false); };
     function cleanup() {
+      if(cleaned)return;cleaned=true;
       cancelAnimationFrame(frame); observer?.disconnect(); resize?.disconnect();
       geometry?.dispose(); material?.dispose();
       renderer?.domElement.removeEventListener("webglcontextlost",onContextLost);
-      renderer?.dispose(); renderer?.domElement.remove();
+      renderer?.dispose(); renderer?.forceContextLoss(); renderer?.domElement.remove();
       if(restart) document.removeEventListener("visibilitychange",restart);
       el.removeEventListener("pointermove",move); el.removeEventListener("pointerleave",leave);
     }
@@ -34,7 +35,7 @@ export function ParticlePortrait() {
         const canvas=document.createElement("canvas"); canvas.width=w;canvas.height=h;
         const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(image,0,0,w,h);
         const pixels=ctx.getImageData(0,0,w,h).data, pos=[], colors=[], sizes=[];
-        const stride=2;
+        const stride=window.innerWidth<700?3:2;
         for(let y=0;y<h;y+=stride) for(let x=0;x<w;x+=stride){
           const i=(y*w+x)*4; if(pixels[i+3]<80)continue;
           const l=(pixels[i]*.2126+pixels[i+1]*.7152+pixels[i+2]*.0722)/255;
