@@ -75,3 +75,9 @@ export const projectsUsingSkill = (name, projects = []) => {
   );
 };
 export const skillGroups = [{"category":"Frontend","tools":["React.js","JavaScript","Tailwind CSS","HTML","CSS","Bootstrap"],"evidence":["adit-cms","entrygo","agritech"]},{"category":"Backend","tools":["PHP","Node.js","REST APIs"],"evidence":["adit-cms","foodzip"]},{"category":"Database","tools":["MySQL","PostgreSQL","Supabase"],"evidence":["adit-cms","bhu-nexa","agritech"]},{"category":"AI & ML","tools":["Python","YOLOv8","ByteTrack","Gemini"],"evidence":["roadshow","bhu-nexa"]},{"category":"Hardware","tools":["Arduino","C++","ESP8266"],"evidence":["smart-home-system"]},{"category":"Deployment","tools":["GitHub","Vercel","Cloudflare"],"evidence":["adit-cms","entrygo"]},{"category":"Development","tools":["Linux","Git","VS Code"],"evidence":["adit-cms","agritech"]}];
+
+// Extend the original skills browser with the newer project-based catalogue.
+const categoryIds={"Frontend":"frontend","Backend":"backend","Database":"database","AI & ML":"ai","Hardware":"hardware","Deployment":"deployment","Development":"tools"};
+for(const group of skillGroups){const id=categoryIds[group.category];if(!skillCategories.some(c=>c.id===id))skillCategories.push({id,label:group.category});for(const name of group.tools){const existing=skills.find(s=>s.name.toLowerCase()===name.toLowerCase()||({"html":"HTML5","css":"CSS3"}[name.toLowerCase()]===s.name));if(existing){existing.category=id;continue;}skills.push({name,category:id,tier:"supporting",description:group.category+" — project and learning context"});}}
+Object.assign(categoryColors,{database:"#38bdf8",ai:"#a78bfa",hardware:"#fbbf24",deployment:"#34d399"});
+Object.assign(SKILL_ALIASES,{"rest apis":["rest api","rest apis"],"postgresql":["postgresql","postgres"],"gemini":["gemini"],"c++":["c++"]});

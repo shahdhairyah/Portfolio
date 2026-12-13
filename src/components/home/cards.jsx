@@ -81,7 +81,7 @@ export const FeaturedProjectCard = ({ project }) => {
         {/* Sharp foreground image shown completely without clipping */}
         <img
           src={project.image}
-          alt={project.title}
+          alt={project.title+(project.conceptImage?" — concept illustration":" — project visual")}
           loading="lazy"
           decoding="async"
           width="800"
@@ -101,6 +101,7 @@ export const FeaturedProjectCard = ({ project }) => {
         <div className="absolute top-5 right-5 z-20 px-3 py-1 rounded-full bg-[#06b6d4]/20 border border-[#06b6d4]/40 text-[#38bdf8] text-[10px] font-mono font-bold backdrop-blur-md">
           {project.year}
         </div>
+        {project.conceptImage && <span className="absolute bottom-5 left-5 z-20 rounded-full bg-black/70 px-3 py-1 text-[10px] text-white/80">CONCEPT ILLUSTRATION</span>}
         {project.featured && (
           <div className="absolute bottom-5 right-5 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#06b6d4]/20 border border-[#06b6d4]/40 text-[#38bdf8] text-[10px] font-bold uppercase tracking-wider backdrop-blur-md">
             <Star size={12} fill="currentColor" />
