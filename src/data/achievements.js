@@ -292,3 +292,71 @@ export const hackathons = [
     role: "Full-Stack Developer",
   },
 ];
+
+// New milestones; no event photos are claimed until supplied.
+hackathons.push(...[
+  {
+    "slug": "sfic-2026",
+    "rank": "Finalist",
+    "category": "State & National",
+    "badge": "State-level grand finale selection",
+    "title": "Seva First Innovation Challenge 2026",
+    "org": "SSIP Gujarat · Edutech",
+    "year": "2026",
+    "date": "2 December 2026",
+    "text": "ITI SkillTrack selected for the state-level grand finale in the Edutech category.",
+    "role": "Developer",
+    "details": [
+      "ITI SkillTrack project",
+      "Edutech category",
+      "State-level grand finale selection"
+    ],
+    "stats": [
+      {
+        "value": "State",
+        "label": "Level"
+      },
+      {
+        "value": "2026",
+        "label": "Year"
+      }
+    ],
+    "featured": false,
+    "image": "/images/achievement/milestone-cover.svg",
+    "gallery": [],
+    "captions": [],
+    "story": "ITI SkillTrack selected for the state-level grand finale in the Edutech category."
+  },
+  {
+    "slug": "roadshow-2026",
+    "rank": "Selected",
+    "category": "State & National",
+    "badge": "Selected team · solo",
+    "title": "ROADSHOW — AI Road Safety Intelligence",
+    "org": "Roadshow · Innovation",
+    "year": "2026",
+    "date": "December 2026",
+    "text": "Selected among seven teams, with a solo road safety intelligence prototype.",
+    "role": "Solo Developer",
+    "details": [
+      "AI-powered road safety",
+      "Vehicle tracking and near-miss analysis",
+      "Selected among seven teams"
+    ],
+    "stats": [
+      {
+        "value": "7",
+        "label": "Selected teams"
+      },
+      {
+        "value": "Solo",
+        "label": "Participation"
+      }
+    ],
+    "featured": false,
+    "image": "/images/achievement/milestone-cover.svg",
+    "gallery": [],
+    "captions": [],
+    "story": "Selected among seven teams, with a solo road safety intelligence prototype."
+  }
+].map(item => ({ ...item, icon: Award })));

@@ -26,7 +26,7 @@ const staticRoutes = [
     changefreq: "weekly",
     images: [
       {
-        loc: `${SITE}/images/profile.webp`,
+        loc: `${SITE}/passport.webp`,
         title: "Shah Dhairya — Full-Stack Developer & Researcher",
       },
     ],
@@ -37,7 +37,7 @@ const staticRoutes = [
     changefreq: "monthly",
     images: [
       {
-        loc: `${SITE}/images/profile.webp`,
+        loc: `${SITE}/passport.webp`,
         title: "About Shah Dhairya",
       },
     ],

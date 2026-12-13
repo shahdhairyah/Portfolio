@@ -13,9 +13,9 @@ export const identity = {
 };
 
 export const stats = [
-  { value: "4+", label: "Projects" },
+  { value: "12", label: "Portfolio projects" },
   { value: "3+", label: "Years" },
-  { value: "2", label: "Hackathon wins" },
+  { value: "1", label: "Research publication" },
   { value: "15+", label: "Technologies" },
 ];
 
@@ -48,7 +48,7 @@ export const timeline = [
   { year: "2021", title: "Started Coding Journey", desc: "Discovered programming — the spark that turned curiosity into craft." },
   { year: "2023", title: "10th Completed", desc: "Finished 10th standard — the first academic milestone." },
   { year: "2023", title: "Diploma in Computer Engineering", desc: "Began Diploma at BBIT, CVM University & Gujarat Technical University." },
-  { year: "2026", title: "Diploma Completed — 7.90 CGPA", desc: "Graduated with a 7.90 CGPA." },
+  { year: "2026", title: "Diploma Completed — 8.00 CGPA", desc: "Graduated with a 8.00 CGPA." },
   { year: "2026", title: "B.Tech Computer Eng at ADIT, CVM", desc: "Started B.Tech — advancing into full-stack and AI." },
   { year: "2026", title: "First Research Paper Published (Age 18)", desc: "Published peer-reviewed paper on Arduino-based subterranean waterlogging detection and barrier control in IJRTI." },
 ];

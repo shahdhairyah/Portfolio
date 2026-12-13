@@ -1,3 +1,5 @@
+import { projects } from "./projects.js";
+import { hackathons } from "./achievements.js";
 export const OWNER = {
   name: "Shah Dhairya",
   aka: "Dhairya Shah",
@@ -34,7 +36,7 @@ export const KB = [
     body: `Also known as **Dhairya Shah** — a **Full-Stack Developer & Digital Architect** based in **Gujarat, India · Anand**.`,
     bullets: [
       "Pursuing **B.Tech in Computer Engineering** at ADIT, CVM University",
-      "Completed **Diploma in Computer Engineering** (7.90 CGPA) at BBIT, CVM University",
+      "Completed **Diploma in Computer Engineering** (8.00 CGPA) at BBIT, CVM University",
       "Published **first peer-reviewed research paper at age 18** in IJRTI (ISSN: 2456-3315, DOI: 10.56975/ijrti.v11i10.301844)",
       "Specializes in **React, PHP, Python, Node.js**",
       "Honours include a **Gujarat Gaurav Award** and State Hackathon titles",
@@ -187,7 +189,7 @@ export const KB = [
       { year: "2021", event: "Started Coding Journey — curiosity ignited" },
       { year: "2023", event: "10th Completed" },
       { year: "2023", event: "Diploma in Computer Engineering at BBIT, CVM University" },
-      { year: "2026", event: "Diploma Completed — 7.90 CGPA" },
+      { year: "2026", event: "Diploma Completed — 8.00 CGPA" },
       { year: "2026", event: "B.Tech Computer Engineering at ADIT, CVM — started" },
       { year: "2026", event: "Published First Research Paper at Age 18 in IJRTI (DOI: 10.56975/ijrti.v11i10.301844)" },
     ],
@@ -260,3 +262,12 @@ export const FALLBACK = {
   ],
   followUp: ["About", "Skills", "Projects", "Contact"],
 };
+
+// Keep the guide grounded in the same project and achievement records as the site.
+const projectTopic=KB.find(x=>x.id==="projects");
+projectTopic.body="Explore "+projects.length+" portfolio projects, including prototypes and live applications.";
+projectTopic.cards=projects.map(p=>({name:p.title,tech:p.stack.join(", "),desc:p.tagline+" Status: "+p.status+"."}));
+const achievementTopic=KB.find(x=>x.id==="achievements");
+achievementTopic.cards=hackathons.map(h=>({name:h.title,desc:h.text}));
+achievementTopic.stats=[{value:String(projects.length),label:"Projects"},{value:String(hackathons.length),label:"Milestones"},{value:"1",label:"Research paper"}];
+for(const p of projects.filter(p=>p.id>=6)) KB.unshift({id:p.slug,keywords:[p.slug,p.title.toLowerCase()],title:p.title,body:p.tagline,tags:p.stack,status:p.status,...(p.githubUrl?{github:p.githubUrl}:{}),...(p.demoUrl?{link:{label:"Project website",url:p.demoUrl}}:{})});

@@ -1,3 +1,4 @@
+import { newProjects } from "./newProjects.js";
 export const projects = [
   {
     id: 4,
@@ -246,7 +247,7 @@ export const projects = [
     year: "2026",
     role: "Full-Stack Developer",
     status: "Live",
-    image: "/images/projects/FoodZip/cover.png",
+    image: "/images/projects/concept-cover.svg",
     coverPosition: "center",
     tagline:
       "A fast, modern food ordering platform that streamlines browsing, ordering, and delivery tracking in one clean, responsive experience.",
@@ -300,6 +301,8 @@ export const projects = [
     ],
   },
 ];
+
+projects.push(...newProjects);
 
 export const projectCategories = ["All", ...new Set(projects.map((p) => p.category))];
 

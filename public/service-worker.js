@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v3";
+const CACHE_VERSION = "v4";
 const CACHE_NAME = `shahdhairyah-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = ["/", "/index.html", "/logo.svg", "/logo.png", "/manifest.json"];
@@ -17,7 +17,7 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+        Promise.all(keys.filter((key) => key.startsWith("shahdhairyah-") && key !== CACHE_NAME).map((key) => caches.delete(key)))
       )
       .then(() => self.clients.claim())
   );
@@ -45,7 +45,7 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => caches.match("/index.html"))
+        .catch(async () => (await caches.match("/index.html")) || Response.error())
     );
     return;
   }

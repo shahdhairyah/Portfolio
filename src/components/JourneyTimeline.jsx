@@ -50,8 +50,8 @@ const journeyData = [
     year: "2026",
     hash: "dip0done",
     tag: "v4 · achievement",
-    title: "Diploma Completed — 7.90 CGPA",
-    desc: "Graduated with a 7.90 CGPA. Three years of hands-on projects, hackathons, and technical growth.",
+    title: "Diploma Completed — 8.00 CGPA",
+    desc: "Graduated with a 8.00 CGPA. Three years of hands-on projects, hackathons, and technical growth.",
     icon: Trophy,
   },
   {
