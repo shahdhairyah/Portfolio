@@ -1,316 +1,166 @@
-import { useEffect, useRef, useState } from "react";
-import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
-import { motion, animate, useInView } from "framer-motion";
-import {
-  ArrowRight,
-  Compass,
-  GraduationCap,
-  MapPin,
-  Sparkles,
-} from "lucide-react";
-import JourneyTimeline from "@/components/JourneyTimeline";
-import PageHeader from "@/components/PageHeader";
-import PageCTA from "@/components/shared/PageCTA";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, ArrowLeft, MapPin, GraduationCap, BookOpen, Code2, Compass, Layers3, Zap, Github, Linkedin } from "lucide-react";
 import { SEO } from "@/components/SEO";
-import BlurText from "@/components/reactbits/BlurText";
-import ClickSpark from "@/components/reactbits/ClickSpark";
-import DotGrid from "@/components/reactbits/DotGrid";
-import GradientText from "@/components/reactbits/GradientText";
-import SpotlightCard from "@/components/reactbits/SpotlightCard";
-import StarBorder from "@/components/reactbits/StarBorder";
-import { SectionEyebrow } from "@/components/home/cards";
-import { identity, stats, philosophy } from "@/data/profile";
+import { identity, philosophy, socials } from "@/data/profile";
+import { projects } from "@/data/projects";
+import { milestones, paper, process } from "@/data/portfolio2026";
+import "./home2026.css";
+import "./about2026.css";
 
-const breadcrumbJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://shahdhairyah.in/" },
-    { "@type": "ListItem", position: 2, name: "About", item: "https://shahdhairyah.in/about" },
-  ],
-};
-
-const profileJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  mainEntity: {
-    "@type": "Person",
-    name: "Shah Dhairya",
-    alternateName: "Dhairya Shah",
-    url: "https://shahdhairyah.in/about",
-    jobTitle: "Full-Stack Developer",
-    sameAs: ["https://github.com/shahdhairyah", "https://www.linkedin.com/in/shahdhairyah/"],
-  },
-};
-
-const EASE = [0.16, 1, 0.3, 1];
-
-const reveal = (delay = 0) => ({
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-60px" },
-  transition: { duration: 0.6, delay, ease: EASE },
-});
-
-const facts = [
-  { icon: MapPin, label: "Based in", value: identity.location },
-  { icon: GraduationCap, label: "Education", value: identity.education },
-  {
-    icon: Compass,
-    label: "Exploring",
-    value: "AI, gesture recognition & system design",
-  },
+const description = "Discover Shah Dhairya's story, education, research and engineering principles. B.Tech Computer Engineering at ADIT, CVM University, Anand.";
+const site = identity.website.replace(/\/$/, "");
+const schema = [
+  {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[
+    {"@type":"ListItem",position:1,name:"Home",item:site+"/"},
+    {"@type":"ListItem",position:2,name:"About",item:site+"/about"}
+  ]},
+  {"@context":"https://schema.org","@type":"ProfilePage",mainEntity:{
+    "@type":"Person",name:identity.name,alternateName:identity.aka,url:site+"/about",
+    image:site+"/passport.webp",jobTitle:"Full-Stack Developer",
+    sameAs:socials.filter(s=>["GitHub","LinkedIn"].includes(s.label)).map(s=>s.href)
+  }}
 ];
 
-const CountUp = ({ value }) => {
-  const numeric = parseFloat(value.replace(/[^0-9.]/g, "")) || 0;
-  const suffix = value.replace(/[0-9.]/g, "");
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const [display, setDisplay] = useState(0);
+function Reveal({ children, className = "", delay = 0 }) {
+  const reduced = useReducedMotion();
+  return <motion.div className={className} initial={reduced?false:{opacity:0,y:18}}
+    whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}}
+    transition={{duration:reduced?0:.48,delay:reduced?0:delay,ease:[.16,1,.3,1]}}>
+    {children}
+  </motion.div>;
+}
 
-  useEffect(() => {
-    if (!inView) return;
-    const controls = animate(0, numeric, {
-      duration: 1.6,
-      ease: EASE,
-      onUpdate: (v) => setDisplay(v),
-    });
-    return () => controls.stop();
-  }, [inView, numeric]);
+function Label({ number, title, note }) {
+  return <div className="sd-label"><span><i aria-hidden="true"/> {number} / {title}</span><span>{note}</span></div>;
+}
 
-  return (
-    <span ref={ref}>
-      {Math.round(display)}
-      {suffix}
-    </span>
-  );
-};
+const principleIcons = [Compass, Layers3, Zap];
+const journey = [
+  ...milestones.slice(0,1),
+  {year:"2023",title:"10th standard completed",type:"Education",text:"Completed the first academic milestone before starting diploma studies."},
+  ...milestones.slice(1)
+];
 
-CountUp.propTypes = { value: PropTypes.string.isRequired };
+const education = [
+  {period:"2026 — PRESENT",degree:"B.Tech Computer Engineering",college:"A. D. Patel Institute of Technology",detail:"CVM University · Anand, Gujarat",status:"Lateral entry · Pursuing"},
+  {period:"2023 — 2026",degree:"Diploma in Computer Engineering",college:"Bhailalbhai & Bhikhabhai Institute of Technology (BBIT)",detail:"Computer Engineering · Completed",status:"8.00 CGPA"}
+];
 
-const AboutHeader = () => (
-  <PageHeader
-    title={"BEHIND\nTHE CODE"}
-    kicker="whoami"
-    subtitle="The story, principles and path behind the work — not just what I build, but why I build it."
-  />
-);
+function AboutHero() {
+  return <section className="sd-about-hero" aria-labelledby="about-title">
+    <div className="sd-about-meta">
+      <Link to="/" className="sd-about-back"><ArrowLeft size={15}/> HOME</Link>
+      <span className="sd-kicker">PORTFOLIO / ABOUT ME</span>
+    </div>
+    <div className="sd-about-watermark" aria-hidden="true">ABOUT.</div>
+    <div className="sd-about-hero-grid">
+      <Reveal className="sd-about-intro">
+        <span className="sd-kicker"><i/> THE PERSON BEHIND THE CODE</span>
+        <h1 id="about-title">BEYOND<br/>THE CODE<span>.</span></h1>
+        <p className="sd-about-script">Hello, I'm Shah Dhairya.</p>
+        <p className="sd-about-summary">Computer engineering student, full-stack developer and student researcher. I enjoy turning complex problems into practical, thoughtful digital products.</p>
+        <div className="sd-actions">
+          <Link to="/resume" className="sd-btn">View résumé <ArrowUpRight size={17}/></Link>
+          <Link to="/contact" className="sd-btn sd-secondary">Let's connect <ArrowUpRight size={17}/></Link>
+        </div>
+        <div className="sd-about-social">
+          {socials.filter(s=>["GitHub","LinkedIn"].includes(s.label)).map(s=><a key={s.label} href={s.href}>{s.label==="GitHub"?<Github size={16}/>:<Linkedin size={16}/>} {s.label} <ArrowUpRight size={12}/></a>)}
+        </div>
+      </Reveal>
+      <Reveal className="sd-about-photo-col" delay={.1}>
+        <figure className="sd-about-photo-frame">
+          <img src="/passport.webp" width="380" height="475" alt="Portrait of Shah Dhairya" fetchPriority="high" decoding="async"/>
+          <figcaption><span>SD / 2026</span><span><MapPin size={13}/> ANAND, INDIA</span></figcaption>
+        </figure>
+      </Reveal>
+    </div>
+    <div className="sd-about-metrics" aria-label="Profile statistics">
+      {[{value:projects.length,label:"Portfolio projects"},{value:"18",label:"Age at first publication"},{value:"8.00",label:"Diploma CGPA"},{value:"01",label:"Research paper"}].map(m=>
+        <div key={m.label}><strong>{m.value}</strong><span>{m.label}</span></div>
+      )}
+    </div>
+  </section>;
+}
 
-const ProfileSection = () => {
-  return (
-    <section className="relative w-full bg-[#06080f] text-white px-6 pt-20 pb-20 md:pt-28 md:pb-24 overflow-hidden">
-      <div className="absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:54px_54px] pointer-events-none" />
-      <DotGrid className="pointer-events-none absolute inset-0 opacity-30" dotSize={1.5} gap={30} radius={170} activeColor="#38bdf8" />
-      <div className="absolute top-0 left-1/4 w-[600px] h-[400px] bg-[radial-gradient(#06b6d4_0%,transparent_70%)] blur-[140px] opacity-15 pointer-events-none" />
-
-      <div className="relative z-10 mx-auto max-w-6xl">
-        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
-          <motion.div
-            {...reveal()}
-            className="lg:col-span-5"
-          >
-            <div className="relative mx-auto w-full max-w-sm">
-              <div className="absolute -inset-6 bg-[radial-gradient(#06b6d4_0%,transparent_70%)] opacity-15 blur-[40px] pointer-events-none" />
-              <span
-                aria-hidden
-                className="absolute -top-3 -left-3 h-10 w-10 border-t-2 border-l-2 border-[#06b6d4]"
-              />
-              <span
-                aria-hidden
-                className="absolute -bottom-3 -right-3 h-10 w-10 border-b-2 border-r-2 border-[#06b6d4]"
-              />
-
-              <div className="overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a] p-2 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
-                <img
-                  src="/passport.png"
-                  alt="Portrait of Shah Dhairya"
-                  className="aspect-[4/5] w-full rounded-xl object-cover object-top"
-                  loading="eager"
-                  decoding="async"
-                />
-              </div>
-
-              <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-[#0a0a0a]/95 px-4 py-2 text-xs font-medium text-white/80 shadow-[0_10px_30px_rgba(0,0,0,0.5)] backdrop-blur">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                </span>
-                Open to opportunities
-              </div>
-            </div>
-          </motion.div>
-
-          <div className="lg:col-span-7">
-            <motion.div {...reveal(0.05)}>
-              <SectionEyebrow icon={Sparkles}>Who I Am</SectionEyebrow>
-            </motion.div>
-
-            <motion.h2
-              {...reveal(0.12)}
-              className="mt-6 font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.06]"
-            >
-              <BlurText text="Engineering with precision." className="block" />
-              <span className="mt-1 block">
-                Designing with{" "}
-                <GradientText speed={7} glow={0.2}>
-                  intent.
-                </GradientText>
-              </span>
-            </motion.h2>
-
-            <motion.p
-              {...reveal(0.2)}
-              className="mt-6 max-w-xl text-base sm:text-lg font-light leading-relaxed text-white/60"
-            >
-              I&apos;m Dhairya — a full-stack developer from Gujarat, India.{" "}
-              {identity.statement}
-            </motion.p>
-
-            <motion.p
-              {...reveal(0.26)}
-              className="mt-4 max-w-xl text-sm sm:text-base font-light leading-relaxed text-white/50"
-            >
-              Specializing in React, Node.js, Python, PHP &amp; MySQL — from
-              pixel-perfect interfaces and intuitive UX to databases, APIs, and
-              deployment. Every build is measured against one bar: would this
-              ship in production?
-            </motion.p>
-
-            <motion.ul {...reveal(0.32)} className="mt-8 divide-y divide-white/[0.07] border-y border-white/10">
-              {facts.map((fact) => {
-                const Icon = fact.icon;
-                return (
-                  <li key={fact.label} className="flex flex-wrap items-center gap-x-4 gap-y-1.5 py-3.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.04] border border-white/10 text-[#67e8f9]">
-                      <Icon size={16} />
-                    </span>
-                    <span className="w-auto shrink-0 text-[11px] font-medium uppercase tracking-[0.16em] text-white/50 sm:w-36">
-                      {fact.label}
-                    </span>
-                    <span className="basis-full text-sm text-white/80 sm:basis-auto sm:flex-1">
-                      {fact.value}
-                    </span>
-                  </li>
-                );
-              })}
-            </motion.ul>
-
-            <motion.div {...reveal(0.38)} className="mt-9 flex flex-wrap items-center gap-3">
-              <StarBorder
-                as={Link}
-                to="/contact"
-                color="#38bdf8"
-                backgroundColor="#1a0d08"
-                textColor="#ffffff"
-                speed={4.5}
-                radius={14}
-              >
-                Get in touch
-                <ArrowRight size={15} />
-              </StarBorder>
-              <Link
-                to="/resume"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-white/[0.03] border border-white/15 hover:border-[#06b6d4]/60 hover:text-white text-white/80 text-sm font-medium rounded-xl transition-all duration-200"
-              >
-                View résumé
-              </Link>
-            </motion.div>
+export function About() {
+  return <main className="sd-home sd-about-page" id="top">
+    <SEO title="About Shah Dhairya | Developer · Researcher · Builder" description={description} path="/about" jsonLd={schema}/>
+    <AboutHero/>
+    <section className="sd-section" id="profile">
+      <Label number="01" title="Who I am" note="CURIOSITY / CRAFT / IMPACT"/>
+      <Reveal>
+        <h2>Engineering with<br/><em>intention.</em></h2>
+        <div className="sd-about-grid">
+          <div className="sd-about-copy">
+            <p>{identity.statement}</p>
+            <p>Currently pursuing B.Tech in Computer Engineering at ADIT, CVM University after completing my diploma. My work spans responsive web applications, databases, computer vision prototypes and embedded systems.</p>
+            <p>Through hackathons and research, I aim to build solutions that are clear, usable and grounded in real needs.</p>
+          </div>
+          <div className="sd-facts sd-about-facts">
+            <div><span>LOCATION</span><b>Anand, Gujarat, India</b></div>
+            <div><span>CURRENT STUDY</span><b>B.Tech · Computer Engineering</b></div>
+            <div><span>CORE INTERESTS</span><b>Full-stack · AI · IoT</b></div>
+            <div><span>LEADERSHIP</span><b>3Skill Campus Coordinator</b></div>
           </div>
         </div>
-
-        <motion.dl {...reveal(0.1)} className="mt-20 md:mt-24 grid grid-cols-2 gap-y-10 gap-x-6 border-t border-white/10 pt-10 md:grid-cols-4">
-          {stats.map((stat) => (
-            <div key={stat.label}>
-              <dt className="font-display text-4xl md:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-white to-white/60">
-                <CountUp value={stat.value} />
-              </dt>
-              <dd className="mt-2 text-sm text-white/50">{stat.label}</dd>
-            </div>
-          ))}
-        </motion.dl>
+      </Reveal>
+    </section>
+    <section className="sd-section" id="education">
+      <Label number="02" title="Education" note="THE FOUNDATION"/>
+      <Reveal><h2>Always<br/><em>learning.</em></h2></Reveal>
+      <div className="sd-about-education">
+        {education.map((item,i)=><Reveal key={item.degree} delay={i*.08}>
+          <article className="sd-about-card sd-about-edu">
+            <span className="sd-about-icon"><GraduationCap size={23}/></span>
+            <div><span className="sd-kicker">{item.period}</span><h3>{item.degree}</h3><p>{item.college}</p><p>{item.detail}</p><span className="sd-about-status">{item.status}</span></div>
+          </article>
+        </Reveal>)}
       </div>
     </section>
-  );
-};
-
-const PhilosophySection = () => {
-  return (
-    <section className="relative w-full bg-[#06080f] text-white px-6 pb-24 md:pb-32 overflow-hidden">
-      <div className="relative z-10 mx-auto max-w-6xl">
-        <motion.div {...reveal()} className="max-w-2xl">
-          <SectionEyebrow icon={Compass}>How I Work</SectionEyebrow>
-          <h2 className="mt-5 font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.08]">
-            <BlurText text="Principles behind" className="block" />
-            <span className="mt-1 block">
-              <GradientText speed={7} glow={0.2}>
-                every build
-              </GradientText>
-            </span>
-          </h2>
-          <p className="mt-4 text-sm sm:text-base font-light leading-relaxed text-white/50">
-            Three rules I hold every project to — mine or a client&apos;s.
-          </p>
-        </motion.div>
-
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {philosophy.map((item, index) => (
-            <motion.article key={item.num} {...reveal(index * 0.1)}>
-              <SpotlightCard className="group relative h-full p-7 transition-all duration-300 hover:-translate-y-1">
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute -top-2 right-4 font-display text-[88px] font-extrabold leading-none text-transparent [-webkit-text-stroke:1px_rgba(6,182,212,0.35)] select-none transition-all duration-300 group-hover:[-webkit-text-stroke-color:rgba(6,182,212,0.7)]"
-                >
-                  {item.num}
-                </span>
-
-                <h3 className="font-display text-xl font-bold text-white">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm font-light leading-relaxed text-white/60">
-                  {item.text}
-                </p>
-
-                <span
-                  aria-hidden
-                  className="mt-6 block h-px w-10 bg-gradient-to-r from-[#06b6d4] to-transparent transition-all duration-300 group-hover:w-full"
-                />
-              </SpotlightCard>
-            </motion.article>
-          ))}
-        </div>
+    <section className="sd-section" id="philosophy">
+      <Label number="03" title="How I work" note="PRINCIPLES BEHIND EVERY BUILD"/>
+      <Reveal><h2>Think clearly.<br/><em>Build carefully.</em></h2></Reveal>
+      <div className="sd-about-principles">
+        {philosophy.map((item,i)=>{const Icon=principleIcons[i]||Code2;return <Reveal key={item.num} delay={i*.07}>
+          <article className="sd-about-card sd-about-principle">
+            <div className="sd-about-card-top"><span className="sd-about-icon"><Icon size={21}/></span><span className="sd-kicker">{item.num}</span></div>
+            <h3>{item.title}</h3><p>{item.text}</p>
+          </article>
+        </Reveal>;})}
+      </div>
+      <div className="sd-about-process" aria-label="Development process">
+        {process.map(item=><div key={item.word}><span className="sd-kicker">{item.label}</span><h3>{item.word}<span>.</span></h3><p>{item.text}</p></div>)}
       </div>
     </section>
-  );
-};
-
-const ClosingSection = () => (
-  <PageCTA
-    eyebrow="NEXT STEP"
-    title="Let's build something"
-    accent="great together"
-    description="Have a project in mind, an idea to explore, or a team to join? I'm always open to collaborations, freelance work, and interesting problems."
-  />
-);
-
-export const About = () => {
-  return (
-    <ClickSpark color="#38bdf8" count={10} size={14} radius={34} className="w-full overflow-x-clip bg-[#06080f]">
-      <SEO
-        title="About Dhairya Shah – Full-Stack Developer Portfolio"
-        description="Learn about Shah Dhairya's journey from first C program to building full-stack applications with React, PHP, Python and modern web technologies."
-        path="/about"
-        jsonLd={[breadcrumbJsonLd, profileJsonLd]}
-      />
-
-      <AboutHeader />
-      <ProfileSection />
-      <PhilosophySection />
-      <JourneyTimeline />
-      <ClosingSection />
-    </ClickSpark>
-  );
-};
+    <section className="sd-section" id="journey">
+      <Label number="04" title="My journey" note="EDUCATION / LEADERSHIP / INNOVATION"/>
+      <Reveal><h2>Every step<br/><em>counts.</em></h2></Reveal>
+      <ol className="sd-about-journey">
+        {journey.map((item,i)=><li key={item.title}><Reveal delay={Math.min(i*.035,.15)} className="sd-about-journey-row">
+          <div className="sd-about-year">{item.year}</div><div className="sd-about-event">
+            <span className="sd-kicker">{item.type}</span><h3>{item.title}</h3><p>{item.text}</p>
+          </div>
+        </Reveal></li>)}
+      </ol>
+      <div className="sd-about-cert"><BookOpen size={20}/><div><span className="sd-kicker">CERTIFICATION / 2026</span><h3>Introduction to Model Context Protocol</h3><p>Anthropic Education · Skilljar</p></div></div>
+    </section>
+    <section className="sd-section" id="research">
+      <Label number="05" title="Research" note="FROM IDEAS TO EVIDENCE"/>
+      <Reveal>
+        <article className="sd-research">
+          <div><span className="sd-kicker"><BookOpen size={18}/> IJRTI · PUBLISHED AT AGE 18</span><h3>{paper.title}</h3><p>{paper.date} · DOI: {paper.doi}</p><div className="sd-actions"><a href={paper.pdf} className="sd-btn">Read publication <ArrowUpRight size={16}/></a><a href={paper.url} className="sd-btn sd-secondary">DOI</a></div></div>
+          <img src="/images/achievement/ijrti-paper-2026-cover.webp" alt="Cover of the research publication" loading="lazy" width="600" height="450"/>
+        </article>
+      </Reveal>
+    </section>
+    <section className="sd-section sd-about-closing">
+      <Reveal className="sd-about-close-panel">
+        <div><span className="sd-kicker">THE NEXT CHAPTER</span><h2>Let's build<br/><em>something useful.</em></h2><p>Open to interesting projects, research and meaningful collaborations.</p></div>
+        <div className="sd-actions"><Link to="/contact" className="sd-btn">Get in touch <ArrowUpRight size={17}/></Link><Link to="/projects" className="sd-btn sd-secondary">Explore work <ArrowUpRight size={17}/></Link></div>
+      </Reveal>
+    </section>
+  </main>;
+}
 
 export default About;
