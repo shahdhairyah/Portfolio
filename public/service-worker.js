@@ -1,4 +1,4 @@
-const CACHE_VERSION = "v8";
+const CACHE_VERSION = "v9";
 const CACHE_NAME = `shahdhairyah-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = ["/", "/index.html", "/logo.svg", "/logo.png", "/manifest.json"];

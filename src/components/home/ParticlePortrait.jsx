@@ -4,24 +4,29 @@ import * as THREE from "three";
 export function ParticlePortrait() {
   const host = useRef(null);
   const [ready, setReady] = useState(false);
+  const [showParticles, setShowParticles] = useState(true);
   useEffect(() => {
     const el = host.current;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!el || media.matches) return;
+    if (!el || media.matches || !showParticles) { setReady(false); return; }
     let disposed = false, frame = 0, visible = true, renderer, geometry, material, scene, camera, observer, resize, points;
+    let restart = null;
+    setReady(false);
     const mouse = new THREE.Vector2(10,10);
     const image = new Image();
     function cleanup() {
       cancelAnimationFrame(frame); observer?.disconnect(); resize?.disconnect();
       geometry?.dispose(); material?.dispose();
       renderer?.dispose(); renderer?.domElement.remove();
+      if(restart) document.removeEventListener("visibilitychange",restart);
+      el.removeEventListener("pointermove",move); el.removeEventListener("pointerleave",leave);
     }
     const move = e => { const r=el.getBoundingClientRect(); mouse.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2); };
     const leave = () => mouse.set(10,10);
     image.onload = () => {
       if(disposed) return;
       try {
-        const w=240, h=Math.round(w*image.height/image.width);
+        const w=window.innerWidth<700?240:300, h=Math.round(w*image.height/image.width);
         const canvas=document.createElement("canvas"); canvas.width=w;canvas.height=h;
         const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(image,0,0,w,h);
         const pixels=ctx.getImageData(0,0,w,h).data, pos=[], colors=[], sizes=[];
@@ -30,7 +35,7 @@ export function ParticlePortrait() {
           const i=(y*w+x)*4; if(pixels[i+3]<80)continue;
           const l=(pixels[i]*.2126+pixels[i+1]*.7152+pixels[i+2]*.0722)/255;
           pos.push((x/w-.5)*2,(.5-y/h)*2*h/w,0);
-          colors.push(.12+l*.73,.35+l*.65,.36+l*.58);sizes.push(.7+l*1.8);
+          colors.push(.16+l*.75,.40+l*.58,.42+l*.54);sizes.push(.65+l*1.5);
         }
         renderer=new THREE.WebGLRenderer({alpha:true,antialias:false});
         renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
@@ -44,20 +49,37 @@ export function ParticlePortrait() {
           vertexShader:"attribute vec3 aColor; attribute float aSize; varying vec3 vColor; uniform float uTime; uniform vec2 uMouse; uniform float uDpr; void main(){vec3 p=position; float intro=1.0-smoothstep(0.0,1.8,uTime); p.xy+=vec2(sin(p.y*31.0),cos(p.x*23.0))*intro*.24; vec4 q=projectionMatrix*modelViewMatrix*vec4(p,1.0); vec2 d=q.xy-uMouse; q.xy+=normalize(d+vec2(.0001))*max(0.0,.19-length(d))*.24; gl_Position=q; gl_PointSize=aSize*uDpr; vColor=aColor;}",
           fragmentShader:"varying vec3 vColor; void main(){float d=length(gl_PointCoord-.5); gl_FragColor=vec4(vColor,1.0-smoothstep(.28,.5,d));}"});
         points=new THREE.Points(geometry,material);scene.add(points);
-        const fit=()=>{const width=el.clientWidth,height=el.clientHeight;if(!width||!height)return;const a=width/height, scale=Math.max(h/w,1/a)*1.04;camera.left=-scale*a;camera.right=scale*a;camera.top=scale;camera.bottom=-scale;camera.updateProjectionMatrix();renderer.setSize(width,height,false);};
+        const fit=()=>{const width=el.clientWidth,height=el.clientHeight;if(!width||!height)return;const a=width/height, scale=Math.max(h/w,1/a);camera.left=-scale*a;camera.right=scale*a;camera.top=scale;camera.bottom=-scale;camera.updateProjectionMatrix();renderer.setSize(width,height,false);};
         resize=new ResizeObserver(fit);resize.observe(el);fit();
         const start=performance.now();
         const tick=()=>{if(disposed||!visible||document.hidden)return;material.uniforms.uTime.value=(performance.now()-start)/1000;renderer.render(scene,camera);frame=requestAnimationFrame(tick);};
-        const restart=()=>{cancelAnimationFrame(frame);if(visible&&!document.hidden)tick();};
+        restart=()=>{cancelAnimationFrame(frame);if(visible&&!document.hidden)tick();};
         observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;restart();});observer.observe(el);
         document.addEventListener("visibilitychange",restart);
         el.addEventListener("pointermove",move);el.addEventListener("pointerleave",leave);
         renderer.render(scene,camera);setReady(true);tick();
-        el._portraitRestart=restart;
+
       } catch {cleanup();setReady(false);}
     };
     image.src="/passport.webp";
-    return ()=>{disposed=true;image.onload=null;cleanup();el.removeEventListener("pointermove",move);el.removeEventListener("pointerleave",leave);if(el._portraitRestart)document.removeEventListener("visibilitychange",el._portraitRestart);delete el._portraitRestart;};
-  },[]);
-  return <div className="sd-portrait"><img className={ready?"sd-photo sd-photo-dim":"sd-photo"} src="/passport.webp" alt="Shah Dhairya" width="380" height="475" fetchPriority="high"/><div className="sd-particles" ref={host} aria-hidden="true"/><span className="sd-portrait-tag">SD / DIGITAL ARCHITECT</span></div>;
+    return ()=>{disposed=true;image.onload=null;cleanup();};
+  },[showParticles]);
+  return (
+    <div className="sd-portrait sd-signature-portrait">
+      <img className={ready&&showParticles?"sd-photo sd-photo-dim":"sd-photo"} src="/passport.webp" alt="Shah Dhairya" width="380" height="475" fetchPriority="high" />
+      <div className="sd-particles" ref={host} aria-hidden="true"/>
+      <div className="sd-signature-overlay" aria-hidden="true">
+        <span className="sd-signature-orbit"/><span className="sd-signature-corner sd-signature-corner-a"/><span className="sd-signature-corner sd-signature-corner-b"/>
+      </div>
+      <div className="sd-signature-mode">
+        <span><i/> PORTRAIT / 01</span>
+        <button type="button" className="sd-signature-switch" aria-pressed={showParticles} onClick={()=>setShowParticles(v=>!v)} aria-label={showParticles?"Switch to original portrait":"Switch to particle portrait"}>{showParticles?"Original":"Particles"}</button>
+      </div>
+      <div className="sd-signature-id">
+        <span className="sd-signature-monogram" aria-hidden="true">SD<span>.</span></span>
+        <div className="sd-signature-wordmark"><span>SHAH DHAIRYA</span><strong>Digital Architect</strong></div>
+        <span className="sd-signature-index" aria-hidden="true">26<br/>✳</span>
+      </div>
+    </div>
+  );
 }

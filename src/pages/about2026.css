@@ -1,74 +1,23 @@
-/* About uses the same color, typography and component tokens as the home page. */
-.sd-about-page .sd-section{padding-block:clamp(36px,5vw,70px)}
-.sd-about-page .sd-section h2{font-size:clamp(2.4rem,5.8vw,5.1rem);margin:24px 0}
-.sd-about-hero{max-width:1440px;margin:auto;padding:120px clamp(20px,5vw,72px) 24px;position:relative;isolation:isolate;background:radial-gradient(ellipse at 78% 40%,#17444a44,transparent 62%);overflow:hidden}
-.sd-about-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--sd-line)}
-.sd-about-back{display:inline-flex;align-items:center;gap:8px;color:var(--sd-muted);font:11px "JetBrains Mono",monospace;letter-spacing:.1em}
-.sd-about-back:hover{color:var(--sd-accent)}
-.sd-about-watermark{position:absolute;top:20%;left:50%;transform:translateX(-50%);font:800 clamp(7rem,25vw,26rem)/.9 Syne,Inter,sans-serif;letter-spacing:-.1em;color:transparent;-webkit-text-stroke:1px var(--sd-line);opacity:.45;white-space:nowrap;z-index:-1;pointer-events:none}
-.sd-about-hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:clamp(30px,6vw,95px);align-items:center;padding:clamp(38px,6vw,85px) 0}
-.sd-about-page .sd-about-intro h1{font-size:clamp(3.3rem,7.5vw,8rem);line-height:.88;margin:18px 0;letter-spacing:-.07em}
-.sd-about-page .sd-about-script{font:italic 400 clamp(1.5rem,3vw,2.5rem)/1.2 Georgia,serif;color:var(--sd-accent);margin:20px 0 9px}
-.sd-about-summary{max-width:550px;font-size:clamp(1rem,1.6vw,1.2rem)}
-.sd-about-social{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px}
-.sd-about-social a{display:flex;align-items:center;gap:6px;color:var(--sd-muted);font-size:13px}
-.sd-about-social a:hover{color:var(--sd-accent)}
-.sd-about-photo-col{min-width:0}
-.sd-about-photo-frame{margin:0 auto;max-width:350px;border:1px solid var(--sd-line);padding:8px;background:var(--sd-panel);border-radius:46% 46% 18px 18px;overflow:hidden;box-shadow:0 20px 70px #0002}
-.sd-about-photo-frame img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border-radius:46% 46% 12px 12px}
-.sd-about-photo-frame figcaption{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:13px 7px 7px;color:var(--sd-muted);font:10px "JetBrains Mono",monospace}
-.sd-about-photo-frame figcaption span:last-child{display:flex;gap:5px;align-items:center}
-.sd-about-metrics{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--sd-line);padding:20px 0}
-.sd-about-metrics>div{display:grid;gap:8px;padding:8px 20px;border-left:1px solid var(--sd-line)}
-.sd-about-metrics>div:first-child{border-left:0;padding-left:0}
-.sd-about-metrics strong{font:800 clamp(2.2rem,4.5vw,4.1rem)/1 Syne,Inter,sans-serif;color:var(--sd-accent);letter-spacing:-.06em}
-.sd-about-metrics span{font-size:12px;color:var(--sd-muted)}
-.sd-about-copy p{margin:0 0 14px;font-size:clamp(.98rem,1.55vw,1.13rem)}
-.sd-about-facts{align-self:start}
-.sd-about-education,.sd-about-principles{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.sd-about-principles{grid-template-columns:repeat(3,minmax(0,1fr))}
-.sd-about-card{background:var(--sd-panel);border:1px solid var(--sd-line);border-radius:20px;padding:clamp(18px,3vw,32px);height:100%;transition:transform .2s,border-color .2s}
-.sd-about-card:hover{border-color:var(--sd-accent);transform:translateY(-3px)}
-.sd-about-edu{display:flex;gap:16px;align-items:flex-start}
-.sd-about-icon{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:12px;color:var(--sd-accent);border:1px solid var(--sd-line);background:var(--sd-bg)}
-.sd-about-page .sd-about-card h3,.sd-about-page .sd-about-event h3,.sd-about-page .sd-about-cert h3{font-size:clamp(1.15rem,2vw,1.65rem);line-height:1.15;letter-spacing:-.035em;margin:12px 0 7px}
-.sd-about-card p,.sd-about-event p,.sd-about-cert p{margin:4px 0;font-size:14px}
-.sd-about-status{display:inline-block;padding:5px 10px;border:1px solid var(--sd-line);border-radius:99px;color:var(--sd-accent);font-size:11px;margin-top:12px}
-.sd-about-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.sd-about-process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;border-top:1px solid var(--sd-line);padding-top:20px}
-.sd-about-process>div{padding:8px 22px;border-left:1px solid var(--sd-line)}
-.sd-about-process>div:first-child{border-left:0;padding-left:0}
-.sd-about-page .sd-about-process h3{font-size:clamp(1.6rem,3.5vw,3.2rem);margin:11px 0}
-.sd-about-process h3 span{color:var(--sd-accent)}
-.sd-about-process p{font-size:13px;margin:0}
-.sd-about-journey{list-style:none;margin:0;padding:0}
-.sd-about-journey li{border-bottom:1px solid var(--sd-line)}
-.sd-about-journey-row{display:grid;grid-template-columns:minmax(125px,.3fr) minmax(0,1fr);gap:18px;padding:20px 0}
-.sd-about-year{color:var(--sd-accent);font:600 13px/1.4 "JetBrains Mono",monospace;position:relative;padding:5px 18px 0 0}
-.sd-about-event{border-left:1px solid var(--sd-line);padding-left:24px;position:relative}
-.sd-about-event:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--sd-accent);top:6px;left:-5px}
-.sd-about-page .sd-about-event h3{margin-top:6px}
-.sd-about-cert{display:flex;gap:15px;align-items:flex-start;border:1px solid var(--sd-line);border-radius:15px;padding:18px;margin-top:20px;background:var(--sd-panel)}
-.sd-about-cert>svg{color:var(--sd-accent);flex:none;margin-top:3px}
-.sd-about-page .sd-about-cert h3{margin:7px 0 3px}
-.sd-about-close-panel{border:1px solid var(--sd-line);border-radius:24px;background:var(--sd-panel);padding:clamp(22px,4vw,45px);display:flex;justify-content:space-between;align-items:center;gap:25px}
-.sd-about-page .sd-about-close-panel h2{margin:15px 0;font-size:clamp(2rem,4.3vw,4.1rem)}
-.sd-about-close-panel .sd-actions{flex-shrink:0}
-@media(max-width:900px){.sd-about-hero-grid{gap:25px}.sd-about-close-panel{flex-wrap:wrap}.sd-about-page .sd-about-intro h1{font-size:clamp(3rem,8.2vw,6.5rem)}}
-@media(max-width:620px){
-  .sd-about-hero{padding-top:100px}
-  .sd-about-hero-grid{grid-template-columns:1fr;gap:25px;padding:30px 0}
-  .sd-about-photo-col{grid-row:1}
-  .sd-about-photo-frame{max-width:210px}
-  .sd-about-photo-frame figcaption{font-size:8px}
-  .sd-about-page .sd-about-intro h1{font-size:clamp(3rem,13vw,4.8rem)}
-  .sd-about-metrics{grid-template-columns:repeat(2,1fr);gap:14px}
-  .sd-about-metrics>div:nth-child(3){border-left:0;padding-left:0}
-  .sd-about-metrics>div{padding:6px 12px}
-  .sd-about-education,.sd-about-principles,.sd-about-process{grid-template-columns:1fr}
-  .sd-about-process>div{border-left:0;border-bottom:1px solid var(--sd-line);padding:16px 0}
-  .sd-about-journey-row{grid-template-columns:1fr;gap:6px;padding:17px 0}
-  .sd-about-event{padding-left:15px;margin-left:4px}
-  .sd-about-year{font-size:12px}
-  .sd-about-close-panel .sd-actions{flex-shrink:1;margin-top:0}
-}
+/* Restored About structure, with restrained editorial styling. Scoped to About. */
+.sd-about-original{--ab-mint:#8cebd8;--ab-ink:#080e15;--ab-panel:#101c24;--ab-line:#25404a}
+.sd-about-original .sd-about-original-profile,.sd-about-original .sd-about-original-principles{background-color:var(--ab-ink)}
+.sd-about-original-profile{background-image:radial-gradient(ellipse at 20% 30%,#17444a38,transparent 58%)}
+.sd-about-editorial-portrait{isolation:isolate}
+.sd-about-original-photo{position:relative;background:#101c24;border-color:#8cebd84a;box-shadow:0 30px 75px #0005;border-radius:24px}
+.sd-about-original-photo img{border-radius:17px;display:block}
+.sd-about-original-id{position:absolute;bottom:11px;left:11px;right:11px;display:flex;gap:12px;align-items:center;background:#091820eb;border:1px solid #8cebd84d;backdrop-filter:blur(10px);border-radius:13px;padding:14px 12px;color:#eff8f5}
+.sd-about-original-mark{width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid #8cebd850;border-radius:10px;background:#17312f;font:800 20px/1 Syne,Inter,sans-serif;letter-spacing:-.09em}
+.sd-about-original-mark span{color:var(--ab-mint)}
+.sd-about-original-id>div{display:grid;gap:4px}
+.sd-about-original-id small{font:500 9px/1.2 "JetBrains Mono",monospace;letter-spacing:.11em;color:#a1c1bd}
+.sd-about-original-id strong{font:700 20px/1.05 Syne,Inter,sans-serif;letter-spacing:-.035em}
+.sd-about-original-id>div>span{font-size:11px;color:#b1c7c4}
+.sd-about-original .sd-about-original-profile li>span:first-child{border-color:#8cebd83b;color:var(--ab-mint);background:#101c24}
+.sd-about-original .sd-about-original-profile dl{border-color:var(--ab-line)}
+.sd-about-original .sd-about-original-profile dl dt{background-image:linear-gradient(140deg,#eff8f5,var(--ab-mint))}
+.sd-about-original .sd-about-original-card{background:linear-gradient(145deg,#14232b,#0c161d);border-color:var(--ab-line);border-radius:20px}
+.sd-about-original .sd-about-original-card:hover{border-color:#8cebd880}
+.sd-about-original .sd-about-original-card>span:first-child{opacity:.5}
+.sd-about-original :focus-visible{outline:2px solid var(--ab-mint);outline-offset:4px}
+@media(max-width:620px){.sd-about-original-photo{border-radius:20px}.sd-about-original-id strong{font-size:17px}.sd-about-original-id{padding:10px;gap:9px}}
+@media(prefers-reduced-motion:reduce){.sd-about-original *{transition-duration:0s!important}}
