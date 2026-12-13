@@ -249,50 +249,70 @@ export const newProjects = [
   {
     "year": "2026",
     "featured": false,
-    "image": "/images/projects/concept-cover.svg",
+    "image": "/images/projects/iti-skilltrack-cover.svg",
     "githubUrl": "",
     "demoUrl": "",
     "stats": [
       {
-        "value": "Prototype",
-        "label": "Development status"
+        "value": "State finalist",
+        "label": "SFIC 26"
       },
       {
-        "value": "2026",
-        "label": "Year"
+        "value": "3",
+        "label": "User roles"
+      },
+      {
+        "value": "Edutech",
+        "label": "Category"
+      },
+      {
+        "value": "Prototype",
+        "label": "Development status"
       }
     ],
-    "problemTitle": "The challenge",
-    "solutionTitle": "The approach",
+    "problemTitle": "Fragmented ITI skill management",
+    "solutionTitle": "One platform, three role-based experiences",
     "challenges": [
       {
-        "title": "Development scope",
-        "detail": "Features described here reflect the project scope; production readiness is not asserted."
+        "title": "Role separation",
+        "detail": "Design appropriate access boundaries between students, instructors and state administrators."
+      },
+      {
+        "title": "Centralized data",
+        "detail": "Structure student and institutional records to support consistent progress visibility."
+      },
+      {
+        "title": "SFIC 26 milestone",
+        "detail": "Selected for the state-level grand finale on 2 December 2026 in the Edutech category; the entry describes the prototype scope, not a production deployment."
       }
     ],
     "id": 11,
     "slug": "iti-skilltrack",
-    "title": "ITI SkillTrack",
+    "title": "ITI SkillTrack (SFIC 26)",
     "category": "EdTech",
     "status": "Prototype",
     "role": "Developer",
-    "tagline": "Centralized ITI skill management platform, selected for the SFIC 2026 state-level grand finale.",
+    "tagline": "A centralized Industrial Training Institute (ITI) skill management platform selected for the SFIC 2026 state-level grand finale in the Edutech category.",
     "stack": [
       "Web development",
       "Role-based access",
       "Database"
     ],
-    "problem": "Student, instructor and state-level ITI workflows need a unified view.",
-    "solutionIntro": "A centralized system concept for students, instructors and state administrators.",
+    "problem": "Student skill records, instructor workflows and state-level oversight need a unified system to reduce fragmented information and improve visibility.",
+    "solutionIntro": "ITI SkillTrack is a centralized EdTech prototype for students, instructors at ITI level and administrators at state level, designed to support skill progress management and institutional oversight.",
     "solutionPoints": [
-      "Student and instructor portals",
-      "State-level administrative oversight",
-      "Skill progress tracking concept"
+      "Student portal for skill and training progress",
+      "Instructor portal for ITI-level student management and progress review",
+      "State administrator portal for centralized institutional oversight",
+      "Role-based access to separate student, instructor and state-level workflows"
     ],
     "capabilities": [
-      "Student management",
-      "Instructor workflows",
-      "State administration"
+      "Student portal",
+      "Instructor portal",
+      "State admin portal",
+      "Skill progress tracking",
+      "Centralized records",
+      "Role-based access"
     ]
   },
   {

@@ -302,7 +302,10 @@ export const projects = [
   },
 ];
 
-projects.push(...newProjects);
+// Showcase the SFIC finalist immediately after the existing featured project.
+const skillTrack = newProjects.find(project => project.slug === "iti-skilltrack");
+if (skillTrack) projects.splice(1, 0, skillTrack);
+projects.push(...newProjects.filter(project => project.slug !== "iti-skilltrack"));
 
 export const projectCategories = ["All", ...new Set(projects.map((p) => p.category))];
 
