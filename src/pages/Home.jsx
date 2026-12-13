@@ -1,24 +1,154 @@
-import {useEffect,useRef,useState,lazy,Suspense} from "react";
-import {Link,useLocation} from "react-router-dom";
-import {motion,useReducedMotion,useInView} from "framer-motion";
-import {ArrowUpRight,ArrowDown,ArrowLeft,ArrowRight,Copy,Check,X,Code2,Globe,BookOpen} from "lucide-react";
-import {SEO} from "@/components/SEO";
-import {identity,socials} from "@/data/profile";
-import {projects} from "@/data/projects";
-import {hackathons} from "@/data/achievements";
-import {selectedSlugs,process,toolkit,milestones,paper,venture} from "@/data/portfolio2026";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { useTheme } from "next-themes";
+import { ArrowUpRight, ArrowRight, Github, Linkedin, Mail, Moon, Sun, MapPin, BookOpen, Trophy, Menu, X } from "lucide-react";
+import { SEO } from "@/components/SEO";
+import { identity, socials } from "@/data/profile";
+import { projects } from "@/data/projects";
+import { paper } from "@/data/portfolio2026";
 import "./home2026.css";
-const Portrait=lazy(()=>import("@/components/home/ParticlePortrait").then(m=>({default:m.ParticlePortrait})));
-const work=selectedSlugs.map(slug=>projects.find(p=>p.slug===slug)).filter(Boolean);
-const honors=[...hackathons].sort((a,b)=>Number(b.year)-Number(a.year));
-const description="Shah Dhairya is a computer engineering student, full-stack developer and student researcher from Anand, Gujarat. Explore projects, publications and innovation milestones.";
-function Label({number,title,note}){return <div className="sd-label"><span><i/> {number} / {title}</span><span>{note}</span></div>;}
-function Reveal({children,className=""}){const reduced=useReducedMotion();return <motion.div className={className} initial={reduced?false:{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:reduced?0:.55}}>{children}</motion.div>;}
-function Clock(){const format=()=>new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date());const [time,setTime]=useState(format);useEffect(()=>{const id=setInterval(()=>setTime(format()),15000);return ()=>clearInterval(id);},[]);return <span>ANAND, IN · {time} IST</span>;}
-function Count({value}){const ref=useRef(null),active=useInView(ref,{once:true}),reduced=useReducedMotion();const [n,setN]=useState(0);useEffect(()=>{if(!active||reduced||typeof value!=="number")return;let frame;const start=performance.now();const step=now=>{const t=Math.min((now-start)/850,1);setN(Math.round(value*(1-(1-t)**3)));if(t<1)frame=requestAnimationFrame(step);};frame=requestAnimationFrame(step);return()=>cancelAnimationFrame(frame);},[active,reduced,value]);return <strong ref={ref}>{typeof value==="number"&&!reduced?n:value}</strong>;}
-function Ribbon({items,reverse=false}){return <div className={"sd-ribbon "+(reverse?"sd-reverse":"")}><div className="sd-ribbon-track">{[0,1].map(i=><div key={i} aria-hidden={i===1}>{items.map(t=><span key={t}>{t}<b>✳</b></span>)}</div>)}</div></div>;}
-function ProjectArt({p}){return <div className="sd-art"><div className="sd-art-bar"><i/><i/><i/><span>{p.slug}</span></div><img src={p.image||"/images/projects/concept-cover.svg"} alt={p.image?.includes("concept-cover")?"Abstract project illustration":p.title+" project preview"} loading="lazy" width="960" height="600" onError={e=>{if(!e.currentTarget.src.endsWith("/concept-cover.svg"))e.currentTarget.src="/images/projects/concept-cover.svg";}}/>{p.image?.includes("concept-cover")&&<span className="sd-art-label">CONCEPT VISUAL · {p.title}</span>}</div>;}
-function Modal({item,onClose,onNext}){const ref=useRef(null),[index,setIndex]=useState(0);const gallery=item?.kind==="achievement"?(item.data.gallery||[]):[];useEffect(()=>setIndex(0),[item]);useEffect(()=>{const dialog=ref.current;if(!item||!dialog)return;const prev=document.activeElement,overflow=document.body.style.overflow;dialog.showModal();document.body.style.overflow="hidden";return()=>{dialog.close();document.body.style.overflow=overflow;prev?.focus?.();};},[Boolean(item)]);if(!item)return null;const p=item.data;const shift=delta=>setIndex(i=>(i+delta+gallery.length)%gallery.length);return <dialog ref={ref} className="sd-dialog" aria-labelledby="sd-dialog-title" onCancel={e=>{e.preventDefault();onClose();}} onClick={e=>{if(e.target===ref.current)onClose();}} onKeyDown={e=>{if(gallery.length>1&&e.key==="ArrowLeft")shift(-1);if(gallery.length>1&&e.key==="ArrowRight")shift(1);}}><div className="sd-dialog-body"><button className="sd-close" aria-label="Close dialog" onClick={onClose}><X/></button><span className="sd-kicker">{p.badge||p.status} / {p.year}</span><h2 id="sd-dialog-title">{p.title}</h2>{item.kind==="project"?<><ProjectArt p={p}/><p>{p.tagline}</p><div className="sd-modal-grid"><div><h3>The challenge</h3><p>{p.problem}</p></div><div><h3>The approach</h3><p>{p.solutionIntro}</p></div></div><h3>Scope</h3><ul>{(p.solutionPoints||[]).map(s=><li key={s}>{s}</li>)}</ul><div className="sd-chips">{p.stack.map(s=><span key={s}>{s}</span>)}</div><div className="sd-actions"><Link className="sd-btn" to={"/projects/"+p.slug} onClick={onClose}>Full case study <ArrowUpRight size={17}/></Link>{p.githubUrl&&<a className="sd-btn sd-secondary" href={p.githubUrl}>GitHub</a>}{p.demoUrl&&<a className="sd-btn sd-secondary" href={p.demoUrl}>Website</a>}<button className="sd-btn sd-secondary" onClick={onNext}>Next project <ArrowRight size={17}/></button></div></>:<><p>{p.text}</p>{gallery.length>0&&<><img className="sd-gallery-img" src={gallery[index]} alt={p.captions?.[index]||p.title+" photo "+(index+1)}/><div className="sd-gallery-controls"><button aria-label="Previous photo" onClick={()=>shift(-1)} disabled={gallery.length<2}><ArrowLeft/></button><span>{index+1} / {gallery.length}</span><button aria-label="Next photo" onClick={()=>shift(1)} disabled={gallery.length<2}><ArrowRight/></button></div><p>{p.captions?.[index]}</p></>}<Link className="sd-btn" to={"/achievements/"+p.slug} onClick={onClose}>Details & evidence <ArrowUpRight size={17}/></Link></>}</div></dialog>;}
-function Story(){const [step,setStep]=useState(0);return <div className="sd-story"><div className="sd-story-text"><span className="sd-kicker">{process[step].label}</span><motion.h3 key={step} initial={{opacity:0}} animate={{opacity:1}}>{process[step].word}<em>.</em></motion.h3><p>{process[step].text}</p><div className="sd-story-tabs" aria-label="Development process">{process.map((s,i)=><button key={s.word} aria-pressed={i===step} onClick={()=>setStep(i)}>{String(i+1).padStart(2,"0")} / {s.word}</button>)}</div></div><div className="sd-story-visual"><ProjectArt p={projects.find(p=>p.slug===process[step].project)||work[0]}/></div></div>;}
-function Contact(){const [status,setStatus]=useState("");const copy=async()=>{try{await navigator.clipboard.writeText(identity.email);setStatus("Copied");}catch{setStatus("Copy unavailable — select the email address.");}};return <section id="contact" className="sd-section"><Label number="09" title="Contact" note="START A CONVERSATION"/><div className="sd-contact"><div><h2>LET'S BUILD<br/><em>something.</em></h2><p>Open to meaningful software projects, research, hackathons and collaborations.</p><a className="sd-email" href={"mailto:"+identity.email}>{identity.email}</a><button className="sd-copy" onClick={copy}>{status==="Copied"?<Check size={16}/>:<Copy size={16}/>} Copy email</button><span className="sd-kicker" role="status">{status}</span><div className="sd-actions">{socials.filter(s=>["GitHub","LinkedIn"].includes(s.label)).map(s=><a key={s.label} className="sd-btn sd-secondary" href={s.href}>{s.label} <ArrowUpRight size={16}/></a>)}<Link className="sd-btn sd-secondary" to="/contact">Contact page</Link></div></div><form className="sd-form" onSubmit={e=>{e.preventDefault();const form=new FormData(e.currentTarget);window.location.href="mailto:"+identity.email+"?subject="+encodeURIComponent("Portfolio enquiry from "+form.get("name"))+"&body="+encodeURIComponent(String(form.get("message")));}}><label>Your name<input name="name" required maxLength={100} autoComplete="name"/></label><label>Message<textarea name="message" required rows={5} maxLength={2000}/></label><p>Opens your email application. No message is sent automatically.</p><button className="sd-btn" type="submit">Compose message <ArrowUpRight size={17}/></button></form></div></section>;}
-export function Home(){const [modal,setModal]=useState(null),[category,setCategory]=useState("All"),[openSkill,setOpenSkill]=useState(0);const location=useLocation();useEffect(()=>{const target=location.state?.scrollTo||location.hash.slice(1);if(target){const timer=setTimeout(()=>document.getElementById(target)?.scrollIntoView({behavior:"auto"}),50);return()=>clearTimeout(timer);}},[location]);const cats=["All",...new Set(work.map(p=>p.category))];const metrics=[{value:projects.length,label:"Portfolio projects"},{value:hackathons.length,label:"Documented milestones"},{value:1,label:"Research publication"},{value:"18",label:"Age at first publication"},{value:"8.00",label:"Diploma CGPA"}];return <main className="sd-home" id="top"><SEO title="Shah Dhairya | Developer · Researcher · Builder" description={description} jsonLd={{"@context":"https://schema.org","@type":"Person",name:identity.name,url:identity.website,image:identity.website+"/passport.webp",jobTitle:"Full-Stack Developer",sameAs:socials.filter(s=>["GitHub","LinkedIn"].includes(s.label)).map(s=>s.href)}}/><section className="sd-hero"><div className="sd-hero-meta"><span>INDEPENDENT DEVELOPER / 2026</span><Clock/></div><div className="sd-hero-back" aria-hidden="true">ARCHITECT</div><div className="sd-hero-grid"><Reveal className="sd-intro"><span className="sd-kicker"><i/> COMPUTER ENGINEER IN TRAINING</span><p className="sd-serif">Hello, I'm</p><h1>SHAH<br/>DHAIRYA<span>.</span></h1><p className="sd-role">Developer. Researcher. Builder.</p><p>I turn real-world problems into useful digital products — from full-stack platforms to AI and embedded prototypes.</p><div className="sd-actions"><a href="#projects" className="sd-btn">Explore work <ArrowUpRight size={18}/></a><Link to="/resume" className="sd-btn sd-secondary">View résumé</Link></div></Reveal><Suspense fallback={<div className="sd-portrait"><img className="sd-photo" src="/passport.webp" alt="Shah Dhairya"/></div>}><Portrait/></Suspense><div className="sd-hero-proof"><span className="sd-kicker">BUILDING WITH PURPOSE</span><p>Engineering for people, not just screens.</p>{metrics.slice(0,3).map(m=><div key={m.label}><Count value={m.value}/><span>{m.label}</span></div>)}</div></div><div className="sd-hero-bottom"><a href="#about"><ArrowDown size={16}/> SCROLL TO EXPLORE</a><div>{socials.filter(s=>["GitHub","LinkedIn"].includes(s.label)).map(s=><a key={s.label} href={s.href}>{s.label} <ArrowUpRight size={14}/></a>)}</div></div></section><Ribbon items={["PUBLISHED RESEARCH","SFIC 2026 STATE FINALIST","FULL-STACK DEVELOPMENT","HACKOUT 26","CREATO 2024 INNOVATION"]}/><section id="about" className="sd-section"><Label number="01" title="About" note="THE PERSON BEHIND THE CODE"/><Reveal><h2 className="sd-statement">Curiosity drives me.<br/>Engineering gives it <em>direction.</em></h2><div className="sd-about-grid"><p>I'm Shah Dhairya, a B.Tech Computer Engineering student at ADIT, CVM University. I enjoy building practical applications, working on hackathon prototypes and exploring how software and hardware can solve problems that matter.</p><div className="sd-facts"><div><span>BASED IN</span><b>Anand, Gujarat</b></div><div><span>EDUCATION</span><b>B.Tech · Computer Engineering</b></div><div><span>INTERESTS</span><b>Full-stack · AI · IoT</b></div><div><span>RESEARCH</span><b>IJRTI · October 2026</b></div></div></div><Link className="sd-btn sd-secondary" to="/about">More about me <ArrowUpRight size={16}/></Link></Reveal></section><section className="sd-section"><Label number="02" title="The numbers" note="A SNAPSHOT OF MY WORK"/><div className="sd-metrics">{metrics.map(m=><div key={m.label}><Count value={m.value}/><span>{m.label}</span></div>)}</div></section><section className="sd-section"><Label number="03" title="My process" note="DISCOVER / ENGINEER / DELIVER"/><Story/></section><section id="projects" className="sd-section"><Label number="04" title="Selected work" note="PRODUCTS / PROTOTYPES"/><Reveal><h2>BUILT TO<br/><em>make a difference.</em></h2><p className="sd-lead">A selection of my work across web applications, governance, education, and AI. Development status is shown on every project.</p></Reveal><div className="sd-filters" aria-label="Project categories">{cats.map(c=><button key={c} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div><div className="sd-projects">{work.filter(p=>category==="All"||p.category===category).map((p,i)=><article key={p.slug} className="sd-project" style={{"--offset":(i%4)*12+"px"}}><div><div className="sd-kicker">{String(i+1).padStart(2,"0")} / {p.category} · {p.status}</div><h3>{p.title}</h3><p>{p.tagline}</p><div className="sd-chips">{p.stack.map(s=><span key={s}>{s}</span>)}</div><div className="sd-actions"><button className="sd-btn" onClick={()=>setModal({kind:"project",data:p})}>Case study <ArrowUpRight size={16}/></button>{p.githubUrl&&<a className="sd-btn sd-secondary" href={p.githubUrl}>Code</a>}</div></div><ProjectArt p={p}/></article>)}</div><Link to="/projects" className="sd-btn sd-secondary">All {projects.length} projects <ArrowUpRight size={17}/></Link></section><section id="achievements" className="sd-section"><Label number="05" title="Track record" note="HACKATHONS / RESEARCH / RECOGNITION"/><Reveal><h2>IDEAS INTO<br/><em>impact.</em></h2></Reveal><div className="sd-achievements">{honors.map(h=><button key={h.slug} className="sd-achievement" onClick={()=>setModal({kind:"achievement",data:h})}><img src={h.image||"/images/achievement/milestone-cover.svg"} alt="" loading="lazy" width="960" height="600"/><div><span className="sd-kicker">{h.badge||h.rank} · {h.year}</span><h3>{h.title}</h3><span>{h.org}</span><b>{h.gallery?.length?h.gallery.length+" photos":"Read milestone"} <ArrowUpRight size={16}/></b></div></button>)}</div><Link className="sd-btn sd-secondary" to="/achievements">All achievements <ArrowUpRight size={17}/></Link></section><section id="research" className="sd-section"><Label number="06" title="Research" note="PUBLISHED WORK"/><article className="sd-research"><div><span className="sd-kicker"><BookOpen size={18}/> IJRTI · FIRST PUBLICATION AT 18</span><h3>{paper.title}</h3><p>{paper.date} · DOI: {paper.doi}</p><div className="sd-actions"><a className="sd-btn" href={paper.pdf}>Read paper <ArrowUpRight size={17}/></a><a className="sd-btn sd-secondary" href={paper.url}>DOI</a></div></div><img src="/images/achievement/ijrti-paper-2026-cover.webp" alt="Research publication cover" loading="lazy" width="600" height="450"/></article></section><section id="skills" className="sd-section"><Label number="07" title="Toolkit" note="WHAT I WORK WITH"/><h2>ENGINEERING<br/><em>with intent.</em></h2><div className="sd-accordion">{toolkit.map((g,i)=><div key={g.title}><button aria-expanded={i===openSkill} aria-controls={"sd-skill-"+i} onClick={()=>setOpenSkill(i===openSkill?-1:i)}><span>0{i+1}</span><strong>{g.title}</strong><span>{openSkill===i?"−":"+"}</span></button><div id={"sd-skill-"+i} hidden={openSkill!==i} className="sd-skill-panel"><p>{g.description}</p><div className="sd-chips">{g.tools.map(t=><span key={t}>{t}</span>)}</div></div></div>)}</div><Link to="/skills" className="sd-btn sd-secondary">Explore skills <ArrowUpRight size={16}/></Link></section><Ribbon items={["REACT","PYTHON","SUPABASE","PHP","MYSQL","ARDUINO","GITHUB"]} reverse/><section id="journey" className="sd-section sd-journey"><Label number="08" title="Journey" note="EDUCATION / LEADERSHIP"/><h2>ALWAYS<br/><em>in progress.</em></h2><div className="sd-timeline" tabIndex={0} aria-label="Career timeline, scroll horizontally">{milestones.map((m,i)=><article key={m.title}><span className="sd-kicker">{m.type} / {m.year}</span><h3>{m.title}</h3><p>{m.text}</p><b>0{i+1}</b></article>)}<article><span className="sd-kicker">CERTIFICATION / 2026</span><h3>Introduction to Model Context Protocol</h3><p>Anthropic Education · Skilljar</p></article></div><p className="sd-kicker">SWIPE OR SCROLL TO EXPLORE →</p></section><section className="sd-section"><div className="sd-venture"><div><span className="sd-kicker"><Globe size={16}/> INDEPENDENT DIGITAL STUDIO</span><h2>{venture.name}</h2><p>{venture.text}</p></div><a href={venture.url} className="sd-btn">Explore services <ArrowUpRight size={17}/></a></div></section><Contact/><Modal item={modal} onClose={()=>setModal(null)} onNext={()=>setModal(m=>({kind:"project",data:work[(work.findIndex(p=>p.slug===m.data.slug)+1)%work.length]}))}/></main>;}
+
+const nav = [
+  ["About", "/about"], ["Work", "/projects"], ["Skills", "/skills"],
+  ["Achievements", "/achievements"], ["Contact", "/contact"]
+];
+const picks = [
+  { slug: "entrygo", index: "01", mark: "EG", detail: "QR passes and event check-in.", color: "mint" },
+  { slug: "adit-cms", index: "02", mark: "CMS", detail: "Role-based institutional content management.", color: "blue" },
+  { slug: "bhu-nexa", index: "03", mark: "BN", detail: "Land acquisition and governance prototype.", color: "amber" }
+].map(item => ({ ...item, project: projects.find(p => p.slug === item.slug) })).filter(item => item.project);
+
+function HomeNav() {
+  const [open, setOpen] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
+  useEffect(() => {
+    if (!open) return undefined;
+    const close = e => { if (e.key === "Escape") { setOpen(false); document.getElementById("mini-menu-toggle")?.focus(); } };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
+  return (
+    <header className="mini-header">
+      <Link to="/" className="mini-brand" aria-label="Shah Dhairya home">SD<span>.</span></Link>
+      <nav className={"mini-nav" + (open ? " mini-nav-open" : "")} aria-label="Main navigation" id="mini-navigation">
+        {nav.map(([label, path]) => <Link key={path} to={path} onClick={() => setOpen(false)}>{label}</Link>)}
+      </nav>
+      <div className="mini-header-actions">
+        <button type="button" className="mini-icon" aria-label={resolvedTheme === "dark" ? "Switch to light theme" : "Switch to dark theme"} onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+          {resolvedTheme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+        </button>
+        <button type="button" className="mini-icon mini-menu-toggle" id="mini-menu-toggle" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mini-navigation" onClick={() => setOpen(v => !v)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
+      </div>
+    </header>
+  );
+}
+
+function ProjectCard({ item }) {
+  const p = item.project;
+  return (
+    <Link to={"/projects/" + p.slug} className="mini-project">
+      <div className="mini-project-top">
+        <span className={"mini-project-mark mini-" + item.color} aria-hidden="true">{item.mark}</span>
+        <ArrowUpRight size={18} className="mini-arrow" aria-hidden="true" />
+      </div>
+      <h3>{p.title}</h3>
+      <p>{item.detail}</p>
+      <div className="mini-project-bottom"><span>{p.status}</span><span>{item.index} / 03</span></div>
+    </Link>
+  );
+}
+
+function HomeFooter() {
+  return (
+    <footer className="mini-footer">
+      <span>© {new Date().getFullYear()} {identity.name}</span>
+      <div><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><a href="#top">Back to top ↑</a></div>
+    </footer>
+  );
+}
+
+export function Home() {
+  const location = useLocation();
+  const github = socials.find(s => s.label === "GitHub")?.href;
+  const linkedin = socials.find(s => s.label === "LinkedIn")?.href;
+  useEffect(() => {
+    const target = location.state?.scrollTo || location.hash.slice(1);
+    if (!target) return undefined;
+    const timer = setTimeout(() => {
+      const element = document.getElementById(target);
+      if (element) element.scrollIntoView({ behavior: "auto" });
+    }, 60);
+    return () => clearTimeout(timer);
+  }, [location]);
+  return (
+    <div className="mini-home" id="top">
+      <SEO title="Shah Dhairya | Developer & Researcher" description="Shah Dhairya is a computer engineering student, full-stack developer and student researcher from Anand, Gujarat. Explore selected projects and published research." jsonLd={{"@context":"https://schema.org","@type":"Person",name:identity.name,url:identity.website,image:identity.website+"/passport.webp",jobTitle:"Full-Stack Developer",sameAs:[github,linkedin].filter(Boolean)}} />
+      <a className="mini-skip" href="#main-content">Skip to content</a>
+      <div className="mini-wrap">
+        <HomeNav />
+        <main id="main-content">
+          <section className="mini-hero" id="about" aria-labelledby="mini-title">
+            <div className="mini-intro">
+              <div className="mini-eyebrow"><span className="mini-dot" /> DEVELOPER · RESEARCHER</div>
+              <h1 id="mini-title">Shah Dhairya<span>.</span></h1>
+              <p className="mini-lead">Building useful software for real-world problems.</p>
+              <p className="mini-bio">B.Tech Computer Engineering at ADIT, CVM University. Interested in full-stack development, AI and practical innovation.</p>
+              <div className="mini-location"><MapPin size={14} /> Anand, Gujarat, India</div>
+              <div className="mini-actions">
+                <Link to="/projects" className="mini-btn mini-primary">View my work <ArrowUpRight size={16} /></Link>
+                <Link to="/resume" className="mini-btn mini-outline">Résumé <ArrowUpRight size={15} /></Link>
+              </div>
+              <div className="mini-socials" aria-label="Social links">
+                {github && <a href={github} aria-label="GitHub"><Github size={18} /></a>}
+                {linkedin && <a href={linkedin} aria-label="LinkedIn"><Linkedin size={18} /></a>}
+                <a href={"mailto:" + identity.email} aria-label="Email"><Mail size={18} /></a>
+                <Link to="/about" className="mini-about-link">More about me <ArrowRight size={14} /></Link>
+              </div>
+            </div>
+            <figure className="mini-portrait">
+              <img src="/passport.webp" width="380" height="475" alt="Shah Dhairya" fetchPriority="high" decoding="async" />
+              <figcaption><span>SD / 2026</span><span>ANAND, IN</span></figcaption>
+            </figure>
+          </section>
+
+          <div className="mini-stats" aria-label="Portfolio at a glance">
+            <div><strong>{projects.length}</strong><span>Portfolio projects</span></div>
+            <div><strong>18</strong><span>Age at first publication</span></div>
+            <div><strong>8.00</strong><span>Diploma CGPA</span></div>
+          </div>
+
+          <section className="mini-section" id="projects" aria-labelledby="mini-work">
+            <div className="mini-section-head"><div><span className="mini-overline">01 / PORTFOLIO</span><h2 id="mini-work">Selected work</h2></div><Link to="/projects" className="mini-text-link">All projects <ArrowUpRight size={15} /></Link></div>
+            <div className="mini-project-grid">{picks.map(item => <ProjectCard key={item.slug} item={item} />)}</div>
+          </section>
+
+          <section className="mini-section" id="achievements" aria-labelledby="mini-achievements">
+            <div className="mini-section-head"><div><span className="mini-overline">02 / HIGHLIGHTS</span><h2 id="mini-achievements">Milestones</h2></div><Link to="/achievements" className="mini-text-link">All achievements <ArrowUpRight size={15} /></Link></div>
+            <div className="mini-milestones">
+              <div className="mini-milestone" id="research">
+                <span className="mini-milestone-icon"><BookOpen size={19} /></span>
+                <div><span className="mini-overline">RESEARCH · OCT 2026</span><h3>First research publication at 18</h3><p>Arduino-based waterlogging detection and barrier control · IJRTI</p><a className="mini-inline-link" href={paper.pdf}>Read paper <ArrowUpRight size={13} /></a></div>
+              </div>
+              <Link className="mini-milestone mini-milestone-link" to="/achievements/sfic-2026">
+                <span className="mini-milestone-icon"><Trophy size={19} /></span>
+                <div><span className="mini-overline">INNOVATION · DEC 2026</span><h3>SFIC state-level grand finale</h3><p>ITI SkillTrack · Edutech category</p><span className="mini-inline-link">View milestone <ArrowUpRight size={13} /></span></div>
+              </Link>
+            </div>
+          </section>
+
+          <section className="mini-toolkit" id="skills" aria-labelledby="mini-skills">
+            <h2 id="mini-skills">My toolkit</h2>
+            <div className="mini-tags">{["React", "JavaScript", "PHP", "Python", "MySQL", "Supabase", "Git", "Arduino"].map(skill => <span key={skill}>{skill}</span>)}</div>
+            <Link className="mini-text-link" to="/skills">All skills <ArrowUpRight size={14} /></Link>
+          </section>
+
+          <section className="mini-contact" id="contact">
+            <div><span className="mini-overline">LET'S CONNECT</span><h2>Have something in mind?</h2><p>Open to projects, research and collaborations.</p></div>
+            <Link to="/contact" className="mini-btn mini-primary">Get in touch <ArrowUpRight size={16} /></Link>
+          </section>
+        </main>
+        <HomeFooter />
+      </div>
+    </div>
+  );
+}
