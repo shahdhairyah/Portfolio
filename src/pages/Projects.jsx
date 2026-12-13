@@ -6,7 +6,7 @@ import {projects,projectCategories} from "@/data/projects";
 import "./professional.css";
 const priority=["entrygo","iti-skilltrack","bhu-nexa","virasat-atlas","adit-cms","agritech"];
 const sorted=[...priority.map(s=>projects.find(p=>p.slug===s)).filter(Boolean),...projects.filter(p=>!priority.includes(p.slug))];
-const featured=sorted.find(p=>p.slug==="entrygo");
+const featured=projects.find(p=>p.slug==="entrygo");
 export function Projects(){
  const [query,setQuery]=useState(""),[category,setCategory]=useState("All"),[status,setStatus]=useState("All");
  const filtered=sorted.filter(p=>(category==="All"||p.category===category)&&(status==="All"||p.status===status)&&[p.title,p.tagline,p.category,...p.stack].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
