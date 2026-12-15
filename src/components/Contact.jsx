@@ -33,7 +33,7 @@ const emptyForm = {
 const LIMITS = { name: 80, email: 120, subject: 140, message: 2000 };
 
 /* Set VITE_WEB3FORMS_KEY in .env to deliver submissions straight to
-   sdhairyah@gmail.com. Without it the form falls back to opening the
+   admin@shahdhairyah.in. Without it the form falls back to opening the
    visitor's mail client with the message pre-filled. */
 const FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;

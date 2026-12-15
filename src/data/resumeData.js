@@ -1,7 +1,7 @@
 export const resumeData = {
   "name": "Shah Dhairya",
   "subtitle": "Computer Engineering Student | Full-Stack Developer | Researcher",
-  "contact": "Anand, Gujarat, India | sdhairyah@gmail.com | shahdhairyah.in",
+  "contact": "Anand, Gujarat, India | admin@shahdhairyah.in | shahdhairyah.in",
   "links": "github.com/shahdhairyah | linkedin.com/in/shahdhairyah",
   "sections": [
     {

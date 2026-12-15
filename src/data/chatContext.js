@@ -5,7 +5,7 @@ export const OWNER = {
   aka: "Dhairya Shah",
   title: "Full-Stack Developer & Digital Architect",
   role: "Digital Architect",
-  email: "sdhairyah@gmail.com",
+  email: "admin@shahdhairyah.in",
   phone: "+91 70692 76736",
   location: "Gujarat, India · Anand",
   website: "https://shahdhairyah.in",

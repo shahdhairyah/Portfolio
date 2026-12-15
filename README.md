@@ -28,8 +28,8 @@
   <a href="https://shahdhairyah.in/Dhairya-Shah-Resume.pdf" target="_blank">
     <img src="https://img.shields.io/badge/📄_PDF_RESUME-Download-991b1b?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Resume" />
   </a>
-  <a href="mailto:sdhairyah@gmail.com">
-    <img src="https://img.shields.io/badge/✉️_EMAIL-sdhairyah@gmail.com-d9381e?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  <a href="mailto:admin@shahdhairyah.in">
+    <img src="https://img.shields.io/badge/✉️_EMAIL-admin@shahdhairyah.in-d9381e?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
 </p>
 
@@ -748,7 +748,7 @@ Stores identity attributes:
 - `title`: `"Full-Stack Developer & Digital Architect"`
 - `location`: `"Gujarat, India · Anand"`
 - `education`: `"Computer Engineering, ADIT (CVM University), Anand"`
-- `email`: `"sdhairyah@gmail.com"`
+- `email`: `"admin@shahdhairyah.in"`
 - `phone`: `"+91 70692 76736"`
 - `website`: `"https://shahdhairyah.in"`
 - `socials`: Array of links for GitHub, LinkedIn, Instagram, and LeetCode.
@@ -1034,8 +1034,8 @@ Anand, Gujarat, India
   <a href="https://leetcode.com/shahdhairyah" target="_blank">
     <img src="https://img.shields.io/badge/LeetCode-shahdhairyah-FFA116?style=flat-square&logo=leetcode&logoColor=white" alt="LeetCode" />
   </a>
-  <a href="mailto:sdhairyah@gmail.com">
-    <img src="https://img.shields.io/badge/Email-sdhairyah@gmail.com-d9381e?style=flat-square&logo=gmail&logoColor=white" alt="Email" />
+  <a href="mailto:admin@shahdhairyah.in">
+    <img src="https://img.shields.io/badge/Email-admin@shahdhairyah.in-d9381e?style=flat-square&logo=gmail&logoColor=white" alt="Email" />
   </a>
 </p>
 
