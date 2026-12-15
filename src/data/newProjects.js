@@ -7,20 +7,40 @@ export const newProjects = [
     "demoUrl": "https://entrygo.live",
     "stats": [
       {
-        "value": "Project",
-        "label": "Development status"
+        "value": "3",
+        "label": "Core workspaces"
       },
       {
-        "value": "2026",
-        "label": "Year"
+        "value": "6",
+        "label": "Organiser access roles"
+      },
+      {
+        "value": "192-bit",
+        "label": "Random pass tokens"
+      },
+      {
+        "value": "MIT",
+        "label": "Open-source license"
       }
     ],
-    "problemTitle": "The challenge",
-    "solutionTitle": "The approach",
+    "problemTitle": "From fragmented registrations to controlled event admission",
+    "solutionTitle": "One connected platform, from registration to the gate",
     "challenges": [
       {
-        "title": "Development scope",
-        "detail": "Features described here reflect the project scope; production readiness is not asserted."
+        "title": "Preventing repeat admission",
+        "detail": "Use a shared server-side admission helper and atomic insertion guarded by a partial unique index, so simultaneous QR/manual requests cannot both record a first admission while the constraint is intact."
+      },
+      {
+        "title": "Flexible registration and capacity",
+        "detail": "Support spreadsheet import and public form submissions. Approval creates a pass transactionally; database guards enforce capacity when issuing credentials."
+      },
+      {
+        "title": "Coordinating event staff",
+        "detail": "Role-scoped access and invitation workflows separate programme, registration and gate responsibilities. Owner-only operations retain additional restrictions."
+      },
+      {
+        "title": "Keeping the experience practical",
+        "detail": "Static browser interfaces, QR photo decoding, manual lookup, printable credentials and status refresh accommodate different devices and event environments. Network failures do not confirm admission."
       }
     ],
     "id": 6,
@@ -28,24 +48,44 @@ export const newProjects = [
     "title": "EntryGo",
     "category": "Web Application",
     "status": "Project",
-    "role": "Developer",
-    "tagline": "QR-based event entry management, designed to streamline registrations and gate verification.",
+    "role": "Designer & Full-Stack Developer",
+    "tagline": "Great events. Seamless entry. An open-source event operations platform that connects registration, digital QR passes and live gate admission in one workspace.",
     "stack": [
-      "JavaScript",
-      "QR codes",
-      "CSV"
+      "HTML5",
+      "CSS3",
+      "JavaScript (ES Modules)",
+      "Supabase Auth",
+      "PostgreSQL",
+      "Row-Level Security",
+      "Realtime",
+      "PWA",
+      "jsQR"
     ],
-    "problem": "Manual entry lists slow down check-in and make verification difficult.",
-    "solutionIntro": "An event workflow for importing attendee lists, creating QR passes and verifying them at the gate.",
+    "problem": "Spreadsheets, paper lists and manually shared tickets make event check-in slow and difficult to reconcile. Organisers need a reliable way to issue credentials, prevent repeated admissions, coordinate staff and understand attendance without forcing participants to install another app.",
+    "solutionIntro": "EntryGo combines an organiser workspace, an account-free attendee wallet and a gate terminal. Organisers configure events, collect registrations and issue individual credentials; participants present a private QR pass, and staff receive an authoritative server-side admission decision. The platform is designed for hackathons, college festivals, conferences, workshops and community events.",
     "solutionPoints": [
-      "CSV attendee import",
-      "Event registration workflow",
-      "QR pass and gate verification"
+      "Create, publish, duplicate and archive events with editable templates, multi-day scheduling and capacity controls.",
+      "Import CSV/TSV or spreadsheet rows, add individual attendees, or publish configurable registration forms with application review and approval.",
+      "Issue unique QR passes and distribute private links or printable A4 badges; email and WhatsApp sharing open external apps rather than sending automatically.",
+      "Validate QR or ID-checked manual admissions through a shared PostgreSQL transaction and single-entry constraint.",
+      "Coordinate programme schedules, team invitations, scoped access roles and attendance reporting."
     ],
     "capabilities": [
-      "Event management",
-      "QR passes",
-      "Gate verification"
+      "Event command centre",
+      "Public registration & approval",
+      "CSV / TSV roster import",
+      "Digital QR wallet",
+      "Gate Terminal 2.0",
+      "ID-checked manual admission",
+      "Pass directory & exports",
+      "A4 printable credentials",
+      "Multi-day event scheduling",
+      "Programme & session studio",
+      "Capacity enforcement",
+      "Team invitations & RBAC",
+      "Attendance analytics",
+      "Installable PWA",
+      "Google OAuth"
     ],
     "gallery": [
       "https://photos.shahdhairyah.in/photos/p/entrygo/1.png",
@@ -96,7 +136,101 @@ export const newProjects = [
       "EntryGo — Image 21 of 23",
       "EntryGo — Image 22 of 23",
       "EntryGo — Image 23 of 23"
-    ]
+    ],
+    "caseStudy": {
+      "eyebrow": "OPEN-SOURCE PRODUCT · EVENT TECHNOLOGY",
+      "headline": "Great events. Seamless entry.",
+      "overview": "Designed and developed by Shah Dhairya, EntryGo brings the operational journey of an event into a browser-based product. Its defining engineering principle is one pass, one accepted admission — enforced by the database rather than by the appearance of a QR code.",
+      "workspaces": [
+        {
+          "title": "Organiser workspace",
+          "detail": "Plan events, configure forms, approve registrations, issue passes, manage teams and monitor attendance.",
+          "access": "Authenticated organiser"
+        },
+        {
+          "title": "Attendee wallet",
+          "detail": "Open a private pass link, present a digital or printed QR credential and refresh admission status.",
+          "access": "Private pass link · no account required"
+        },
+        {
+          "title": "Gate terminal",
+          "detail": "Scan a QR, decode a photo or find an attendee for ID-checked manual admission; receive the server verdict.",
+          "access": "Event gate credential"
+        }
+      ],
+      "workflow": [
+        {
+          "title": "Configure",
+          "detail": "Create an event, set schedule and capacity, and publish when ready."
+        },
+        {
+          "title": "Register",
+          "detail": "Import a roster or collect and review public applications."
+        },
+        {
+          "title": "Issue",
+          "detail": "Generate individual token-backed passes."
+        },
+        {
+          "title": "Distribute",
+          "detail": "Share private links or print credentials."
+        },
+        {
+          "title": "Verify",
+          "detail": "Scan at the gate or confirm an ID-checked manual entry."
+        },
+        {
+          "title": "Monitor",
+          "detail": "Review attendance counts and admission activity."
+        }
+      ],
+      "modules": [
+        {
+          "title": "Event operations",
+          "detail": "Lifecycle controls, reusable templates, event duplication, session agendas and issued-pass limits."
+        },
+        {
+          "title": "Registration studio",
+          "detail": "Custom fields, required and unique rules, revision-aware applications and transactional approval."
+        },
+        {
+          "title": "Credential management",
+          "detail": "Searchable attendee directory, tier labels, CSV export, digital wallets and four-up A4 print layouts."
+        },
+        {
+          "title": "Admission engine",
+          "detail": "Camera/image decoding, gate-code validation, manual fallback and first-admission locking."
+        },
+        {
+          "title": "Team collaboration",
+          "detail": "Owner, co-organiser, registration manager, programme manager, gate operator and viewer roles."
+        },
+        {
+          "title": "Insights & experience",
+          "detail": "Attendance counts, scan activity, gate and tier breakdowns, responsive UI and installable PWA."
+        }
+      ],
+      "security": [
+        {
+          "title": "Database-enforced admission",
+          "detail": "QR and manual requests share the gp_admit helper. A partial unique index allows at most one first admission per pass."
+        },
+        {
+          "title": "Private credentials",
+          "detail": "Production pass tokens use 24 random bytes. Gate codes are separate credentials; private links and gate codes must not be shared publicly."
+        },
+        {
+          "title": "Access control",
+          "detail": "Supabase Auth, RLS and role-aware RPC checks restrict access independently of the user interface when the matching migrations are applied."
+        },
+        {
+          "title": "Online verification",
+          "detail": "Cached passes and offline demo verdicts are not authoritative admission records. A successful server response is required."
+        }
+      ],
+      "validation": "The repository documents these features in the current source. Production database migrations, authenticated end-to-end verification, physical QR testing, concurrent gate testing and an independent security audit are not confirmed by this portfolio review. Session agendas do not grant separate admission rights, and a pass is single-entry across the event.",
+      "sourceUrl": "https://github.com/shahdhairyah/EntryGo/blob/e8940bae0a37be27858949b25b5accba9f651fb5/README.md"
+    }
   },
   {
     "year": "2026",

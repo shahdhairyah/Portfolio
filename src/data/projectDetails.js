@@ -3,20 +3,25 @@ export const projectDetails = {
     "mark": "EG",
     "color": "#8cebd8",
     "flow": [
-      "Event organizer",
-      "Event & CSV roster",
-      "QR pass generation",
-      "Gate verification"
+      "Organiser SPA / attendee wallet / gate terminal",
+      "Shared JavaScript, CSV and QR modules",
+      "Supabase Auth + PostgREST / RPC",
+      "PostgreSQL constraints, RLS and atomic admission",
+      "Realtime updates and status polling"
     ],
     "db": [
-      "Event → Attendees",
-      "Attendee → QR pass",
-      "Pass → Check-in"
+      "auth.users → gp_events (event ownership)",
+      "gp_events → gp_passes (issued credentials)",
+      "gp_events → gp_scans (admission activity)",
+      "gp_passes → gp_scans (first / repeat records)",
+      "Event sessions, registration applications and team memberships (migration-backed modules)"
     ],
     "roadmap": [
-      "Test duplicate scans and expired passes",
-      "Improve accessibility and check-in reporting",
-      "Validate access controls and data retention"
+      "Validate production migrations and authenticated role-specific flows in a staging database.",
+      "Expand concurrent gate, mobile camera and physical print regression coverage.",
+      "Evaluate per-day or session-specific admission policies.",
+      "Improve rate limiting, audit retention and privacy-minimised RPC responses.",
+      "Extend reporting, calendar and optional wallet integrations."
     ]
   },
   "iti-skilltrack": {

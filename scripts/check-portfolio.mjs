@@ -18,6 +18,11 @@ assert.deepEqual(entrygo.gallery,Array.from({length:23},(_,i)=>"https://photos.s
 assert.equal(entrygo.image,entrygo.gallery[0]);
 assert.equal(entrygo.galleryLabels.length,23);
 assert.equal(entrygo.conceptImage,false);
+assert.equal(entrygo.caseStudy.workspaces.length,3);
+assert.equal(entrygo.caseStudy.workflow.length,6);
+assert.equal(entrygo.caseStudy.modules.length,6);
+assert(entrygo.caseStudy.validation.includes("not confirmed"));
+assert(entrygo.stack.includes("PostgreSQL"));
 const iti=projects.find(p=>p.slug==="iti-skilltrack");
 assert(iti,"Missing ITI SkillTrack project");
 assert.deepEqual(iti.gallery,Array.from({length:5},(_,i)=>"https://photos.shahdhairyah.in/photos/p/SFIC26/"+(i+8)+".jpeg"));

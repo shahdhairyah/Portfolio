@@ -83,6 +83,7 @@ export const ProjectCaseStudy = () => {
         title={`${project.title} – Case Study by Shah Dhairya`}
         description={project.tagline}
         path={`/projects/${project.slug}`}
+        image={project.image}
       />
 
       <div className="relative z-10 w-full max-w-5xl mx-auto">
@@ -175,6 +176,25 @@ export const ProjectCaseStudy = () => {
               ))}
             </div>
 
+            {project.caseStudy && (
+              <section className="mt-10 space-y-5">
+                <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/30">
+                  <img src={project.image} alt={project.title + " product cover"} className="block w-full h-auto object-contain" fetchPriority="high" />
+                  <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-t border-white/10">
+                    <span className="text-xs text-white/60">{project.title} · Product showcase</span>
+                    <a href="#project-gallery" className="text-xs font-semibold text-[#38bdf8] hover:text-white">Explore all {project.gallery.length} images</a>
+                  </div>
+                </div>
+                <div className="rounded-2xl border border-[#06b6d4]/25 bg-[#06b6d4]/[0.04] p-5 sm:p-7">
+                  <p className="font-mono text-[10px] tracking-widest text-[#38bdf8]">{project.caseStudy.eyebrow}</p>
+                  <h2 className="mt-3 font-display text-xl sm:text-3xl text-white">{project.caseStudy.headline}</h2>
+                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-white/65">{project.caseStudy.overview}</p>
+                  <nav aria-label="Case study sections" className="mt-5 flex flex-wrap gap-2">
+                    {[[ "project-workflow", "How it works" ],["project-features","Features"],["project-gallery","Gallery"],["project-architecture","Architecture"],["project-security","Security"]].map(([id,label]) => <a key={id} href={"#"+id} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-white/75 hover:text-[#38bdf8] hover:border-[#06b6d4]/50">{label}</a>)}
+                  </nav>
+                </div>
+              </section>
+            )}
             <div className="mt-14 space-y-14">
               <motion.div {...reveal(0.12)}>
                 <SectionTitle kicker="01">Problem Statement</SectionTitle>
@@ -207,8 +227,21 @@ export const ProjectCaseStudy = () => {
                 </ul>
               </motion.div>
 
-              <motion.div {...reveal(0.2)}>
+              {project.caseStudy && (
+                <section id="project-workflow" className="scroll-mt-28 space-y-6">
+                  <SectionTitle kicker="02A">Product Experience</SectionTitle>
+                  <div className="grid gap-4 sm:grid-cols-3">
+                    {project.caseStudy.workspaces.map(item => <div key={item.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"><span className="font-mono text-[10px] text-[#38bdf8]">{item.access}</span><h3 className="mt-3 font-display text-lg text-white">{item.title}</h3><p className="mt-2 text-sm leading-relaxed text-white/60">{item.detail}</p></div>)}
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-white">From registration to admission</h3>
+                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {project.caseStudy.workflow.map((item,i) => <div key={item.title} className="rounded-xl border border-white/10 bg-black/20 p-4"><span className="text-xs font-mono text-[#38bdf8]">{String(i+1).padStart(2,"0")}</span><h4 className="mt-2 font-semibold text-white">{item.title}</h4><p className="mt-2 text-sm leading-relaxed text-white/60">{item.detail}</p></div>)}
+                  </div>
+                </section>
+              )}
+              <motion.div {...reveal(0.2)} id="project-features" className="scroll-mt-28">
                 <SectionTitle kicker="03">Capabilities</SectionTitle>
+                {project.caseStudy && <div className="mb-8 grid gap-4 sm:grid-cols-2">{project.caseStudy.modules.map(item => <div key={item.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"><h3 className="font-display text-base font-bold text-[#38bdf8]">{item.title}</h3><p className="mt-2 text-sm leading-relaxed text-white/65">{item.detail}</p></div>)}</div>}
                 <h3 className="text-lg md:text-xl font-display font-bold text-white mb-6">
                   System Features &amp; Modules
                 </h3>
@@ -225,7 +258,7 @@ export const ProjectCaseStudy = () => {
                 </div>
               </motion.div>
 
-              <motion.div {...reveal(0.24)}>
+              {!project.caseStudy && <motion.div {...reveal(0.24)}>
                 <SectionTitle kicker="04">Visual Interface</SectionTitle>
                 <h3 className="text-lg md:text-xl font-display font-bold text-white mb-6">
                   Project Visuals &amp; User Flow
@@ -243,10 +276,10 @@ export const ProjectCaseStudy = () => {
                     </span>
                   </div>
                 </div>
-              </motion.div>
+              </motion.div>}
 
-              {project.gallery?.length>0 && <motion.div {...reveal(0.25)}><SectionTitle kicker="04A">{project.slug==="iti-skilltrack" ? "SFIC26 Project Gallery" : "Gallery"}</SectionTitle><EvidenceGallery label={project.title+" photo gallery"} items={project.gallery.map((src,i)=>({src,label:project.galleryLabels?.[i] || project.title+" — project visual"}))}/></motion.div>}
-              <motion.div {...reveal(0.26)}><SectionTitle kicker="04B">System Design</SectionTitle><p className="text-sm text-white/55 mb-4">Conceptual architecture and data relationships, not an audited implementation.</p><div className="grid sm:grid-cols-2 gap-4">{[[ "System flow", project.flow ],["Data relationships",project.db]].map(([label,items])=><div key={label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"><h3 className="font-semibold text-[#38bdf8] mb-3">{label}</h3>{items?.length?items.map((item,i)=><div className="rounded-lg border border-white/10 p-3 mb-2 text-sm text-white/75" key={item}>{i+1}. {item}</div>):<p className="text-sm text-white/55">No persistent database documented.</p>}</div>)}</div>{project.diagrams?.length>0&&<EvidenceGallery items={project.diagrams} label="Repository architecture diagrams"/>}</motion.div>
+              {project.gallery?.length>0 && <motion.div {...reveal(0.25)} id="project-gallery" className="scroll-mt-28"><SectionTitle kicker="04A">{project.slug==="iti-skilltrack" ? "SFIC26 Project Gallery" : project.caseStudy ? "Product Gallery" : "Gallery"}</SectionTitle>{project.caseStudy && <p className="mb-5 text-sm leading-relaxed text-white/60">Explore the {project.gallery.length} supplied product images. Select any image to open the full-screen viewer.</p>}<EvidenceGallery label={project.title+" photo gallery"} items={project.gallery.map((src,i)=>({src,label:project.galleryLabels?.[i] || project.title+" — project visual"}))}/></motion.div>}
+              <motion.div {...reveal(0.26)} id="project-architecture" className="scroll-mt-28"><SectionTitle kicker="04B">System Design</SectionTitle><p className="text-sm text-white/55 mb-4">{project.caseStudy ? "Architecture and principal data relationships documented in the EntryGo repository; not an independent audit." : "Conceptual architecture and data relationships, not an audited implementation."}</p><div className="grid sm:grid-cols-2 gap-4">{[[ "System flow", project.flow ],["Data relationships",project.db]].map(([label,items])=><div key={label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"><h3 className="font-semibold text-[#38bdf8] mb-3">{label}</h3>{items?.length?items.map((item,i)=><div className="rounded-lg border border-white/10 p-3 mb-2 text-sm text-white/75" key={item}>{i+1}. {item}</div>):<p className="text-sm text-white/55">No persistent database documented.</p>}</div>)}</div>{project.diagrams?.length>0&&<EvidenceGallery items={project.diagrams} label="Repository architecture diagrams"/>}</motion.div>
               <motion.div {...reveal(0.28)}>
                 <SectionTitle kicker="05">Implementation Details</SectionTitle>
                 <h3 className="text-lg md:text-xl font-display font-bold text-white mb-6">
@@ -275,6 +308,13 @@ export const ProjectCaseStudy = () => {
                 </div>
               </motion.div>
 
+              {project.caseStudy && (
+                <section id="project-security" className="scroll-mt-28">
+                  <SectionTitle kicker="05A">Security &amp; Validation</SectionTitle>
+                  <div className="grid gap-4 sm:grid-cols-2">{project.caseStudy.security.map(item => <div key={item.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"><h3 className="font-semibold text-[#38bdf8]">{item.title}</h3><p className="mt-2 text-sm leading-relaxed text-white/65">{item.detail}</p></div>)}</div>
+                  <div className="mt-5 rounded-xl border border-white/10 bg-black/20 p-5"><h3 className="font-semibold text-white">Implementation status</h3><p className="mt-2 text-sm leading-relaxed text-white/60">{project.caseStudy.validation}</p><a href={project.caseStudy.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sm text-[#38bdf8] hover:text-white">Read source documentation <ArrowUpRight size={14}/></a></div>
+                </section>
+              )}
               {project.roadmap?.length>0&&<motion.div {...reveal(0.30)}><SectionTitle kicker="06">Proposed Roadmap</SectionTitle><ul className="space-y-3">{project.roadmap.map(item=><li key={item} className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-white/70">{item}</li>)}</ul></motion.div>}
               <motion.div {...reveal(0.32)} className="flex flex-wrap gap-4">
                 <Link
