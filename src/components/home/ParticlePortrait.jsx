@@ -31,7 +31,7 @@ export function ParticlePortrait() {
     image.onload = () => {
       if(disposed) return;
       try {
-        const w=window.innerWidth<700?240:320, h=Math.round(w*image.height/image.width);
+        const w=240, h=Math.round(w*image.height/image.width);
         const canvas=document.createElement("canvas"); canvas.width=w;canvas.height=h;
         const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(image,0,0,w,h);
         const pixels=ctx.getImageData(0,0,w,h).data, pos=[], colors=[], sizes=[];
@@ -40,7 +40,7 @@ export function ParticlePortrait() {
           const i=(y*w+x)*4; if(pixels[i+3]<80)continue;
           const l=(pixels[i]*.2126+pixels[i+1]*.7152+pixels[i+2]*.0722)/255;
           pos.push((x/w-.5)*2,(.5-y/h)*2*h/w,0);
-          colors.push(.16+l*.75,.40+l*.58,.42+l*.54);sizes.push(.55+l*1.35);
+          colors.push(.12+l*.73,.35+l*.65,.36+l*.58);sizes.push(.7+l*1.8);
         }
         renderer=new THREE.WebGLRenderer({alpha:true,antialias:false});
         renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
@@ -71,22 +71,5 @@ export function ParticlePortrait() {
     image.src="/passport.webp";
     return ()=>{disposed=true;image.onload=null;image.onerror=null;cleanup();};
   },[showParticles]);
-  return (
-    <div className="sd-portrait sd-signature-portrait">
-      <img className={ready&&showParticles?"sd-photo sd-photo-dim":"sd-photo"} src="/passport.webp" alt="Shah Dhairya" width="380" height="475" fetchPriority="high" />
-      <div className="sd-particles" ref={host} aria-hidden="true"/>
-      <div className="sd-signature-overlay" aria-hidden="true">
-        <span className="sd-signature-orbit"/><span className="sd-signature-corner sd-signature-corner-a"/><span className="sd-signature-corner sd-signature-corner-b"/>
-      </div>
-      <div className="sd-signature-mode">
-        <span><i/> PORTRAIT / 01</span>
-        <button type="button" className="sd-signature-switch" aria-pressed={showParticles} onClick={()=>setShowParticles(v=>!v)} aria-label={showParticles?"Switch to original portrait":"Switch to particle portrait"}>{showParticles?"Original":"Particles"}</button>
-      </div>
-      <div className="sd-signature-id">
-        <span className="sd-signature-monogram" aria-hidden="true">SD<span>.</span></span>
-        <div className="sd-signature-wordmark"><span>SHAH DHAIRYA</span><strong>Digital Architect</strong></div>
-        <span className="sd-signature-index" aria-hidden="true">26<br/>✳</span>
-      </div>
-    </div>
-  );
+  return <div className="sd-portrait"><img className={ready&&showParticles?"sd-photo sd-photo-dim":"sd-photo"} src="/passport.webp" alt="Shah Dhairya" width="380" height="475" fetchPriority="high"/><div className="sd-particles" ref={host} aria-hidden="true"/><button type="button" className="sd-portrait-tag" onClick={()=>setShowParticles(v=>!v)} aria-pressed={showParticles} aria-label={showParticles?"Show original photograph":"Show particle portrait"} title={showParticles?"Show original photograph":"Show particle portrait"}>SD / DIGITAL ARCHITECT</button></div>;
 }
