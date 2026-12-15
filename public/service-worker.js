@@ -1,4 +1,4 @@
-const CACHE_VERSION="v15";
+const CACHE_VERSION="v16";
 const SHELL="shahdhairyah-shell-"+CACHE_VERSION, ASSETS="shahdhairyah-assets-"+CACHE_VERSION;
 self.addEventListener("install",event=>event.waitUntil(caches.open(SHELL).then(cache=>cache.addAll(["/","/index.html","/logo-192.png","/manifest.json"])).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("shahdhairyah-")&&![SHELL,ASSETS].includes(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

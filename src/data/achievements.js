@@ -316,9 +316,39 @@ hackathons.push(...[
       }
     ],
     "featured": false,
-    "image": "/images/achievement/milestone-cover.svg",
-    "gallery": [],
-    "captions": [],
+    "image": "https://photos.shahdhairyah.in/photos/p/SFIC26/1.jpeg",
+    "gallery": [
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/1.jpeg",
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/2.jpeg",
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/3.jpeg",
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/4.jpeg",
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/5.jpeg",
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/6.jpeg",
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/7.jpeg",
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/8.jpeg",
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/9.jpeg",
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/10.jpeg",
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/11.jpeg",
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/12.jpeg",
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/13.jpeg",
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/14.jpeg"
+    ],
+    "captions": [
+      "Seva First Innovation Challenge 2026 — Photo 1 of 14",
+      "Seva First Innovation Challenge 2026 — Photo 2 of 14",
+      "Seva First Innovation Challenge 2026 — Photo 3 of 14",
+      "Seva First Innovation Challenge 2026 — Photo 4 of 14",
+      "Seva First Innovation Challenge 2026 — Photo 5 of 14",
+      "Seva First Innovation Challenge 2026 — Photo 6 of 14",
+      "Seva First Innovation Challenge 2026 — Photo 7 of 14",
+      "Seva First Innovation Challenge 2026 — Photo 8 of 14",
+      "Seva First Innovation Challenge 2026 — Photo 9 of 14",
+      "Seva First Innovation Challenge 2026 — Photo 10 of 14",
+      "Seva First Innovation Challenge 2026 — Photo 11 of 14",
+      "Seva First Innovation Challenge 2026 — Photo 12 of 14",
+      "Seva First Innovation Challenge 2026 — Photo 13 of 14",
+      "Seva First Innovation Challenge 2026 — Photo 14 of 14"
+    ],
     "story": "ITI SkillTrack selected for the state-level grand finale in the Edutech category."
   }
 ].map(item => ({ ...item, icon: Award })));
@@ -331,7 +361,7 @@ const revisions = {
  "gujarat-gaurav-2026": {category:"Awards",rank:"Nominee",badge:"Award nominee",title:"Gujarat Gaurav Award 2026 — Waterlogging Project",text:"Selected nominee for the Gujarat Gaurav Award 2026 for the waterlogging project.",story:"Nomination for an engineering prototype addressing waterlogging.",stats:[{value:"2026",label:"Year"},{value:"Nominee",label:"Recognition"}],details:["Waterlogging prototype","Award nomination; no winner claim"],verification:"Portfolio photographs; nomination is self-reported."},
  "ijrti-research-paper-2026": {category:"Research",verification:"Publisher PDF, DOI and certificate links provided."},
  "hackout-26": {category:"Hackathons",rank:"Participant",badge:"Offline round selection",title:"HackOut 26 — Hackathon",text:"Selected for offline participation at HackOut 26 with team TechX.",story:"Developed a renewable intelligence prototype with the team.",stats:[{value:"2026",label:"Year"}],details:["Offline participation","Team TechX"],verification:"Certificate link provided; numerical ranking not asserted."},
- "sfic-2026": {category:"Hackathons",verification:"State-level finale selection reported in portfolio; certificate not supplied."}
+ "sfic-2026": {category:"Hackathons",verification:"State-level finale selection reported in portfolio; 14 event photo links supplied."}
 };
 for (const h of hackathons) {
   const r=revisions[h.slug];

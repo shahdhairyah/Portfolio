@@ -12,6 +12,12 @@ assert.equal(projects.filter(p=>p.featured).length,1);assert.equal(projects.find
 assert(!hackathons.some(h=>h.slug.toLowerCase().includes("roadshow")));
 for(const h of hackathons)assert(achievementCategories.includes(h.category),"Unknown achievement category");
 for(const g of skillGroups)for(const slug of g.evidence)assert(projects.some(p=>p.slug===slug),"Unknown project evidence "+slug);
+const sfic=hackathons.find(h=>h.slug==="sfic-2026");
+assert(sfic,"Missing SFIC milestone");
+assert.equal(sfic.gallery.length,14);
+assert.equal(sfic.captions.length,14);
+assert.equal(sfic.image,sfic.gallery[0]);
+assert.deepEqual(sfic.gallery,Array.from({length:14},(_,i)=>"https://photos.shahdhairyah.in/photos/p/SFIC26/"+(i+1)+".jpeg"));
 const home=readFileSync(new URL("../src/pages/Home.jsx",import.meta.url),"utf8");
 for(const section of ["My process","Selected work","INDEPENDENT DIGITAL STUDIO"])assert(!home.includes(section));
 const pdf=readFileSync(new URL("../public/Dhairya-Shah-Resume.pdf",import.meta.url),"utf8");assert(pdf.startsWith("%PDF-"));assert(pdf.includes("/Count 1"));
