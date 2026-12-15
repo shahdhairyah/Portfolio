@@ -99,46 +99,6 @@ export const projectDetails = {
       "Add content review and publishing analytics"
     ]
   },
-  "agritech": {
-    "mark": "AG",
-    "color": "#b8e3a2",
-    "flow": [
-      "Platform users",
-      "React role dashboards",
-      "Supabase API & auth",
-      "PostgreSQL / storage"
-    ],
-    "db": [
-      "Profile → Role",
-      "User → Records",
-      "Record → Attachments"
-    ],
-    "roadmap": [
-      "Validate database policies and image storage",
-      "Complete role workflows",
-      "Test mobile access and operational data"
-    ]
-  },
-  "roadshow": {
-    "mark": "RS",
-    "color": "#f0b3ac",
-    "flow": [
-      "Traffic footage",
-      "YOLOv8 detection",
-      "ByteTrack trajectories",
-      "Risk analysis & reports"
-    ],
-    "db": [
-      "Video → Track",
-      "Track → Risk event",
-      "Event → Evidence"
-    ],
-    "roadmap": [
-      "Measure detection accuracy",
-      "Evaluate near-miss thresholds",
-      "Test privacy-preserving reporting"
-    ]
-  },
   "foodzip": {
     "mark": "FZ",
     "color": "#f3cb96",
@@ -209,25 +169,6 @@ export const projectDetails = {
       "Handle unavailable forecasts",
       "Improve caching",
       "Test responsive states"
-    ]
-  },
-  "techx-renewable": {
-    "mark": "TX",
-    "color": "#dbdf9b",
-    "flow": [
-      "Wind / solar inputs",
-      "Data processing",
-      "AI exploration",
-      "Intelligence dashboard"
-    ],
-    "db": [
-      "Energy source → Observations",
-      "Observation → Analysis"
-    ],
-    "roadmap": [
-      "Validate data quality",
-      "Evaluate model outputs",
-      "Document limitations"
     ]
   }
 };

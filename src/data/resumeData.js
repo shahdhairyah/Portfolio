@@ -32,8 +32,7 @@ export const resumeData = {
         "ITI SkillTrack (SFIC 26) - Centralized ITI student, instructor and state admin portals.",
         "BHU-NEXA - Land acquisition and governance prototype; React, Supabase, GIS.",
         "ADIT CMS - Institutional content platform; React, PHP, MySQL, REST APIs.",
-        "Virasat Atlas - Cultural heritage archive digitization and discovery.",
-        "AgriTech - Role-aware digital agriculture platform; React and Supabase."
+        "Virasat Atlas - Cultural heritage archive digitization and discovery."
       ]
     },
     {

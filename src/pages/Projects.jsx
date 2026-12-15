@@ -86,7 +86,7 @@ export const Projects = () => {
   const [status, setStatus] = useState("All");
 
   const rest = useMemo(
-    () => { const priority = ["iti-skilltrack","bhu-nexa","virasat-atlas","adit-cms","agritech"]; return [...priority.map(slug => projects.find(p => p.slug === slug)).filter(Boolean), ...projects.filter(p => p.slug !== featured.slug && !priority.includes(p.slug))]; },
+    () => { const priority = ["iti-skilltrack","bhu-nexa","virasat-atlas","adit-cms"]; return [...priority.map(slug => projects.find(p => p.slug === slug)).filter(Boolean), ...projects.filter(p => p.slug !== featured.slug && !priority.includes(p.slug))]; },
     [featured.slug]
   );
 

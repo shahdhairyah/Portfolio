@@ -50,7 +50,7 @@ const experience = timeline.map((t) => ({
   desc: t.desc,
 }));
 
-const keyProjects = ["entrygo","iti-skilltrack","bhu-nexa","adit-cms","virasat-atlas","agritech"].map(slug=>projects.find(p=>p.slug===slug)).filter(Boolean);
+const keyProjects = ["entrygo","iti-skilltrack","bhu-nexa","adit-cms","virasat-atlas"].map(slug=>projects.find(p=>p.slug===slug)).filter(Boolean);
 
 const hackathons = ["ijrti-research-paper-2026","sfic-2026","3skill-campus-coordinator","hackout-26","mcp-certification-2026"].map(slug=>milestones.find(h=>h.slug===slug)).filter(Boolean).map(h=>({...h,link:h.links?.paper||h.links?.certificate,linkText:h.links?.paper?"Paper":"Certificate"}));
 

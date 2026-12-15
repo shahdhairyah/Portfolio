@@ -1,7 +1,7 @@
 // Current portfolio content. No private student IDs, credentials or invented awards.
-export const selectedSlugs = ["entrygo", "adit-cms", "bhu-nexa", "virasat-atlas", "roadshow", "agritech", "iti-skilltrack", "foodzip"];
+export const selectedSlugs = ["entrygo", "adit-cms", "bhu-nexa", "virasat-atlas", "iti-skilltrack", "foodzip"];
 export const process = [
-  {word:"THINK", label:"01 / DISCOVER", text:"Understand the people, constraints and problem before choosing the technology.", project:"roadshow"},
+  {word:"THINK", label:"01 / DISCOVER", text:"Understand the people, constraints and problem before choosing the technology.", project:"bhu-nexa"},
   {word:"BUILD", label:"02 / ENGINEER", text:"Connect the interface, data model and business logic. Iterate on a working prototype.", project:"adit-cms"},
   {word:"SHIP", label:"03 / DELIVER", text:"Test the experience, document the decisions, and make the work accessible.", project:"entrygo"}
 ];
