@@ -74,7 +74,7 @@ export const projectsUsingSkill = (name, projects = []) => {
     })
   );
 };
-export const skillGroups = [{"category":"Frontend","tools":["React.js","JavaScript","Tailwind CSS","HTML","CSS","Bootstrap"],"evidence":["adit-cms","entrygo"]},{"category":"Backend","tools":["PHP","Node.js","REST APIs"],"evidence":["adit-cms","foodzip"]},{"category":"Database","tools":["MySQL","PostgreSQL","Supabase"],"evidence":["adit-cms","bhu-nexa"]},{"category":"AI & ML","tools":["Python","YOLOv8","ByteTrack","Gemini"],"evidence":["bhu-nexa"]},{"category":"Hardware","tools":["Arduino","C++","ESP8266"],"evidence":["smart-home-system"]},{"category":"Deployment","tools":["GitHub","Vercel","Cloudflare"],"evidence":["adit-cms","entrygo"]},{"category":"Development","tools":["Linux","Git","VS Code"],"evidence":["adit-cms"]}];
+export const skillGroups = [{"category":"Frontend","tools":["React.js","JavaScript","Tailwind CSS","HTML","CSS","Bootstrap"],"evidence":["adit-cms","entrygo"]},{"category":"Backend","tools":["PHP","Node.js","REST APIs"],"evidence":["adit-cms","foodzip"]},{"category":"Database","tools":["MySQL","PostgreSQL","Supabase"],"evidence":["adit-cms"]},{"category":"AI & ML","tools":["Python","YOLOv8","ByteTrack","Gemini"],"evidence":[]},{"category":"Hardware","tools":["Arduino","C++","ESP8266"],"evidence":["smart-home-system"]},{"category":"Deployment","tools":["GitHub","Vercel","Cloudflare"],"evidence":["adit-cms","entrygo"]},{"category":"Development","tools":["Linux","Git","VS Code"],"evidence":["adit-cms"]}];
 
 // Extend the original skills browser with the newer project-based catalogue.
 const categoryIds={"Frontend":"frontend","Backend":"backend","Database":"database","AI & ML":"ai","Hardware":"hardware","Deployment":"deployment","Development":"tools"};

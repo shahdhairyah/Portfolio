@@ -30,9 +30,7 @@ export const resumeData = {
       "lines": [
         "EntryGo - Event registration, CSV attendee lists and QR check-in.",
         "ITI SkillTrack (SFIC 26) - Centralized ITI student, instructor and state admin portals.",
-        "BHU-NEXA - Land acquisition and governance prototype; React, Supabase, GIS.",
-        "ADIT CMS - Institutional content platform; React, PHP, MySQL, REST APIs.",
-        "Virasat Atlas - Cultural heritage archive digitization and discovery."
+        "ADIT CMS - Institutional content platform; React, PHP, MySQL, REST APIs."
       ]
     },
     {

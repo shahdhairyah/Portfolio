@@ -39,46 +39,6 @@ export const projectDetails = {
       "Evaluate state-level reporting with stakeholders"
     ]
   },
-  "bhu-nexa": {
-    "mark": "BN",
-    "color": "#e6ca92",
-    "flow": [
-      "Citizen / Officer",
-      "Role-aware React portal",
-      "Supabase records & workflows",
-      "GIS / approvals"
-    ],
-    "db": [
-      "Project → Land parcels",
-      "Parcel → Landowner",
-      "Acquisition → Compensation / approvals"
-    ],
-    "roadmap": [
-      "Validate GIS and land record integration",
-      "Improve compensation audit trails",
-      "Test offline field synchronization"
-    ]
-  },
-  "virasat-atlas": {
-    "mark": "VA",
-    "color": "#f2bfa4",
-    "flow": [
-      "Archive contributor",
-      "Document ingestion / OCR",
-      "Structured heritage records",
-      "Search & discovery"
-    ],
-    "db": [
-      "Heritage site → Archive items",
-      "Item → Media / metadata",
-      "Item → Tags"
-    ],
-    "roadmap": [
-      "Validate OCR on diverse archival sources",
-      "Add provenance and review workflows",
-      "Improve search and multilingual discovery"
-    ]
-  },
   "adit-cms": {
     "mark": "AD",
     "color": "#b3e1ff",
@@ -172,4 +132,3 @@ export const projectDetails = {
     ]
   }
 };
-projectDetails["virasat-atlas"].diagrams = [{src:"/images/projects/virasat-architecture.png",label:"Architecture diagram from project repository"},{src:"/images/projects/virasat-erd.png",label:"ER diagram from project repository"}];
