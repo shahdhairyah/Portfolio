@@ -215,7 +215,7 @@ export const AchievementDetails = () => {
         title={`${hack.title} – Shah Dhairya Achievements`}
         description={hack.text}
         path={`/achievements/${hack.slug}`}
-        image={hack.image || "/images/achievement/ijrti-paper-2026-cover.webp"}
+        image={hack.detailImage || hack.image || "/images/achievement/ijrti-paper-2026-cover.webp"}
         type={isResearchPaper ? "article" : "website"}
         citation={citationData}
         jsonLd={jsonLdData}
@@ -281,6 +281,18 @@ export const AchievementDetails = () => {
               {hack.text}
             </p>
             {hack.verification && <p className="mt-3 text-sm text-white/65">{hack.verification}</p>}
+
+            {hack.detailImage && (
+              <motion.section {...reveal(0.12)} className="mt-8 overflow-hidden rounded-2xl border border-[#06b6d4]/35 bg-black/30">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 p-4 sm:p-5">
+                  <h2 className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-white"><Award size={18} className="text-[#38bdf8]"/> {hack.links?.certificateLabel || "Certificate"}</h2>
+                  <a href={hack.links?.certificate || hack.detailImage} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-semibold text-[#38bdf8] hover:text-white">View original <ExternalLink size={14}/></a>
+                </div>
+                <a href={hack.links?.certificate || hack.detailImage} target="_blank" rel="noopener noreferrer" className="block p-3 sm:p-5" aria-label="Open original certificate image">
+                  <img src={hack.detailImage} alt={hack.links?.certificateLabel || "Event certificate"} className="mx-auto block w-full h-auto max-h-[720px] object-contain" fetchPriority="high" />
+                </a>
+              </motion.section>
+            )}
 
             {hack.story && (
               <motion.blockquote
@@ -588,7 +600,7 @@ export const AchievementDetails = () => {
               </motion.div>
             )}
 
-            {hack.image && !hack.documents && (
+            {hack.image && !hack.documents && !hack.detailImage && (
               <motion.div
                 {...reveal(0.2)}
                 className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-black/30"
@@ -632,7 +644,7 @@ export const AchievementDetails = () => {
               </div>
             )}
 
-            {hack.links && !hack.documents && (
+            {hack.links && !hack.documents && !hack.detailImage && (
               <motion.div
                 {...reveal(0.22)}
                 className="mt-10 rounded-2xl border border-[#06b6d4]/35 bg-gradient-to-b from-[#06b6d4]/10 via-black/40 to-black/30 p-6 md:p-8 shadow-[0_0_35px_rgba(6,182,212,0.18)]"

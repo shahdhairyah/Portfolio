@@ -317,6 +317,13 @@ hackathons.push(...[
     ],
     "featured": false,
     "image": "https://photos.shahdhairyah.in/photos/p/SFIC26/1.jpeg",
+    "detailImage": "https://photos.shahdhairyah.in/photos/p/SFIC26/Cre.jpg",
+    "links": {
+      "certificate": "https://photos.shahdhairyah.in/photos/p/SFIC26/Cre.jpg",
+      "certificatePreview": "https://photos.shahdhairyah.in/photos/p/SFIC26/Cre.jpg",
+      "certificateLabel": "SFIC26 Certificate",
+      "certificateSubtext": "Event certificate supplied by Shah Dhairya"
+    },
     "gallery": [
       "https://photos.shahdhairyah.in/photos/p/SFIC26/1.jpeg",
       "https://photos.shahdhairyah.in/photos/p/SFIC26/2.jpeg",
@@ -361,7 +368,7 @@ const revisions = {
  "gujarat-gaurav-2026": {category:"Awards",rank:"Nominee",badge:"Award nominee",title:"Gujarat Gaurav Award 2026 — Waterlogging Project",text:"Selected nominee for the Gujarat Gaurav Award 2026 for the waterlogging project.",story:"Nomination for an engineering prototype addressing waterlogging.",stats:[{value:"2026",label:"Year"},{value:"Nominee",label:"Recognition"}],details:["Waterlogging prototype","Award nomination; no winner claim"],verification:"Portfolio photographs; nomination is self-reported."},
  "ijrti-research-paper-2026": {category:"Research",verification:"Publisher PDF, DOI and certificate links provided."},
  "hackout-26": {category:"Hackathons",rank:"Participant",badge:"Offline round selection",title:"HackOut 26 — Hackathon",text:"Selected for offline participation at HackOut 26 with team TechX.",story:"Developed a renewable intelligence prototype with the team.",stats:[{value:"2026",label:"Year"}],details:["Offline participation","Team TechX"],verification:"Certificate link provided; numerical ranking not asserted."},
- "sfic-2026": {category:"Hackathons",verification:"State-level finale selection reported in portfolio; 14 event photo links supplied."}
+ "sfic-2026": {category:"Hackathons",verification:"State-level finale selection reported in portfolio; 14 event photos and certificate image supplied."}
 };
 for (const h of hackathons) {
   const r=revisions[h.slug];

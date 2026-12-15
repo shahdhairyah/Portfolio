@@ -355,9 +355,9 @@ const FeaturedMilestoneCard = ({ hack, onOpenGallery }) => {
               alt={hack.title}
               rank={hack.rank}
               org={hack.org}
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              className={hack.slug === "sfic-2026" ? "h-full w-full object-contain py-11 px-2" : "h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#06080f] via-[#06080f]/30 to-transparent" />
+            {hack.slug !== "sfic-2026" && <div className="absolute inset-0 bg-gradient-to-t from-[#06080f] via-[#06080f]/30 to-transparent" />}
 
             {/* Overlaid Badges */}
             <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2">
@@ -510,15 +510,15 @@ const AchievementCard = ({ hack, index, onOpenGallery }) => {
 
       <div>
         {/* Card Visual Banner */}
-        <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-black/40">
+        <div className={`relative ${hack.slug === "sfic-2026" ? "aspect-[4/3]" : "aspect-[16/9]"} w-full overflow-hidden border-b border-white/10 bg-black/40`}>
           <ImageWithFallback
             src={coverImage}
             alt={hack.title}
             rank={hack.rank}
             org={hack.org}
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className={hack.slug === "sfic-2026" ? "h-full w-full object-contain py-11 px-2" : "h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#06080f] via-[#06080f]/30 to-transparent" />
+          {hack.slug !== "sfic-2026" && <div className="absolute inset-0 bg-gradient-to-t from-[#06080f] via-[#06080f]/30 to-transparent" />}
 
           {/* Floating Badges */}
           <div className="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-1.5">
@@ -739,7 +739,7 @@ const TimelineNode = ({ hack, index, isLast, onOpenGallery }) => {
                   alt={hack.title}
                   rank={hack.rank}
                   org={hack.org}
-                  className="h-full w-full object-cover"
+                  className={hack.slug === "sfic-2026" ? "h-full w-full object-contain" : "h-full w-full object-cover"}
                 />
               </div>
             )}
