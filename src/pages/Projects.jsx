@@ -149,7 +149,7 @@ export const Projects = () => {
               onChange={setActiveCat}
             />
 
-            <motion.div layout className="mt-10 grid gap-6 sm:grid-cols-2">
+            <motion.div layout className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               <AnimatePresence mode="popLayout">
                 {filtered.map((project) => (
                   <motion.div
