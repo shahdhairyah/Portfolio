@@ -12,6 +12,12 @@ assert.equal(projects.filter(p=>p.featured).length,1);assert.equal(projects.find
 assert(!hackathons.some(h=>h.slug.toLowerCase().includes("roadshow")));
 for(const h of hackathons)assert(achievementCategories.includes(h.category),"Unknown achievement category");
 for(const g of skillGroups)for(const slug of g.evidence)assert(projects.some(p=>p.slug===slug),"Unknown project evidence "+slug);
+const entrygo=projects.find(p=>p.slug==="entrygo");
+assert(entrygo,"Missing EntryGo project");
+assert.deepEqual(entrygo.gallery,Array.from({length:23},(_,i)=>"https://photos.shahdhairyah.in/photos/p/entrygo/"+(i+1)+".png"));
+assert.equal(entrygo.image,entrygo.gallery[0]);
+assert.equal(entrygo.galleryLabels.length,23);
+assert.equal(entrygo.conceptImage,false);
 const iti=projects.find(p=>p.slug==="iti-skilltrack");
 assert(iti,"Missing ITI SkillTrack project");
 assert.deepEqual(iti.gallery,Array.from({length:5},(_,i)=>"https://photos.shahdhairyah.in/photos/p/SFIC26/"+(i+8)+".jpeg"));
