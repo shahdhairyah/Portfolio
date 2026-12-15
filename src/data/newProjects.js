@@ -115,6 +115,20 @@ export const newProjects = [
       "Skill progress tracking",
       "Centralized records",
       "Role-based access"
+    ],
+    "gallery": [
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/8.jpeg",
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/9.jpeg",
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/10.jpeg",
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/11.jpeg",
+      "https://photos.shahdhairyah.in/photos/p/SFIC26/12.jpeg"
+    ],
+    "galleryLabels": [
+      "ITI SkillTrack · SFIC26 photo 8",
+      "ITI SkillTrack · SFIC26 photo 9",
+      "ITI SkillTrack · SFIC26 photo 10",
+      "ITI SkillTrack · SFIC26 photo 11",
+      "ITI SkillTrack · SFIC26 photo 12"
     ]
   }
 ];

@@ -245,7 +245,7 @@ export const ProjectCaseStudy = () => {
                 </div>
               </motion.div>
 
-              {project.gallery?.length>0 && <motion.div {...reveal(0.25)}><SectionTitle kicker="04A">Gallery</SectionTitle><EvidenceGallery items={project.gallery.map(src=>({src,label:project.title+" — repository visual"}))}/></motion.div>}
+              {project.gallery?.length>0 && <motion.div {...reveal(0.25)}><SectionTitle kicker="04A">{project.slug==="iti-skilltrack" ? "SFIC26 Project Gallery" : "Gallery"}</SectionTitle><EvidenceGallery label={project.title+" photo gallery"} items={project.gallery.map((src,i)=>({src,label:project.galleryLabels?.[i] || project.title+" — project visual"}))}/></motion.div>}
               <motion.div {...reveal(0.26)}><SectionTitle kicker="04B">System Design</SectionTitle><p className="text-sm text-white/55 mb-4">Conceptual architecture and data relationships, not an audited implementation.</p><div className="grid sm:grid-cols-2 gap-4">{[[ "System flow", project.flow ],["Data relationships",project.db]].map(([label,items])=><div key={label} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"><h3 className="font-semibold text-[#38bdf8] mb-3">{label}</h3>{items?.length?items.map((item,i)=><div className="rounded-lg border border-white/10 p-3 mb-2 text-sm text-white/75" key={item}>{i+1}. {item}</div>):<p className="text-sm text-white/55">No persistent database documented.</p>}</div>)}</div>{project.diagrams?.length>0&&<EvidenceGallery items={project.diagrams} label="Repository architecture diagrams"/>}</motion.div>
               <motion.div {...reveal(0.28)}>
                 <SectionTitle kicker="05">Implementation Details</SectionTitle>

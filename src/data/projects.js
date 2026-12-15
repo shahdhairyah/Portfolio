@@ -317,7 +317,7 @@ for (const p of projects) {
   if (p.slug === "smart-home-system" || p.slug === "weather-application") p.status = "Prototype";
   if (p.image?.includes("concept-cover")) p.image = "/images/projects/" + p.slug + "-concept.svg";
   p.conceptImage = p.image?.endsWith(".svg");
-  p.gallery = p.conceptImage ? [] : [p.image];
+  p.gallery = p.gallery?.length ? p.gallery : (p.conceptImage ? [] : [p.image]);
 }
 export const projectCategories = ["All", ...new Set(projects.map((p) => p.category))];
 
