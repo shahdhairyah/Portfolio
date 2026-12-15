@@ -26,7 +26,6 @@ import { SectionEyebrow } from "@/components/home/cards";
 import { identity, philosophy } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { paper } from "@/data/portfolio2026";
-import "./about2026.css";
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -108,7 +107,7 @@ const AboutHeader = () => (
 
 const ProfileSection = () => {
   return (
-    <section className="sd-about-original-profile relative w-full bg-[#06080f] text-white px-6 pt-20 pb-20 md:pt-28 md:pb-24 overflow-hidden">
+    <section className="relative w-full bg-[#06080f] text-white px-6 pt-20 pb-20 md:pt-28 md:pb-24 overflow-hidden">
       <div className="absolute inset-0 [background-image:linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:54px_54px] pointer-events-none" />
       <DotGrid className="pointer-events-none absolute inset-0 opacity-30" dotSize={1.5} gap={30} radius={170} activeColor="#38bdf8" />
       <div className="absolute top-0 left-1/4 w-[600px] h-[400px] bg-[radial-gradient(#06b6d4_0%,transparent_70%)] blur-[140px] opacity-15 pointer-events-none" />
@@ -119,7 +118,7 @@ const ProfileSection = () => {
             {...reveal()}
             className="lg:col-span-5"
           >
-            <div className="sd-about-editorial-portrait relative mx-auto w-full max-w-sm">
+            <div className="relative mx-auto w-full max-w-sm">
               <div className="absolute -inset-6 bg-[radial-gradient(#06b6d4_0%,transparent_70%)] opacity-15 blur-[40px] pointer-events-none" />
               <span
                 aria-hidden
@@ -130,7 +129,7 @@ const ProfileSection = () => {
                 className="absolute -bottom-3 -right-3 h-10 w-10 border-b-2 border-r-2 border-[#06b6d4]"
               />
 
-              <div className="sd-about-original-photo overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a] p-2 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
+              <div className="overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a] p-2 shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
                 <img
                   src="/passport.webp"
                   alt="Portrait of Shah Dhairya"
@@ -139,7 +138,7 @@ const ProfileSection = () => {
                   width="380" height="475"
                   decoding="async"
                 />
-                <div className="sd-about-original-id"><span className="sd-about-original-mark">SD<span>.</span></span><div><small>PROFILE / 2026</small><strong>Shah Dhairya</strong><span>Developer · Researcher</span></div></div>
+
               </div>
 
               <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-[#0a0a0a]/95 px-4 py-2 text-xs font-medium text-white/80 shadow-[0_10px_30px_rgba(0,0,0,0.5)] backdrop-blur">
@@ -211,8 +210,8 @@ const ProfileSection = () => {
               <StarBorder
                 as={Link}
                 to="/contact"
-                color="#8cebd8"
-                backgroundColor="#101c24"
+                color="#38bdf8"
+                backgroundColor="#1a0d08"
                 textColor="#ffffff"
                 speed={4.5}
                 radius={14}
@@ -240,9 +239,19 @@ const ProfileSection = () => {
             </div>
           ))}
         </motion.dl>
-        <motion.div {...reveal(.12)} className="sd-about-evidence">
-          <article><BookOpen size={22}/><div><small>RESEARCH / OCTOBER 2026</small><h3>Published at age 18</h3><p>{paper.title}</p><a href={paper.pdf}>Read publication <ArrowUpRight size={14}/></a><a href={paper.url}>DOI <ArrowUpRight size={14}/></a></div></article>
-          <article><Award size={22}/><div><small>LEADERSHIP / OCTOBER 2026</small><h3>3Skill Campus Coordinator</h3><p>Campus coordinator at A. D. Patel Institute of Technology, CVM University.</p><Link to="/achievements">Explore achievements <ArrowUpRight size={14}/></Link></div></article>
+        <motion.div {...reveal(.12)} className="mt-12 grid gap-5 md:grid-cols-2">
+          <SpotlightCard className="h-full p-7">
+            <SectionEyebrow icon={BookOpen}>Research / October 2026</SectionEyebrow>
+            <h3 className="mt-5 font-display text-xl font-bold text-white">Published at age 18</h3>
+            <p className="mt-3 text-sm leading-relaxed text-white/60">{paper.title}</p>
+            <div className="mt-5 flex flex-wrap gap-4"><a className="gold-link" href={paper.pdf}>Read publication <ArrowUpRight size={14}/></a><a className="gold-link" href={paper.url}>DOI <ArrowUpRight size={14}/></a></div>
+          </SpotlightCard>
+          <SpotlightCard className="h-full p-7">
+            <SectionEyebrow icon={Award}>Leadership / October 2026</SectionEyebrow>
+            <h3 className="mt-5 font-display text-xl font-bold text-white">3Skill Campus Coordinator</h3>
+            <p className="mt-3 text-sm leading-relaxed text-white/60">Campus coordinator at A. D. Patel Institute of Technology, CVM University.</p>
+            <Link className="gold-link mt-5" to="/achievements">Explore achievements <ArrowUpRight size={14}/></Link>
+          </SpotlightCard>
         </motion.div>
       </div>
     </section>
@@ -251,7 +260,7 @@ const ProfileSection = () => {
 
 const PhilosophySection = () => {
   return (
-    <section className="sd-about-original-principles relative w-full bg-[#06080f] text-white px-6 pb-24 md:pb-32 overflow-hidden">
+    <section className="relative w-full bg-[#06080f] text-white px-6 pb-24 md:pb-32 overflow-hidden">
       <div className="relative z-10 mx-auto max-w-6xl">
         <motion.div {...reveal()} className="max-w-2xl">
           <SectionEyebrow icon={Compass}>How I Work</SectionEyebrow>
@@ -271,7 +280,7 @@ const PhilosophySection = () => {
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {philosophy.map((item, index) => (
             <motion.article key={item.num} {...reveal(index * 0.1)}>
-              <SpotlightCard className="sd-about-original-card group relative h-full p-7 transition-all duration-300 hover:-translate-y-1">
+              <SpotlightCard className="group relative h-full p-7 transition-all duration-300 hover:-translate-y-1">
                 <span
                   aria-hidden
                   className="pointer-events-none absolute -top-2 right-4 font-display text-[88px] font-extrabold leading-none text-transparent [-webkit-text-stroke:1px_rgba(6,182,212,0.35)] select-none transition-all duration-300 group-hover:[-webkit-text-stroke-color:rgba(6,182,212,0.7)]"
@@ -310,7 +319,7 @@ const ClosingSection = () => (
 
 export const About = () => {
   return (
-    <ClickSpark color="#38bdf8" count={10} size={14} radius={34} className="sd-about-original w-full overflow-x-clip bg-[#06080f]">
+    <ClickSpark color="#38bdf8" count={10} size={14} radius={34} className="w-full overflow-x-clip bg-[#06080f]">
       <SEO
         title="About Dhairya Shah – Full-Stack Developer Portfolio"
         description="Learn about Shah Dhairya's journey from first C program to building full-stack applications with React, PHP, Python and modern web technologies."
