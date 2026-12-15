@@ -16,8 +16,8 @@ import GradientText from "@/components/reactbits/GradientText";
 import { SectionEyebrow } from "@/components/home/cards";
 import { SEO } from "@/components/SEO";
 import {
-  skills,
-  skillCategories,
+  skills as allSkills,
+  skillCategories as allSkillCategories,
   categoryColors,
   skillTiers,
   tierFor,
@@ -25,6 +25,9 @@ import {
 } from "@/data/skills";
 import { projects } from "@/data/projects";
 
+// Keep AI/ML off this page; Python remains a general-purpose backend skill.
+const skills = allSkills.filter(s => s.category !== "ai" || s.name === "Python").map(s => s.name === "Python" ? {...s,category:"backend",description:"Scripting & automation"} : s);
+const skillCategories = allSkillCategories.filter(c => c.id !== "ai");
 const ICON_BASE = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
 const iconFor = (name) => {
   const key = name.toLowerCase();

@@ -32,7 +32,11 @@ import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import { SectionEyebrow } from "@/components/home/cards";
 import { EASE } from "@/components/home/ease";
 import { SEO } from "@/components/SEO";
-import { hackathons, achievementCategories } from "@/data/achievements";
+import { hackathons as allMilestones, achievementCategories as allCategories } from "@/data/achievements";
+
+const hiddenSlugs = new Set(["mcp-certification-2026", "3skill-campus-coordinator"]);
+const hackathons = allMilestones.filter(h => !hiddenSlugs.has(h.slug));
+const achievementCategories = allCategories.filter(c => c === "All" || hackathons.some(h => h.category === c));
 
 /* ═══════════════════════════════════════════
    STAT HELPERS & BREADCRUMBS
@@ -41,7 +45,7 @@ const statsData = [
   {icon:Flame, number:String(hackathons.filter(h=>h.category==="Hackathons").length),label:"Hackathon milestones",subtext:"Documented hackathon participation and selection"},
   {icon:Trophy,number:String(hackathons.filter(h=>h.category==="Awards").length),label:"Award milestones",subtext:"Recognition and nomination records"},
   {icon:BookOpen,number:String(hackathons.filter(h=>h.category==="Research").length),label:"Research publication",subtext:"Publisher PDF and DOI available"},
-  {icon:Users,number:String(hackathons.length),label:"Total milestones",subtext:"Across research, hackathons, awards and leadership"},
+  {icon:Users,number:String(hackathons.length),label:"Total milestones",subtext:"Across research, hackathons and awards"},
 ];
 
 const statNumber = (value) => parseInt(String(value), 10) || 0;
@@ -878,7 +882,7 @@ export const Achievements = () => {
     >
       <SEO
         title="Achievements – Shah Dhairya, Hackathons & Awards"
-        description="Research, hackathons, awards, certifications and leadership milestones of Shah Dhairya."
+        description="Research, hackathons and award milestones of Shah Dhairya."
         path="/achievements"
         jsonLd={breadcrumbJsonLd}
       />
