@@ -3,10 +3,10 @@ import { motion } from "framer-motion";
 
 const CHAPTERS = [
   { id: "hero", num: "01", label: "Identity" },
-  { id: "about", num: "02", label: "Philosophy" },
-  { id: "work", num: "03", label: "Selected Work" },
-  { id: "stack", num: "04", label: "Capabilities" },
-  { id: "contact", num: "05", label: "Connect" },
+  { id: "about", num: "02", label: "About" },
+  { id: "achievements", num: "03", label: "Track Record" },
+  { id: "research", num: "04", label: "Research" },
+  { id: "skills", num: "05", label: "Toolkit" },
 ];
 
 export function ScrollNarrative() {
