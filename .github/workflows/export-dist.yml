@@ -1,0 +1,25 @@
+name: Export production dist
+on:
+  push:
+    branches: ["build/dist-export-20261215"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npm run build
+      - run: test -f dist/index.html
+      - run: zip -qr portfolio-dist.zip dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-dist
+          path: portfolio-dist.zip
+          if-no-files-found: error
+          retention-days: 3
