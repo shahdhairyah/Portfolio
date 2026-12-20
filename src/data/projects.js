@@ -308,6 +308,95 @@ const skillTrack = newProjects.find(project => project.slug === "iti-skilltrack"
 if (skillTrack) projects.splice(1, 0, skillTrack);
 projects.push(...newProjects.filter(project => project.slug !== "iti-skilltrack"));
 
+
+// Own Mail Server — independent mail operations platform.
+const ownMailServer = {
+  id: 20,
+  slug: "own-mail-server",
+  title: "Own Mail Server",
+  category: "Developer Tools",
+  year: "2026",
+  role: "Product Designer & Full-Stack Developer",
+  status: "Live",
+  image: "/images/projects/own-mail-server.svg",
+  coverPosition: "center",
+  tagline: "Mail, on my terms. A custom-branded email operations platform bringing inbox management, domain administration, sending infrastructure, and bulk campaigns into one cohesive workspace.",
+  stack: ["Cloudflare", "Email Infrastructure", "REST APIs", "PWA", "DNS", "Automation"],
+  githubUrl: "",
+  demoUrl: "https://mail.shahdhairyah.in/",
+  featured: false,
+  stats: [
+    { value: "1", label: "Unified workspace" },
+    { value: "PWA", label: "Installable app" },
+    { value: "Bulk", label: "Mail workflows" },
+    { value: "Live", label: "Web platform" }
+  ],
+  problemTitle: "Email operations split across too many tools",
+  problem: "Running a custom-domain email service involves much more than a mailbox. Domain configuration, provider connections, deliverability, bulk messaging, activity monitoring and security settings are often scattered across disconnected interfaces, creating friction for everyday administration.",
+  solutionTitle: "A command centre for independent email operations",
+  solutionIntro: "Designed and customized an integrated web experience for Mail — By Shah Dhairya, unifying daily inbox workflows with the technical controls behind a branded mail platform. The experience balances approachable interactions for users with advanced operational views for administrators.",
+  solutionPoints: [
+    "Create a cohesive, custom-branded experience across inbox, authentication, administration and settings.",
+    "Bring mailboxes, domains, routing, deliverability, webhooks and spam-filter controls into a consistent management interface.",
+    "Provide CSV-based bulk-mail campaign workflows with templates, recipient validation and delivery-status visibility.",
+    "Support responsive layouts and an installable progressive web app for desktop and mobile.",
+    "Surface provider connection diagnostics, activity history and operational feedback where users need them."
+  ],
+  capabilities: [
+    "Unified inbox experience",
+    "Custom-domain mail management",
+    "Bulk mail campaigns",
+    "CSV recipient import",
+    "Reusable email templates",
+    "Domain and DNS controls",
+    "Deliverability monitoring",
+    "Provider integration settings",
+    "Routing and webhooks",
+    "Admin activity views",
+    "Progressive web app",
+    "Responsive dashboard"
+  ],
+  challenges: [
+    {
+      title: "One design language across complex workflows",
+      detail: "Built a visual system that keeps mailbox operations, advanced configuration and campaign management readable without hiding essential controls."
+    },
+    {
+      title: "Provider integrations and diagnostics",
+      detail: "Structured provider configuration and troubleshooting flows around actionable connection states rather than opaque errors."
+    },
+    {
+      title: "Bulk messaging with operational safeguards",
+      detail: "Focused campaign UX on correct recipient mapping, previewing templates, preventing avoidable CSV errors and communicating send outcomes."
+    },
+    {
+      title: "Desktop power, mobile practicality",
+      detail: "Adapted dense administrative views to smaller screens while preserving fast access to important mailbox and platform actions."
+    }
+  ],
+  mark: "MX",
+  color: "#67e8f9",
+  flow: [
+    "Mail user / administrator",
+    "Responsive inbox and admin workspace",
+    "Mail and provider API integrations",
+    "Domain routing and sending services"
+  ],
+  db: [
+    "Domain → Mailboxes",
+    "Mailbox → Messages",
+    "Campaign → Recipients",
+    "Provider → Connection settings"
+  ],
+  roadmap: [
+    "Strengthen end-to-end send and receive testing.",
+    "Continue improving campaign scheduling and delivery reports.",
+    "Expand connection diagnostics and deliverability insights.",
+    "Audit session security, notification delivery and PWA synchronization."
+  ]
+};
+projects.splice(1, 0, ownMailServer);
+
 for (const p of projects) {
   const detail = projectDetails[p.slug];
   if (!detail) continue;
