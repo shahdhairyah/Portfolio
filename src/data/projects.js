@@ -316,26 +316,28 @@ const ownMailServer = {
   title: "Own Mail Server",
   category: "Developer Tools",
   year: "2026",
-  role: "Product Designer & Full-Stack Developer",
+  role: "Independent Builder & Vibe Coder",
   status: "Live",
   image: "/images/projects/own-mail-server.svg",
   coverPosition: "center",
-  tagline: "Mail, on my terms. A custom-branded email operations platform bringing inbox management, domain administration, sending infrastructure, and bulk campaigns into one cohesive workspace.",
+  tagline: "Why pay for Google Workspace when I can build my own? Own Mail Server is my self-hosted, subscription-free alternative: an independently vibe-coded email workspace with inboxes, custom domains, bulk campaigns, administration and a growing universe of features.",
   stack: ["Cloudflare", "Email Infrastructure", "REST APIs", "PWA", "DNS", "Automation"],
   githubUrl: "",
   demoUrl: "https://mail.shahdhairyah.in/",
   featured: false,
   stats: [
-    { value: "1", label: "Unified workspace" },
+    { value: "₹0", label: "Workspace subscription" },
     { value: "PWA", label: "Installable app" },
-    { value: "Bulk", label: "Mail workflows" },
+    { value: "Vibe", label: "Coding approach" },
     { value: "Live", label: "Web platform" }
   ],
-  problemTitle: "Email operations split across too many tools",
-  problem: "Running a custom-domain email service involves much more than a mailbox. Domain configuration, provider connections, deliverability, bulk messaging, activity monitoring and security settings are often scattered across disconnected interfaces, creating friction for everyday administration.",
-  solutionTitle: "A command centre for independent email operations",
-  solutionIntro: "Designed and customized an integrated web experience for Mail — By Shah Dhairya, unifying daily inbox workflows with the technical controls behind a branded mail platform. The experience balances approachable interactions for users with advanced operational views for administrators.",
+  problemTitle: "Why rent a mailbox when I can own my mail experience?",
+  problem: "I wanted a professional email platform on my own domain without paying recurring Google Workspace subscription fees. Hosted suites can make customization and feature experimentation dependent on someone else\u0027s roadmap. I set out to build a self-managed alternative with my own branding, extensive controls and the freedom to keep expanding it. Self-hosting avoids the workspace subscription, though domains, infrastructure or third-party sending providers can still involve costs.",
+  solutionTitle: "My mail. My domain. My rules. Built through vibe coding.",
+  solutionIntro: "I built and customized Mail — By Shah Dhairya as a self-hosted, highly extensible email operations platform at mail.shahdhairyah.in. Vibe coding accelerated the journey from product ideas to working interfaces, while I directed the UX, feature set, integration decisions and iterative testing. Instead of a fixed feature count, the product is designed to grow with new mailbox, security, campaign and automation workflows.",
   solutionPoints: [
+    "Replace a paid workspace subscription with a personally managed, custom-domain email platform and full control over the product experience.",
+    "Use an iterative vibe-coding workflow to design, prototype, refine and expand the platform with new features.",
     "Create a cohesive, custom-branded experience across inbox, authentication, administration and settings.",
     "Bring mailboxes, domains, routing, deliverability, webhooks and spam-filter controls into a consistent management interface.",
     "Provide CSV-based bulk-mail campaign workflows with templates, recipient validation and delivery-status visibility.",
@@ -354,12 +356,20 @@ const ownMailServer = {
     "Routing and webhooks",
     "Admin activity views",
     "Progressive web app",
-    "Responsive dashboard"
+    "Responsive dashboard",
+    "Self-managed email workspace",
+    "Subscription-free workspace alternative",
+    "Mailbox and message search",
+    "Spam filtering controls",
+    "API keys and settings",
+    "Email templates and campaign reports",
+    "Mobile installation experience",
+    "Extensible feature architecture"
   ],
   challenges: [
     {
-      title: "One design language across complex workflows",
-      detail: "Built a visual system that keeps mailbox operations, advanced configuration and campaign management readable without hiding essential controls."
+      title: "Building independently through vibe coding",
+      detail: "Translated ideas into coherent interface and workflow iterations through vibe coding, with attention to integration behavior, maintainability and testing rather than visual output alone."
     },
     {
       title: "Provider integrations and diagnostics",
@@ -389,6 +399,7 @@ const ownMailServer = {
     "Provider → Connection settings"
   ],
   roadmap: [
+    "Keep extending the platform with new features while validating each release end to end.",
     "Strengthen end-to-end send and receive testing.",
     "Continue improving campaign scheduling and delivery reports.",
     "Expand connection diagnostics and deliverability insights.",
